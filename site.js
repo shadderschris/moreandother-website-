@@ -262,8 +262,8 @@ if(form){const svg=$('#formM'),m=buildM(svg,[20,M.W*.36,20,M.W*.36]),cap=$('#for
   function tick(){cur+=(target-cur)*0.06;m.set(-cur*M.W*.32,cur*M.W*.32);if(Math.abs(target-cur)>.002)requestAnimationFrame(tick);else{on=false;m.set(-target*M.W*.32,target*M.W*.32)}}
   const upd=()=>{const s=score();target=1-s;label(s);if(RM){m.set(-target*M.W*.32,target*M.W*.32);return}if(!on){on=true;requestAnimationFrame(tick)}};
   form.addEventListener('input',upd);upd();
-  const sit=new URLSearchParams(location.search).get('situation');
-  if(sit){const v=sit.slice(0,140),hid=document.createElement('input');hid.type='hidden';hid.name='situation';hid.value=v;form.prepend(hid);
+  const qs=new URLSearchParams(location.search),sit=qs.get('situation')||qs.get('engagement'),sitName=qs.get('situation')?'situation':'engagement';
+  if(sit){const v=sit.slice(0,140),hid=document.createElement('input');hid.type='hidden';hid.name=sitName;hid.value=v;form.prepend(hid);
     const note=document.createElement('p');note.className='fsit';note.append('About: ');const b=document.createElement('b');b.textContent=v;note.append(b);form.prepend(note)}
   const pick=()=>{const h=location.hash.slice(1);const el=h&&$(`input[name=topic][value="${h}"]`);if(el)el.checked=true};pick();addEventListener('hashchange',pick);
   sendForm(form,$('#sent'),'Thank you. Your message is with us, and we\u2019ll reply personally.',()=>{target=0;if(RM)m.set(0,0);else if(!on){on=true;requestAnimationFrame(tick)}cap.textContent='Received.'})}
@@ -301,3 +301,5 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
     const h=location.hostname,d=h.replace(/^www\./,'');[h,'.'+d,d,''].forEach(dom=>{document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dom?'; domain='+dom:'')})})}
   function activate(){const c=getConsent();if(c.an)loadGTM();else if(gtmOn){dropGA();location.reload();return}else dropGA();document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(o=>{if(!c[o.dataset.consent])return;const n=document.createElement('script');[...o.attributes].forEach(x=>{if(x.name!=='type'&&x.name!=='data-consent')n.setAttribute(x.name,x.value)});n.text=o.text;o.replaceWith(n)})}
   if(getConsent().none)show(false);else activate()})();
+/* working with us: the section button carries the engagement last opened */
+{const go=document.getElementById('wgo');if(go)document.querySelectorAll('.wd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){const a=d.querySelector('a[data-eng]');if(a)go.href=a.getAttribute('href')}}))}
