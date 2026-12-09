@@ -887,3 +887,13 @@ p,dd,li{text-wrap:pretty}
 @media(max-width:900px){.hx-in,.hx-te{grid-template-columns:minmax(0,1fr)}.hx-in .hx-lab,.hx-te .hx-lab{margin-bottom:24px}.hsrc{columns:1}}
 @media(max-width:600px){.hfs{grid-template-columns:minmax(0,1fr)}.hx-in{margin:0 calc(-1*var(--pad,20px))}}
 .hx-in{margin-inline:calc(-1*clamp(20px,3vw,44px));padding:clamp(36px,5vw,72px) clamp(20px,3vw,44px)}
+
+/* What stays scarce: three columns, no photo */
+.sc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(32px,4vw,56px)}
+.sc3 li{padding:22px 0 0;border-top:2px solid var(--ink);counter-increment:none;display:flex;flex-direction:column}
+.sc3 li::before{content:none}
+.sc3 .sn{font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1;color:var(--cob);letter-spacing:-.03em;margin-bottom:18px}
+.sc3 h3{font-size:clamp(20px,1.7vw,24px);margin:0 0 10px}
+.sc3 p{font-size:16px;line-height:1.6;max-width:42ch}
+.sc3 .sl{margin-top:14px;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@media(max-width:900px){.sc3{grid-template-columns:minmax(0,1fr);row-gap:36px}}
