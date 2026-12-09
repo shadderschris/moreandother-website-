@@ -676,3 +676,37 @@ img{height:auto}
 .si .sitop,.si .sirows .rowb:last-child .was{opacity:calc(1 - var(--o,0) * 2.2)}
 .si .sirows .rowb:last-child .now{transform:translate3d(calc((1 - var(--n,1)) * -18px),calc(var(--o,0) * -28px),0)}
 .si .sirows .rowb:last-child b{transition:none}
+/* ---------- layout and type pass (9 Dec): calmer display scale, looser leading, copy that breathes ---------- */
+.band{padding-top:clamp(72px,8vw,128px);padding-bottom:clamp(72px,8vw,128px)}
+.k{margin-bottom:16px}
+.h2{font-size:clamp(32px,3.7vw,56px);line-height:1.08;letter-spacing:-.025em;max-width:20ch}
+.cta .h2{max-width:20ch}
+.asym .h2{font-size:clamp(30px,3.2vw,48px)}
+.ph h1{font-size:clamp(42px,5.4vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:16ch}
+.hero h1{line-height:1}
+.lede{line-height:1.55}
+p,dd,li{text-wrap:pretty}
+/* heading and supporting text stack until there is room for two comfortable columns */
+@media(max-width:1100px){.two,.sec-head,.sel-head{grid-template-columns:minmax(0,1fr);gap:20px}.sec-head .lede,.sel-head .lede,.two>.rv{align-self:start!important}}
+.sec-head,.sel-head{margin-bottom:clamp(36px,4.5vw,60px)}
+/* strategic interventions: quieter scale, a readable outcome */
+.si .siq{font-size:clamp(28px,2.7vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:17ch}
+.si .sirows .now{font-size:clamp(22px,1.9vw,30px);line-height:1.2;letter-spacing:-.015em;max-width:26ch;text-wrap:pretty}
+.si .sirows .was{font-size:16px}
+.si .sitop{margin-bottom:clamp(24px,3.4vh,36px)}
+@media(max-width:900px){
+ .si .sig{grid-template-columns:minmax(0,1fr)}
+ .si .sihead,.si .siwin{grid-area:1/1}
+ .si .sihead{align-self:center}
+ .si .siq{font-size:clamp(28px,5vw,40px);max-width:18ch}
+}
+@media(max-width:759px){.si .sirows .now{font-size:22px}}
+/* opportunity selector */
+.opp .xq{font-size:clamp(24px,2.2vw,34px);line-height:1.12;letter-spacing:-.02em;max-width:22ch}
+/* story and perspective statements */
+.ph .lede{max-width:48ch}
+.h2{max-width:24ch}
+.sct{font-size:clamp(22px,2.3vw,34px);line-height:1.18;letter-spacing:-.02em}
+@media(max-width:760px){.sct{font-size:21px}}
+.si .sirows .rowb:last-child .now{max-width:30ch}
+@media(max-width:900px){.si .sirows .now{max-width:32ch}}
