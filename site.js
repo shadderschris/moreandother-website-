@@ -124,8 +124,10 @@ if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30
   function fill(k){const [t,a,b,q,how]=NE[k],[ia,ib]=inks(k);
     $('#xa').textContent=X[a].short;$('#xb').textContent=X[b].short.toLowerCase();
     ans.style.setProperty('--ca',C[ia]);ans.style.setProperty('--cb',C[ib]);ans.style.setProperty('--ct',TH(ia,ib));
-    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'#'+a;ans.classList.remove('out')}
+    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;ans.classList.remove('out')}
   fill(0);
+  const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});fill(cur);ans.style.minHeight=h+'px'};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});
   function tick(now){MT.step(now);am.set(MT.rl,MT.rr);if(MT.busy)requestAnimationFrame(tick);else loop=false}
   const place=bt=>{if(innerWidth<=860)bt.closest('li').after(ans);else if(ans.parentElement!==needs)needs.append(ans)};
   place($$('#chips button')[0]);addEventListener('resize',()=>place($$('#chips button')[cur]));
@@ -260,6 +262,9 @@ if(form){const svg=$('#formM'),m=buildM(svg,[20,M.W*.36,20,M.W*.36]),cap=$('#for
   function tick(){cur+=(target-cur)*0.06;m.set(-cur*M.W*.32,cur*M.W*.32);if(Math.abs(target-cur)>.002)requestAnimationFrame(tick);else{on=false;m.set(-target*M.W*.32,target*M.W*.32)}}
   const upd=()=>{const s=score();target=1-s;label(s);if(RM){m.set(-target*M.W*.32,target*M.W*.32);return}if(!on){on=true;requestAnimationFrame(tick)}};
   form.addEventListener('input',upd);upd();
+  const sit=new URLSearchParams(location.search).get('situation');
+  if(sit){const v=sit.slice(0,140),hid=document.createElement('input');hid.type='hidden';hid.name='situation';hid.value=v;form.prepend(hid);
+    const note=document.createElement('p');note.className='fsit';note.append('About: ');const b=document.createElement('b');b.textContent=v;note.append(b);form.prepend(note)}
   const pick=()=>{const h=location.hash.slice(1);const el=h&&$(`input[name=topic][value="${h}"]`);if(el)el.checked=true};pick();addEventListener('hashchange',pick);
   sendForm(form,$('#sent'),'Thank you. Your message is with us, and we\u2019ll reply personally.',()=>{target=0;if(RM)m.set(0,0);else if(!on){on=true;requestAnimationFrame(tick)}cap.textContent='Received.'})}
 $$('form.sub').forEach(f=>sendForm(f,$('.sent',f),'Thank you. We\u2019ll send you the next piece when it\u2019s published.'));
