@@ -710,3 +710,33 @@ p,dd,li{text-wrap:pretty}
 @media(max-width:760px){.sct{font-size:21px}}
 .si .sirows .rowb:last-child .now{max-width:30ch}
 @media(max-width:900px){.si .sirows .now{max-width:32ch}}
+/* expertise as products */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.prod{display:flex;flex-direction:column;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ptop{padding:clamp(24px,2.6vw,36px);min-height:clamp(200px,18vw,250px);display:flex;flex-direction:column}
+.ptop.g-cob{color:var(--crm)}
+.pid{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.pn{font-weight:700;font-size:14px}
+.prod .pm{width:72px;height:auto;display:block}
+.ptop h3{font-weight:800;font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.025em;margin:28px 0 8px;max-width:14ch}
+.pdis{margin:0;font-size:14px;font-weight:600;opacity:.85}
+.pbody{padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;flex:1}
+.pq{font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.3;letter-spacing:-.01em;margin:0 0 24px;max-width:30ch}
+.pdl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0 0 20px}
+.pdl>div{border-top:1px solid var(--line);padding-top:12px}
+.pdl .wide{grid-column:1/-1}
+.pdl dt{font-size:13px;font-weight:700;margin-bottom:6px}
+.pdl dd{margin:0;font-size:16px;line-height:1.5}
+.psteps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px}
+.psteps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr)}
+.psteps li::before{content:counter(s);font-weight:800;color:var(--ink);background:var(--c);width:20px;height:20px;display:grid;place-items:center;font-size:12px;margin-top:2px}
+.prod#brand .psteps li::before{color:#fff}
+.pout dd{font-weight:700;font-size:17px}
+.pscope{font-size:14px;color:var(--sub);margin:0 0 22px;line-height:1.5}
+.pbody .more{margin-top:auto;align-self:flex-start}
+@media(max-width:520px){.pdl{grid-template-columns:minmax(0,1fr)}}
+.prodint .pq2{font-weight:700;font-size:clamp(19px,1.6vw,22px);line-height:1.3;margin:22px 0 14px;max-width:34ch}
+.prod .pm{width:64px;background:#fff;padding:8px 9px;box-sizing:content-box}
+.prod .pq{border-left:4px solid var(--c);padding-left:18px}
+.prod#growth .pq,.prod#innovation .pq{border-left-color:var(--ink)}
