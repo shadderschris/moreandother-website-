@@ -183,7 +183,7 @@ if(pairPin){const NE=D.NEEDS,X=D.EXP,n=NE.length,tl=$('#tL'),tr=$('#tR'),ov=$('#
 }
 /* ---------- strategic interventions: one row at a time; the original is struck through, our version replaces it, then the outcome takes the screen ---------- */
 $$('.si').forEach(sec=>{const br=$('.brief',sec),rw=$('.sirows',sec),rows=$$('.sirows .rowb',sec),out=$('.siout',sec),head=$('.sihead',sec),ticks=$$('.siticks li',sec),n=rows.length;
-  let G=null;const measure=()=>{rw.style.height='';rows.forEach(r=>r.style.position='relative');const h=Math.max(...rows.map(r=>r.offsetHeight));rows.forEach(r=>r.style.position='');rw.style.height=h+'px';G={mob:innerWidth<760}};
+  let G=null;const measure=()=>{rw.style.height='';rows.forEach(r=>r.style.position='relative');const h=Math.max(...rows.map(r=>r.offsetHeight));rows.forEach(r=>r.style.position='');rw.style.height=h+'px';G={mob:innerWidth<=900}};
   const draw=p=>{if(!G)measure();const mob=G.mob,t0=mob?.2:.03,t1=mob?.8:.78,d=(t1-t0)/n;
     if(mob){head.style.opacity=(1-seg(p,.08,.14)).toFixed(2);head.style.transform=`translate3d(0,${(-seg(p,.08,.14)*30).toFixed(1)}px,0)`;br.style.opacity=seg(p,.14,.2).toFixed(2)}
     else{head.style.opacity='';head.style.transform='';br.style.opacity=''}
