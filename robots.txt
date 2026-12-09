@@ -1,0 +1,5 @@
+# All search engines and AI assistants may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.moreandother.com/sitemap.xml
