@@ -181,16 +181,18 @@ if(pairPin){const NE=D.NEEDS,X=D.EXP,n=NE.length,tl=$('#tL'),tr=$('#tR'),ov=$('#
     const o=cl((e-.75)/.25);ov.style.opacity=o.toFixed(2);ov.style.transform=`scaleY(${(0.6+0.4*o).toFixed(3)})`;
     const tx=k<n-1&&q>.8?1-cl((q-.8)/.12):k===0?1:cl((q-.08)/.2);[need,why,go].forEach(el=>el.style.opacity=tx.toFixed(2))});
 }
-/* ---------- strategic interventions: each brief row is crossed out and rewritten, then the outcome takes the screen ---------- */
-$$('.si').forEach(sec=>{const br=$('.brief',sec),rw=$('.sirows',sec),rows=$$('.sirows .rowb',sec),out=$('.siout',sec),head=$('.sihead',sec),n=rows.length;
-  let G=null;const measure=()=>{const cs=getComputedStyle(br);G={mob:innerWidth<760,avail:br.clientHeight-rw.offsetTop-parseFloat(cs.paddingBottom),tops:rows.map(r=>r.offsetTop+r.offsetHeight)}};
-  const draw=p=>{if(!G)measure();const mob=G.mob,t0=mob?.2:.03,t1=mob?.78:.74,d=(t1-t0)/n;
+/* ---------- strategic interventions: one row at a time; the original is struck through, our version replaces it, then the outcome takes the screen ---------- */
+$$('.si').forEach(sec=>{const br=$('.brief',sec),rw=$('.sirows',sec),rows=$$('.sirows .rowb',sec),out=$('.siout',sec),head=$('.sihead',sec),ticks=$$('.siticks li',sec),n=rows.length;
+  let G=null;const measure=()=>{rw.style.height='';rows.forEach(r=>r.style.position='relative');const h=Math.max(...rows.map(r=>r.offsetHeight));rows.forEach(r=>r.style.position='');rw.style.height=h+'px';G={mob:innerWidth<760}};
+  const draw=p=>{if(!G)measure();const mob=G.mob,t0=mob?.2:.03,t1=mob?.8:.78,d=(t1-t0)/n;
     if(mob){head.style.opacity=(1-seg(p,.08,.14)).toFixed(2);head.style.transform=`translate3d(0,${(-seg(p,.08,.14)*30).toFixed(1)}px,0)`;br.style.opacity=seg(p,.14,.2).toFixed(2)}
     else{head.style.opacity='';head.style.transform='';br.style.opacity=''}
-    rows.forEach((r,i)=>{const q=seg(p,t0+i*d,t0+(i+1)*d);r.style.setProperty('--s',e3(cl(q*1.8)).toFixed(3));r.style.setProperty('--n',e3(cl(q*1.8-.6)).toFixed(3))});
-    const f=cl((p-t0)/(t1-t0))*n,k=Math.min(n-1,Math.floor(f)),fr=f-k,prev=k?G.tops[k-1]:0,need=prev+(G.tops[k]-prev)*e3(cl(fr*1.6));
-    rw.style.transform=`translate3d(0,${(-Math.max(0,need-G.avail)).toFixed(1)}px,0)`;
-    const o=e3(seg(p,mob?.83:.8,mob?.93:.92));out.style.opacity=o.toFixed(3);out.style.transform=`translate3d(0,${((1-o)*28).toFixed(1)}px,0)`;out.style.visibility=o>0?'visible':'hidden'};
+    rows.forEach((r,i)=>{const q=(p-(t0+i*d))/d,last=i===n-1;
+      const en=i===0?1:e3(cl(q/.22)),ex=last?0:e3(cl((q-.84)/.16)),v=en*(1-ex);
+      r.style.opacity=v.toFixed(3);r.style.transform=`translate3d(0,${((1-en)*26-ex*26).toFixed(1)}px,0)`;r.style.visibility=v>0.001?'visible':'hidden';
+      r.style.setProperty('--s',e3(cl((q-.06)/.2)).toFixed(3));r.style.setProperty('--n',e3(cl((q-.18)/.24)).toFixed(3))});
+    const k=Math.min(n-1,Math.max(0,Math.floor((p-t0)/d)));ticks.forEach((t,i)=>t.classList.toggle('on',i<=k));
+    const o=e3(seg(p,mob?.84:.82,mob?.94:.93));br.style.setProperty('--o',o.toFixed(3))};
   let cur=0,tgt=0,run=false;
   addEventListener('resize',()=>{G=null;if(!RM)draw(cur)});
   const glide=()=>{cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.0008)cur=tgt;draw(cur);if(cur!==tgt)requestAnimationFrame(glide);else run=false};
