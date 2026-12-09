@@ -234,7 +234,7 @@ if(relayPin){const R=D.RELAY,n=R.length,L=$('#rL'),Rr=$('#rR'),O=$('#rO'),tA=$('
 /* ---------- forms: sent to Formspree, which emails them on ----------
    FORM_ENDPOINT is the one setting. Paste the address Formspree gives you,
    for example https://formspree.io/f/abcdwxyz, between the quote marks. */
-const FORM_ENDPOINT='https://formspree.io/f/YOUR_FORM_ID';
+const FORM_ENDPOINT='https://formspree.io/f/mjyrgrwp';
 function sendForm(f,out,thanks,done){
   f.addEventListener('submit',async e=>{
     e.preventDefault();out.classList.remove('err');
