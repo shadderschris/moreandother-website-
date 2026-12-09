@@ -910,3 +910,4 @@ p,dd,li{text-wrap:pretty}
 .xpn{margin-top:16px}
 @media(max-width:900px){.xpw li.wkh{display:none}.xpw li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.xpw li b{grid-row:span 2}.xpw li em{grid-column:2;margin-top:6px}}
 @media(max-width:600px){.xpw li{grid-template-columns:minmax(0,1fr);row-gap:6px}.xpw li b{grid-row:auto}.xpw li em{grid-column:auto;margin-top:2px}}
+.article ul{font-size:19px;line-height:1.6;padding-left:22px;margin:0 0 1.1em}.article li{margin-bottom:8px}.article li::marker{color:var(--cob)}
