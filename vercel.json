@@ -1,0 +1,108 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/perspective.html",
+      "destination": "/perspective/",
+      "permanent": true
+    },
+    {
+      "source": "/expertise.html",
+      "destination": "/expertise/",
+      "permanent": true
+    },
+    {
+      "source": "/approach.html",
+      "destination": "/approach/",
+      "permanent": true
+    },
+    {
+      "source": "/story.html",
+      "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/thinking.html",
+      "destination": "/thinking/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-intelligence.html",
+      "destination": "/thinking/when-intelligence-gets-cheap/",
+      "permanent": true
+    },
+    {
+      "source": "/thinking-m-pesa.html",
+      "destination": "/thinking/m-pesa/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/cookies.html",
+      "destination": "/cookies/",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/accessibility.html",
+      "destination": "/accessibility/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/story/",
+      "destination": "/our-story/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
