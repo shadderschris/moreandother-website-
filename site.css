@@ -792,3 +792,12 @@ p,dd,li{text-wrap:pretty}
 .prod .pq{align-self:start;text-wrap:balance}.prod .pdl>div{align-content:start}
 .dl h3{text-wrap:pretty}@media(max-width:600px){.dsv li{padding:6px 0;font-size:15px}}
 @media(max-width:600px){.prod .more{display:block;border-bottom:0;min-height:0;line-height:1.4;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-wrap:balance}}
+
+/* situations selector, Chris's brief 19:17 */
+.sel-cue{margin-top:12px!important;font-weight:600}
+.opp .chips button{display:grid;grid-template-columns:2.2em minmax(0,1fr);align-items:baseline;font-size:clamp(17px,1.45vw,20px)}
+.opp .chips .cn{font-size:13px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.opp .answer{display:flex;flex-direction:column}
+.opp .answer .ctas{margin-top:auto;padding-top:24px}
+.fsit{margin:0 0 4px;font-size:15px;color:var(--sub)}.fsit b{color:var(--ink)}
+.opp .chips button{text-wrap:pretty}
