@@ -282,5 +282,15 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
     if(k==='all')set(1,1);else if(k==='none')set(0,0);else if(k==='choose')show(true);else if(k==='save')set(pref.checked,an.checked)});
   document.addEventListener('click',e=>{if(e.target.closest('.ccopen')){e.preventDefault();show(true)}});
   /* scripts marked type="text/plain" data-consent="an" only run once analytics is agreed */
-  function activate(){const c=getConsent();document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(o=>{if(!c[o.dataset.consent])return;const n=document.createElement('script');[...o.attributes].forEach(x=>{if(x.name!=='type'&&x.name!=='data-consent')n.setAttribute(x.name,x.value)});n.text=o.text;o.replaceWith(n)})}
+  /* Google Tag Manager: loads only after analytics consent, never on first visit */
+  const GTM_ID='GTM-NV928PTC';let gtmOn=false;
+  function loadGTM(){if(gtmOn||!GTM_ID)return;gtmOn=true;window.dataLayer=window.dataLayer||[];
+    function gtag(){dataLayer.push(arguments)}
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s)}
+  /* when analytics is switched off later: remove Google Analytics cookies and reload so the tag is gone */
+  function dropGA(){document.cookie.split(';').map(x=>x.split('=')[0].trim()).filter(n=>/^(_ga|_gid|_gat)/.test(n)).forEach(n=>{
+    const h=location.hostname,d=h.replace(/^www\./,'');[h,'.'+d,d,''].forEach(dom=>{document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dom?'; domain='+dom:'')})})}
+  function activate(){const c=getConsent();if(c.an)loadGTM();else if(gtmOn){dropGA();location.reload();return}else dropGA();document.querySelectorAll('script[type="text/plain"][data-consent]').forEach(o=>{if(!c[o.dataset.consent])return;const n=document.createElement('script');[...o.attributes].forEach(x=>{if(x.name!=='type'&&x.name!=='data-consent')n.setAttribute(x.name,x.value)});n.text=o.text;o.replaceWith(n)})}
   if(getConsent().none)show(false);else activate()})();
