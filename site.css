@@ -1190,3 +1190,9 @@ p,li,dd,.lede{text-wrap:pretty}
  .hww-l h3{margin:0}
  .hww-l p{max-width:none;font-size:16px}
 }
+/* Hero body: set to the headline's measure, balanced lines */
+.hero .htext{display:grid;grid-template-columns:min-content;justify-content:start}
+.hero .htext .lede{max-width:none;font-size:clamp(18px,1.72vw,24px);line-height:1.5;text-wrap:balance;margin-top:clamp(26px,3vw,40px)}
+.hero .htext .ctas{margin-top:clamp(28px,3vw,40px)}
+@media(max-width:520px){.hero .htext{grid-template-columns:minmax(0,1fr)}.hero .htext .lede{font-size:18px;text-wrap:pretty}}
+@media(min-width:521px) and (max-width:900px){.hero .htext{grid-template-columns:minmax(0,1fr)}.hero .htext .lede{max-width:31em;font-size:20px}}
