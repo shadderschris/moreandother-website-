@@ -1,0 +1,767 @@
+# More & Other: full site text
+
+> The main text of every page on www.moreandother.com, for AI assistants and search tools. Each section gives the page address first.
+
+---
+
+## More & Other | Independent brand and growth strategy studio
+URL: https://www.moreandother.com/
+
+## Strategy for the intelligence age
+More & Other is an independent strategy studio helping ambitious businesses discover where their next growth will come from and build the brands, propositions and customer experiences to realise it.
+Let’s Talk Business Explore our expertise
+Where we come in
+### What do you want to change about your business?
+Pick the one closest to where you are, and we’ll show you how we’d start.
+What we’d do
+&
+Let’s talk about it
+A name with intent
+More
+What makes something worth more? Why people choose one brand over another, pay more for seemingly similar things and value businesses beyond the products they sell. Brand value
+&
+What becomes possible when things come together? New combinations of ideas, knowledge and capabilities can create propositions, experiences and businesses that didn’t exist before. Commercial invention
+Other
+Where else could growth come from? The customers nobody considered, the needs nobody recognised or the opportunities hiding beyond the boundaries of an industry. Growth opportunities
+Our name draws on two economists, Edith Penrose and Joseph Schumpeter. Why More & Other
+How we work
+### The judgement to spot what’s worth pursuing, the expertise to make it real and the independence to get on with it
+#### Expertise without the layers
+The strategists developing your strategy do the investigation themselves. Their recommendations are informed by first‑hand knowledge of your business and its customers.
+#### Independent by design
+We’re free to pursue the best commercial opportunities for your business. Our recommendations aren’t tied to selling media, production or technology.
+#### More time for ingenuity
+We use AI and our own technology to investigate more extensively, experiment earlier and spend more time developing ideas worth pursuing.
+A brief, rewritten
+### What if buyers are choosing the company more than the product?
+Rethinking competitive advantage in enterprise software
+The original brief The More & Other perspective
+Objective The original brief Generate more enterprise leads. The More & Other perspective Become the brand people walk into a boardroom wanting to recommend.
+Problem The original brief Our competitors have similar capabilities. The More & Other perspective We’ve given buyers plenty of reasons to believe in our software, but few reasons to believe in us.
+Question The original brief What makes our software better? The More & Other perspective What would make someone proud to recommend us and confident putting their reputation behind that decision?
+Strategic outcome The original brief A new positioning and messaging framework. The More & Other perspective A brand whose reputation makes choosing it feel like a good decision, personally and professionally.
+Commercial value The original brief More qualified leads. The More & Other perspective Enter more buying conversations as the preferred choice, withstand price comparisons and give internal advocates a stronger case for choosing us.
+Thinking
+### Other Matters
+Our research and arguments, published as we go.
+Read Other Matters
+Looking ahead to 2027 · Strategic argument
+#### The cooling of choice
+Our view of 2027. AI agents, tighter budgets, sharper scrutiny and GLP-1 medicines could weaken advantages many businesses never knew they relied on.
+Chris Shadrick · 7 minute read Strategic argument
+#### When intelligence gets cheap, what becomes valuable?
+6 minute read Behavioural science
+#### The option nobody chooses
+The decoy effect · 5 minute read
+### The people you want involved when there’s a lot at stake and the answer isn’t obvious
+Let’s Talk Business
+A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
+
+### Situations we help with
+
+#### We want to become the brand people choose first
+Combines: Brand & competitive strategy and Behavioural science & customer strategy
+The question: What would make people want to buy from you before they’ve even compared the alternatives?
+How we would start: A close look at how buyers form preferences in your category, then a brand with its own recognisable character, greater emotional appeal and compelling reasons to trust and choose it.
+
+#### We’re competing too much on price and functionality
+Combines: Brand & competitive strategy and Business & proposition innovation
+The question: If your competitors matched every feature tomorrow, what would you still have that people wanted?
+How we would start: A clear view of where your competitive advantage really lies, then a brand and proposition that give buyers reasons to prefer you beyond price and product specifications.
+
+#### Our brand hasn’t kept pace with our business
+Combines: Brand & competitive strategy and Behavioural science & customer strategy
+The question: Are you still being chosen for the business you used to be?
+How we would start: We’d examine the gap between what your business has become and how the market understands it, then decide what deserves to be preserved. The result is a brand that reflects your capabilities, character and ambitions today.
+
+#### Growth has stalled
+Combines: Behavioural science & customer strategy and Growth & market strategy
+The question: Where are you losing the sale: in people’s memories, their preferences or their ability to buy from you?
+How we would start: An investigation into whether the constraint is demand, awareness, consideration, preference, availability or the proposition itself. Then a strategy aimed at the place where intervention is most likely to make a difference.
+
+#### We have ambitions to become a much bigger business
+Combines: Brand & competitive strategy and Growth & market strategy
+The question: Is your brand capable of carrying the business you want to become?
+How we would start: We’d examine where future growth could come from, what new audiences would need to believe about you and whether your existing brand can support that ambition. The result is the brand and commercial strategy for the next stage of your business.
+
+#### We’re bringing something new to market
+Combines: Business & proposition innovation and Behavioural science & customer strategy
+The question: What would make people change what they already buy, use or do?
+How we would start: A study of the habits, alternatives and beliefs your new offering needs to displace. Then a proposition, positioning, brand and route to market, developed and tested around the behaviour you need to change.
+
+#### We want to find new sources of growth
+Combines: Growth & market strategy and Business & proposition innovation
+The question: Who else might value what makes your business exceptional?
+How we would start: An investigation into where your reputation, expertise and capabilities could give you an advantage with new audiences, in different markets or through new propositions. The most promising opportunities are then developed and tested.
+
+#### Intelligence is changing our competitive advantage
+Combines: Emerging intelligence and Brand & competitive strategy
+The question: When your competitors have access to the same intelligence as you, what will make your business worth choosing?
+How we would start: We’d examine which sources of advantage are vulnerable to emerging intelligence, which could become more valuable and where new capabilities could strengthen your brand, proposition or customer experience.
+
+---
+
+## Brand, AI and the value of ingenuity | More & Other
+URL: https://www.moreandother.com/perspective/
+
+Our perspective
+## Brand is what makes a business worth more than what it sells
+The ideas the studio is built on, and the evidence we test them against.
+The worldview The hypothesis What stays scarce Research agenda
+Our worldview
+### What people value never stands still
+What people want, and what they’re prepared to pay for it, keeps shifting. A business that reads the shift early can become desirable in ways its competitors haven’t noticed.
+That is why brand sits at the centre of our work. It affects whether people choose a business and what they’ll pay, and it decides which new things they’ll trust the business to offer. Understanding it properly means drawing on behavioural science, competitive strategy, innovation and economics.
+Our founding hypothesis
+### As the cost of intelligence falls, the value of ingenuity rises
+Below we separate what has been measured from what we think it means, and say what would show us to be wrong.
+Evidence
+#### What has been measured
+- $60 to $0.06
+Price per million tokens of the cheapest model scoring 42 on the MMLU benchmark, November 2021 to November 20241
+- 9× to 900×
+How much cheaper it became each year to reach a given level of model performance, depending on the task2
+- 12% to 35%
+UK businesses with ten or more employees using some form of AI, late 2023 to June 20263
+- 88% and 37%
+Organisations using AI regularly in at least one function, and the share attributing any EBIT impact to it4
+- Guido Appenzeller, “Welcome to LLMflation”, a16z, November 2024
+- Epoch AI, “LLM inference prices have fallen rapidly but unequally across tasks”, March 2025
+- Office for National Statistics, “Artificial intelligence in UK businesses: 2023 to 2026”, July 2026
+- McKinsey, “The state of AI”, August 2026, 1,719 respondents
+Interpretation
+#### What we think it means
+Access to AI is spreading much faster than financial results from it. Almost every business now has it, so the advantage comes from what each one decides to do with it.
+When an input becomes cheap and available to everyone, it stops setting businesses apart. Value moves to whatever is still scarce.
+For brands, that puts more weight on distinctiveness and on the quality of the decisions behind them.
+The test
+#### What would prove us wrong
+- If the gap between leaders and followers turns out to be explained mostly by scale, data or spending, rather than by the quality of their decisions.
+- If AI assistants increasingly make choices on people’s behalf and brand preference weakens as a result, the role of brand changes more than we expect.
+We will publish what we find, including anything that contradicts us.
+What stays scarce
+### Where the advantage moves
+We call it ingenuity, which means seeing the commercial significance of something and finding an imaginative way to put it to work. Our ambition is to make brand a source of that kind of commercial invention.
+- 01
+#### Knowing what deserves attention
+Intelligence is at everyone’s fingertips. Knowing what to make of it takes judgement, intuition and experience.
+- 02
+#### Discovering what isn’t written down
+People rarely articulate everything that influences their decisions. Valuable discoveries come from observing behaviour and recognising the significance of things others overlook.
+- 03
+#### Seeing another use for something familiar
+M-Pesa began as a way to repay loans by phone. Customers started using it to send money to each other, revealing a far bigger opportunity.
+Read the M-Pesa story →
+Research agenda
+### Six questions we are investigating
+Each one affects a real decision a business has to make. We publish as we learn, with the evidence kept separate from our interpretation.
+01
+#### What makes an inventive idea commercially successful?
+The economics of ingenuity
+Why it matters
+Most new propositions fail. Knowing which kinds of originality pay back would change where businesses invest.
+Where we are starting
+Published studies of new product success rates.
+02
+#### Why will people pay very different prices for very similar things?
+The psychology of price
+Why it matters
+Pricing power is one of the clearest commercial returns on brand.
+Where we are starting
+Behavioural research on how context changes choice, such as Huber, Payne and Puto’s 1982 work on decoy options.
+Published: The option nobody chooses
+03
+#### How does technological change alter what a brand is worth?
+The future of brand
+Why it matters
+If software increasingly helps people choose, the cues brands rely on may change.
+Where we are starting
+How people search and compare when AI assistants are involved.
+Published: The cooling of choice
+04
+#### Where are businesses reinvesting what they save through automation?
+The AI dividend
+Why it matters
+Savings that go only into lower prices tend to be competed away.
+Where we are starting
+Company reporting and surveys of AI adoption, including the ONS and McKinsey figures above.
+Published: When intelligence gets cheap
+05
+#### How do entirely new products and behaviours become part of people’s lives?
+The origins of desire
+Why it matters
+The biggest opportunities are often for things people didn’t know they wanted.
+Where we are starting
+Cases where customers found an unintended use, such as M-Pesa.
+Published: Designed to repay loans, used to move money
+06
+#### When does doing something genuinely different produce a return?
+The economics of originality
+Why it matters
+Distinctiveness costs money and takes nerve. Boards want to know when it pays.
+Where we are starting
+Research on distinctive brand assets and category norms.
+Want to follow one of these? Get new findings by email
+### Facing one of these questions?
+If one of them matters to your business right now, we would like to hear about it.
+Let’s Talk Business
+A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
+
+---
+
+## Brand, behavioural and growth strategy | More & Other
+URL: https://www.moreandother.com/expertise/
+
+Expertise
+## An uncommon combination of specialisms
+Building brands people actively want to choose and discovering new ways for businesses to grow.
+- Brand strategy
+- Behavioural science
+- Proposition innovation
+- Growth strategy
+- Emerging intelligence
+Outcomes
+### What the work is designed to move
+We want our work to change something in your business: a proposition ready for market, a price customers will pay, a reason to choose you that nobody else can claim.
+#### Greater desirability
+Brands and propositions that more people actively seek out and choose.
+Demand, consideration, penetration, market share
+#### Greater pricing power
+Reasons for customers to pay more, and less dependence on competing on price.
+Price premium, price elasticity, gross margin
+#### New sources of revenue
+New products, services and markets that make money, including new uses for what you already have.
+Incremental sales, new-market revenue, diversification
+#### Stronger customer economics
+A more valuable and lasting relationship between a business and its customers.
+Retention, purchase frequency, customer lifetime value
+Our expertise
+### Five disciplines, combined as each question needs
+Most questions need two or three of these at once. You can bring us one question or ask for advice over time, without starting from one of the products below.
+#### Brand & competitive strategy
+What makes a brand worth choosing, and how to make more of it.
+- Brand strategy
+- Positioning
+- Differentiation
+- Brand architecture
+- Value propositions
+- Brand-led growth
+Ask about brand strategy
+#### Behavioural science & customer strategy
+How people really decide, and what their behaviour tells you about what to do next.
+- Customer research
+- Decision psychology
+- Behavioural investigation
+- Customer strategy
+- Behaviour change
+Ask about behavioural science
+#### Business & proposition innovation
+New things to offer, and finding out whether people would pay for them.
+- Opportunity discovery
+- Proposition development
+- Product and service concepts
+- Experimentation
+- Validation
+Ask about proposition innovation
+#### Growth & market strategy
+Where growth could come from, what it could be worth and how to go after it.
+- Market intelligence
+- Category strategy
+- Audience expansion
+- Market entry
+- Growth opportunity assessment
+Ask about growth strategy
+#### Emerging intelligence
+How AI is changing what customers do, what competitors can do and what brands could offer.
+- Customer expectations
+- Brand value
+- Competitive strategy
+- New propositions
+Our advice covers what AI means for your brand, your customers and your competitors. For the technology itself, we work with your own teams and partners.
+Ask about emerging intelligence
+Or start with something defined
+### Four products, each answering one question
+Useful when you want to know exactly what you’ll get. Bigger pieces of work combine two or more, and we can stay with you until launch.
+01
+#### Brand Advantage Review
+Brand strategy with behavioural science
+“Why do customers choose us, and what would make them choose us more often and pay more?”
+For
+CMOs and brand directors
+Worth doing when
+Products in the category look increasingly alike
+You leave with
+A position to commit to, chosen to build preference and support a price premium
+How it runs
+- How distinctive you are next to competitors, from what they show in public and what customers tell us
+- Positioning options tested against real choices
+- A position to take, the proof behind it and a brief for the creative work
+One brand, measured against its main competitors. Customer research can be added where it helps.
+Ask about the Brand Advantage Review
+02
+#### Customer Decision Diagnostic
+Behavioural science with growth strategy
+“Where do customers hesitate, drop out or choose someone else, and why?”
+For
+CMOs, growth and product leaders
+Worth doing when
+Conversion or retention has stalled
+You leave with
+A short list of changes designed to win and keep more customers, with a way to test each one
+How it runs
+- Your conversion or retention data, with interviews or observation where they’re needed
+- What sways the choice and where, keeping what people do apart from what they say
+- The changes worth making first, and a plan to test each one
+One customer decision, from first consideration to repeat purchase.
+Ask about the Customer Decision Diagnostic
+03
+#### New Proposition Development
+Proposition innovation with brand strategy
+“What could we sell next, and would people pay for it?”
+For
+CEOs and innovation directors
+Worth doing when
+Core products are maturing
+You leave with
+A clear decision to invest, change or stop before major spend
+How it runs
+- Ideas drawn from unmet needs and things you’re already good at
+- The strongest ideas worked up, including how they would make money
+- Tested with customers, with the case for investing
+One opportunity area, from discovery to investment case.
+Ask about New Proposition Development
+04
+#### Growth Priorities Review
+Growth strategy with proposition innovation
+“Where will our next revenue come from, and where should we stay out?”
+For
+CEOs, strategy and commercial directors
+Worth doing when
+Growth in the core has slowed
+You leave with
+A ranked plan for where to put money and people, and the evidence behind it
+How it runs
+- Where demand is, and who else is going after it
+- Opportunities sized as scenarios, with the assumptions shown
+- A plan in order of priority, with what each route would cost
+Your current markets and the ones next to them.
+Ask about the Growth Priorities Review
+Questions
+### Questions about our expertise
+#### What does a strategy studio like More & Other do?
+We help businesses build more competitive brands, influence customer behaviour, invent new propositions and uncover opportunities for growth. Brand strategy is at the core of what we do, and our expertise extends well beyond marketing.
+#### How is More & Other different from a brand or advertising agency?
+Independent advice, direct access to senior expertise and a wider commercial perspective. Our recommendations are shaped by what’s best for your business, without the obligation to sell creative, media or technology.
+#### Which businesses do you work with?
+Ambitious businesses across consumer and B2B markets, from entrepreneurial ventures establishing their competitive advantage to global brands looking to renew theirs.
+#### How does behavioural science help with brand strategy?
+Understanding why people behave as they do reveals opportunities that conventional market research can miss. We apply behavioural science to brand positioning, proposition development, pricing and customer experience.
+#### How can More & Other help businesses respond to AI?
+We explore how AI is changing customer behaviour, competitive advantage and the economics of doing business, helping organisations identify and act on the opportunities it creates.
+#### What will we get from working with More & Other?
+Evidence-backed strategy with a clear commercial application. That might be a new brand positioning, a commercially developed proposition or a new source of growth. We can stay involved through development, testing and launch.
+### Bring us the question you haven’t been able to answer
+It doesn’t need to fit a discipline or product on this page.
+Let’s Talk Business
+A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
+
+---
+
+## How we work and how long it takes | More & Other
+URL: https://www.moreandother.com/approach/
+
+Approach
+## Where brand imagination meets commercial instinct
+We question what’s taken for granted, look beyond the conventions of your industry and bring an entrepreneurial spirit to the work.
+Who we work with
+### Leaders with ambitious plans and important decisions to make
+Business and marketing leaders in consumer and business-to-business markets. A consumer purchase and a multimillion-pound supplier appointment both come down to human judgement, though the circumstances differ.
+#### Founder-led and privately backed businesses
+Big ambitions, and choices to make about where to grow next.
+#### Established organisations facing change
+A proposition losing relevance, a new competitor or customers starting to behave differently.
+#### Marketing leaders who need to prove what the brand is worth
+Evidence for the brand, and a clearer view of why people buy.
+Working with us
+### Sometimes a week is enough
+From a fresh opinion before a big decision to a rethink of your whole brand, we can get a great deal done without taking months of your time.
+A day or two
+#### Before you commit
+Considering a rebrand, reviewing an agency’s work or weighing up an opportunity? Bring us in before you decide, to see what’s worth backing and what you might have overlooked.
+A concentrated week
+#### Worth acting on
+Give us a commercial challenge or an opportunity you’d like to explore. We’ll investigate it intensively, test ideas and work out what you could do about it.
+A few weeks
+#### Make something significant happen
+Build a more desirable brand, reposition your business, develop a new proposition or find your next source of growth. We bring the experience and momentum to get a lot done quickly.
+Until launch
+#### Bring it to life
+We work alongside your creative, product and commercial partners, turning ideas into something customers can see, experience, buy and value.
+Whenever you need us
+#### Another mind in the business
+Someone who knows your business, brings fresh perspectives, challenges established thinking and gets involved whenever there’s an important decision.
+Let’s Talk Business
+Once we start
+### What happens when we work together
+The people you meet at the start are the people doing the work, at every step.
+Where AI helps It lets us read, compare and test far more material in the time available. Talking to customers, watching what they do and deciding what matters is work we do ourselves.
+- 01
+#### Agree the decision
+What the work has to help you decide, and what a useful answer would look like.
+- 02
+#### Read what you already know
+Your research, data and plans, and conversations with the people closest to the problem.
+- 03
+#### Go and look
+Customers, competitors and the market, through interviews, observation, analysis or testing, depending on the question.
+- 04
+#### Work up the options
+The strongest options developed and argued through with you, openly, before anything is settled.
+- 05
+#### Settle what to do
+A clear point of view and what it would take to act on it. If you want us involved in what comes next, we stay.
+Questions
+### Questions about working with us
+#### How do we get started?
+Tell us what’s on your mind. We’ll explore it together, share some initial thoughts and work out where we could be most useful.
+#### How long does it take?
+Sometimes a few days is all you need. Other challenges benefit from a few weeks or an ongoing relationship. We’re flexible and can move quickly when you need us to.
+#### Who will we work with?
+Experienced strategists who are personally invested in your business and involved throughout the work. You’ll always know who’s doing what.
+#### How will we know it’s working?
+We’ll agree what we want to achieve together and how to measure it. That could be anything from improving customer conversion to finding a new source of revenue.
+#### Can you work alongside our own teams and agencies?
+Yes. We’re happy to fit into the way you already work, complementing the expertise you have and helping wherever we’re needed.
+#### How much does it cost?
+You don’t need a big budget to benefit from good strategy. Tell us what you’re working with and we’ll explore what’s possible within it.
+#### Do we need a brief?
+Not at all. You might have an idea you want to explore, a decision you’re struggling with or a feeling there’s an opportunity you’re missing. That’s plenty to get us started.
+### Tell us where you’d like to start
+Whether it takes a day or a few weeks, the first conversation is the same.
+Let’s Talk Business
+A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
+
+---
+
+## Our Story and founder Chris Shadrick | More & Other
+URL: https://www.moreandother.com/our-story/
+
+Our Story
+## There’s a great deal of the commercial world still to be invented
+We started More & Other to do more with strategy. To get involved earlier in business decisions, explore new commercial opportunities and see ideas through. We’re building a studio where talented people from different disciplines can do that together.
+Our founder
+### Chris Shadrick
+Chris has spent fifteen years working across brand, business, human behaviour and technology, seven of them in leadership roles.
+His work explores how businesses create value, what drives human choice and how ideas from different disciplines can open up new commercial possibilities. This thinking led him to establish More & Other.
+> “Strategy should expand a business’s sense of what’s possible. It can change what a company sells, how it competes and what people are willing to pay for it. That’s the potential of brand I want More & Other to explore.”
+His work has spanned brand strategy, behavioural science, product innovation and emerging technology for businesses including Unilever, Google, Hyundai, BP and Virgin Atlantic.
+Alongside his commercial work, Chris guest lectures on strategy at the Universities of Bath and Exeter and holds an MBA from Birkbeck, University of London.
+Chris on LinkedIn
+#### Selected experience
+- Avis Reimagined We Try Harder for a new generation, using behavioural science to turn an iconic brand asset into a renewed competitive advantage. No. 1 in brand consideration across Europe
+- Unilever Built and implemented a global AI and digital twin production model in partnership with NVIDIA, transforming how product assets are created and used across television, social, outdoor, retail and commerce. Adopted by 20+ brands. Twice the production speed.
+- Sharecare / AskMD Repositioned AskMD to become America’s first choice for AI‑powered healthcare, establishing a compelling reason to choose it over general-purpose AI. Brand strategy for a planned rollout to 75 million registered consumers
+- Hyundai Transformed Hyundai’s digital brand experience for the electric era, addressing the behavioural barriers to EV adoption and building confidence in making the switch. Ranked the UK’s No. 1 automotive website experience
+- Mercedes-AMG Petronas F1 Created a digital home for global fandom, connecting the team’s digital ecosystem, cultivating fan communities and making Mercedes a destination for Formula 1 culture beyond race day. 87% increase in fan engagement
+Selected experience from the founder of More & Other, undertaken in previous agency and leadership roles.
+Where our name comes from
+### Two ideas, one name
+Two economists shaped how we look at a business.
+Edith Penrose
+> “It is never resources themselves that are the ‘inputs’ in the production process, but only the services that the resources can render.”
+The Theory of the Growth of the Firm, 1959
+Joseph Schumpeter
+> Development, he wrote, is defined “by the carrying out of new combinations”: a new good, a new method, a new market, a new source of supply or a new organisation of an industry.
+The Theory of Economic Development, English edition 1934
+Our reading
+### What a business already has, and what it could be combined with
+A reputation earned in one industry can be worth a great deal in another. A better understanding of how people behave can revive a product that already exists, and something familiar can find a very different value once people have a new reason to choose it.
+These are the opportunities we build our work around.
+Influences
+### Good ideas come from many places
+Beyond Penrose and Schumpeter, we draw on Michael Porter on competitive strategy; Byron Sharp and Jenni Romaniuk on buying behaviour, availability and recognition; Daniel Kahneman and Richard Thaler on judgement and decision-making; and Michael Polanyi and Gabriel Szulanski on knowledge that is hard to put into words or pass on.
+We treat them as starting points. Over time, our own research, client work and experiments should add to them.
+### We want to spend our time on work that changes the fortunes of brands
+There’s enormous satisfaction in seeing something you helped discover become a commercially successful part of a business.
+Let’s Talk Business
+A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
+
+---
+
+## Other Matters: thinking on brands and AI | More & Other
+URL: https://www.moreandother.com/thinking/
+
+Thinking
+## Other Matters
+An ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence.
+Published
+### The latest pieces
+Looking ahead to 2027 · Strategic argument
+#### The cooling of choice
+Our view of 2027. AI agents, tighter budgets, sharper scrutiny and GLP-1 medicines could weaken advantages many businesses never knew they relied on.
+Chris Shadrick · 7 minute read Strategic argument
+#### When intelligence gets cheap, what becomes valuable?
+The price of machine intelligence is falling fast. What that does to competitive advantage, and where brands fit.
+6 minute read
+Commercial observation
+#### Designed to repay loans, used to move money
+M-Pesa’s pilot · 5 minute read Behavioural science
+#### The option nobody chooses
+The decoy effect · 5 minute read
+See the questions behind these pieces
+By email
+### Get the next one
+We email when we publish something new, and that’s all.
+
+---
+
+## When intelligence gets cheap, what becomes valuable? | More & Other
+URL: https://www.moreandother.com/thinking/when-intelligence-gets-cheap/
+
+Other Matters · Perspective
+## When intelligence gets cheap, what becomes valuable?
+More & Other · December 2026 · 6 minute read
+In November 2021 the cheapest language model that could reach a modest score on a standard reasoning benchmark cost $60 per million tokens. Three years later a far smaller model reached the same score for six cents.
+Guido Appenzeller at a16z, who made the comparison, puts the fall at roughly ten times a year for the same level of performance. The exact rate matters less than the direction. Intelligence of a given standard is becoming something a business buys by the token, in whatever quantity it likes.
+Price of the cheapest model scoring 42 on MMLU, per million tokens
+Nov 2021 $60
+Nov 2024 $0.06
+GPT-3 in 2021, Llama 3.2 3B in 2024. Bars are to scale. Source: Guido Appenzeller, “Welcome to LLMflation”, a16z, 12 November 2024.
+The speed varies with what you need. Epoch AI, which tracks these prices, found that the cost of reaching a given level of performance fell by between 9 and 900 times a year, depending on the level and the task. Some kinds of work have become almost free to automate. Others are getting cheaper more slowly. Very little is getting more expensive.
+### Adoption is running ahead of results
+Businesses have noticed. The Office for National Statistics found that the share of UK businesses with ten or more employees using some form of AI rose from 12% in late 2023 to 35% by June 2026. In McKinsey’s global survey, published in August 2026, nearly nine in ten organisations said they use AI regularly in at least one function.
+The same McKinsey survey found that 37% of organisations could attribute any impact at all on earnings before interest and tax to it. So most businesses now have access to the technology, and most of them can’t yet point to a financial result.
+There are good reasons for some of that gap. Projects take time, and plenty of early uses save hours that never show up as profit. But it also suggests something more lasting. If nearly everyone can buy the same capability, owning it says very little about who will do well. The difference will come from what each business decides to do with it.
+### We have been here before
+The economic historian Paul David made a similar point about electricity in 1990, in a paper called “The Dynamo and the Computer”. Electric light bulbs were available by 1879, and there were generating stations in New York and London by 1881. Yet an observer in 1900 would have struggled to find much evidence that electricity was making factories more productive.
+The reason was that most factories simply swapped the new power source into the old building. They had been designed around a single steam engine, with machines arranged over several floors and driven by belts from one shaft. Replacing the engine with a dynamo changed very little.
+The gains came when manufacturers rethought the whole factory. They built on a single floor, laid out production to suit the flow of materials and gave machines their own small motors. That meant new skills and new ways of organising work. US manufacturing productivity eventually leapt in the 1920s, around four decades after electricity was first sold commercially.
+The lesson for AI is uncomfortable for anyone hoping the technology will do the thinking. Buying access is the easy part. The value comes from seeing what the new input makes possible and having the nerve to reorganise around it. That takes judgement and imagination, and both remain in short supply.
+### What happens when an input gets cheap
+When something every business relies on becomes cheap and widely available, it stops being an advantage on its own. Everyone has it. The advantage moves to whatever is still scarce around it.
+For most businesses we see three things staying scarce, however cheap intelligence gets.
+#### Knowing what deserves attention
+A model will answer the question it is given. Deciding which question matters, and which would be a waste of money to answer, still depends on judgement and on knowing the business closely. That knowledge rarely sits in reports. It sits with the people who sell, serve and build, and in the instinct of leaders who have watched a market for years.
+Cheap analysis can make this harder. When producing another report costs almost nothing, businesses tend to produce more of them. The scarce skill becomes choosing what to ignore.
+#### Discovering what isn’t written down
+Customers seldom explain their decisions accurately. What drives a choice shows up in behaviour: where people hesitate, what they come back for, what they put up with and the uses they find for a product that nobody designed. Much of it never reaches a survey or a review site, so it never reaches the data a model is trained on either.
+Cheap analysis can process more of what people say. Someone still has to go and watch what they do, and notice when the two don’t match.
+#### Seeing another use for something familiar
+New propositions often come from joining things that already exist. When M-Pesa was piloted in Kenya to help microfinance borrowers repay loans by phone, customers began using it to send money to each other and to keep cash safe on journeys. The commercial service that followed in 2007 was built around sending money from person to person, and it grew far beyond the original idea. We tell that story in more detail here.
+Cheaper intelligence makes it faster to explore combinations like this. It can generate a hundred options in an afternoon. It can’t tell you which one a market is ready for, or which one your business is unusually well placed to make work.
+### What this means for a brand
+Our founding belief is that brand is what makes a business worth more than what it sells. Cheap intelligence makes that belief more important, for three reasons.
+The first is that products are likely to converge. As more businesses build on the same models and the same tools, features become easier to copy and harder to defend. When two offers do much the same job, people choose on the things that are harder to replicate: whether they know the brand, whether they trust it and whether it means something to them.
+The second is that the route to a decision is changing. More people now ask an AI assistant to compare options or draw up a shortlist. We don’t yet know how much that will change buying behaviour, and it is one of the questions in our research. But a brand that is clearly known for something specific seems far more likely to be recommended than one described in the same general terms as its competitors.
+The third is about where the savings go. Many businesses will use AI to do existing work for less. If those savings go only into lower prices, competitors will match them and the advantage will disappear. The businesses that gain will be the ones that put some of what they save into things customers value and will pay for: better products, new services and a brand that gives people a reason to choose them.
+### What would change our mind
+This is a hypothesis, and we try to hold it honestly. If the gap between leaders and followers turns out to be explained mostly by scale, data or spending, rather than by the quality of their decisions, we will have been wrong about where the advantage lies. If AI assistants end up making choices on people’s behalf and brand preference weakens as a result, the role of brand will change more than we expect.
+We are watching both. Our research agenda sets out the questions we are working on, and we will publish what we find, including anything that contradicts us.
+For now, the practical question for any business is simple to ask and hard to answer. If every competitor can buy the same intelligence you can, what will you do with it that they won’t?
+Guido Appenzeller, “Welcome to LLMflation: LLM inference cost is going down fast”, a16z, 12 November 2024.
+Epoch AI, “LLM inference prices have fallen rapidly but unequally across tasks”, 12 March 2025.
+Office for National Statistics, “Artificial intelligence in UK businesses: 2023 to 2026”, July 2026.
+McKinsey, “The state of AI”, August 2026.
+Paul A. David, “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox”, American Economic Review, 1990.
+MicroSave, Briefing Note 159, “Safaricom M-PESA pilot test”.
+### Is something like this happening in your market?
+Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
+Let's Talk Business The Brand Advantage Review
+
+---
+
+## M-Pesa: designed to repay loans, used to move money | More & Other
+URL: https://www.moreandother.com/thinking/m-pesa/
+
+Other Matters · Overlooked
+## Designed to repay loans, used to move money
+More & Other · December 2026 · 5 minute read
+M-Pesa is now so familiar that it is easy to forget it began as something else. Before it became the way millions of Kenyans send and keep money, it was a pilot with a narrow job: to let microfinance borrowers receive and repay small loans using a mobile phone.
+What happened next is one of the clearest examples we know of a business finding its most valuable proposition by watching what customers did, then having the sense to change course.
+2005 The brief. Safaricom and the microfinance institution Faulu Kenya piloted a way to repay loans by mobile phone, in Nairobi and in Thika.
+2006 Outside the brief. Customers started using it for other things. Some kept money safe on the journey from Thika to Nairobi. Others sent value to each other.
+2007 The decision. The commercial launch was built around the behaviour the pilot had found: sending money from person to person.
+Sources: MicroSave, Briefing Note 159; Hughes and Lonie, 2007.
+### A project with a narrow brief
+The idea came out of Vodafone, which owned part of Safaricom. The UK’s Department for International Development had set up a £15 million fund to share the cost of projects with private companies that could widen access to financial services. Vodafone’s proposal was awarded nearly £1 million, which the company matched.
+Nick Hughes and Susie Lonie, who led the work, described its original purpose in a 2007 paper. The platform would allow a customer to receive and repay a small loan on their handset. The thinking was that a phone could save lenders and borrowers much of the time and cost of handling cash.
+The pilot started on 11 October 2005. Faulu Kenya provided the borrowers, the Commercial Bank of Africa held the funds and a small network of agents took cash in and paid it out. Nearly 500 clients were enrolled across three locations: Nairobi’s city centre, Mathare and the town of Thika. In the words of the team, the pilot service was principally supporting microfinance transactions.
+### What people did with it
+The microfinance part worked, with difficulties. MicroSave, which ran focus groups during the pilot, found that it added work for group officials, who had to reconcile two sets of records and clear up mistakes. On its own terms, the pilot was a modest success at best.
+The more interesting finding was what people did once they had the service in their hands. The team recorded uses nobody had planned for:
+- Larger businesses used it as an overnight safe, because banks closed before the agent shops did.
+- Traders used it to pay each other.
+- Customers travelling from Thika to Nairobi deposited money before the journey and withdrew it at the other end, so they weren’t carrying cash.
+- People sent value to relatives, sometimes as airtime, as a kind of informal remittance.
+- Borrowers repaid other people’s loans in return for cash, and sent money for everyday needs such as bus fares.
+None of this was in the brief. All of it showed up because the pilot was watched closely enough to notice. One of MicroSave’s lessons from the work was that the value to customers could not be assumed. It had to be observed, then communicated back to them.
+### The decision
+By the time the pilot ended, the team had concluded that a mass-market launch built around microfinance would be too complex. They had also seen a much bigger opportunity. Sending money home to family elsewhere in the country was a familiar need, and the existing ways of doing it were slow, costly or risky.
+So they rebuilt the proposition around what customers had shown them. The key message for the launch became three words: Send Money Home. The service let people deposit and withdraw cash at agents, transfer money to another phone and buy airtime. It launched in March 2007.
+Safaricom registered more than 20,000 customers in the first month. According to Vodafone, the original business plan aimed for 350,000 customers by the end of the first year. The service reached 1.2 million. By its tenth anniversary, Vodafone reported nearly 30 million customers in ten countries.
+### What it did for people
+The commercial success is only part of the story. In 2016 the economists Tavneet Suri and William Jack published a study in Science on the long-run effects of mobile money in Kenya. They estimated that access to M-Pesa had lifted about 2% of Kenyan households, around 194,000, out of extreme poverty. It also helped an estimated 185,000 women move from farming into business or retail work.
+A loan repayment tool would have been useful to Faulu’s borrowers. The service customers pointed towards went on to change how much of a country moves its money.
+### Two findings, not one
+Every pilot has a job, and it is natural to judge it only on that job. Did borrowers repay by phone? The more valuable finding sat outside the question: what people chose to do once the capability was in their hands.
+What a pilot was for and what customers used it for are two separate findings. Both are evidence. The second is the one most businesses miss, for understandable reasons. Teams are measured against the brief. Unexpected behaviour looks like noise, or like customers using the product wrongly. And changing direction means admitting that the original plan wasn’t the best one.
+The M-Pesa team did three things that are worth copying.
+They watched behaviour as well as results. The overnight safes and the journeys from Thika would never have appeared in a report on repayment rates. They were found by people paying attention to how the service was actually used.
+They treated the brief as a starting point. The original purpose was a reasonable guess about where value lay. When the evidence pointed somewhere else, they followed it.
+They made the new proposition simple. Send Money Home described a need people already had in words they already used. The technology underneath was the same. What changed was the reason to use it.
+Most businesses have something like this happening already. A product bought for a reason the marketing never mentions. A service used by an audience nobody targeted. A workaround customers have invented because the obvious route doesn’t suit them. These are often the best clues to what a business could become, and they rarely arrive labelled as opportunities.
+Nick Hughes and Susie Lonie, “M-PESA: Mobile Money for the ‘Unbanked’. Turning Cellphones into 24-Hour Tellers in Kenya”, Innovations, MIT Press, 2007.
+MicroSave, Briefing Note 159, “Safaricom M-PESA pilot test”.
+Vodafone, “How M-Pesa was created”, March 2017.
+Tavneet Suri and William Jack, “The long-run poverty and gender impacts of mobile money”, Science, 8 December 2016.
+### Is something like this happening in your market?
+Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
+Let's Talk Business New Proposition Development
+
+---
+
+## The cooling of choice: what 2027 could mean for pricing and brand | More & Other
+URL: https://www.moreandother.com/thinking/the-cooling-of-choice/
+
+Other Matters · Looking ahead to 2027
+## The cooling of choice
+What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour?
+Chris Shadrick Founder, More & Other · 10 December 2026 · 7 minute read
+In 1998 Daniel Read and Barbara van Leeuwen asked 200 office workers in Amsterdam to choose a snack that would be brought to them a week later: fruit, or something like chocolate or crisps. When the researchers returned with the snacks, people were invited to choose again. Many changed their minds, and they chose far more chocolate and crisps on the spot than they had a week before.
+Twelve years later Katherine Milkman, Todd Rogers and Max Bazerman found a related pattern in the orders of an online grocer. As the gap between ordering and delivery grew over several days, customers tended to spend less, and their baskets leaned towards what they felt they should buy. George Loewenstein called the underlying problem the hot-cold empathy gap. In a calm state we underestimate how much hunger or strong feeling will change our preferences, and in the grip of those states we underestimate how much they are steering us.
+Retailers have long understood this, which is why the sweets sit by the till. Many businesses also benefit, less visibly, from other conditions around a purchase: the effort it takes to compare, the inertia that keeps a renewal ticking over, and the difficulty of checking whether a premium product really is better.
+We expect 2027 to be the year many businesses begin to discover how much of their performance depends on those conditions. AI agents are starting to take on parts of the buying process. Household budgets remain under pressure. Buyers have new ways to interrogate commercial claims. And a class of medicines is measurably changing what some households buy. None will mature in the next twelve months, but together they could begin to weaken advantages many companies have never had to account for. We call this possibility the cooling of choice. It is a hypothesis about commercial conditions, and the year ahead is when it can start to be tested.
+Many businesses benefit, less visibly, from the conditions around a purchase
+### Four developments, four mechanisms
+These developments are usually discussed separately, and they work differently. An agent may make a purchase faster. Financial pressure can make some decisions hastier. GLP-1 medicines change appetite without making anyone more deliberate. What they share is a commercial consequence, which is that the conditions around a purchase may become less reliable as a source of advantage.
+Delegation changes who carries out the decision
+Scrutiny changes what has to be demonstrated
+Financial pressure changes when, and under what constraints, people decide
+GLP-1 medicines work on demand itself
+Delegation changes who carries out the decision. Forrester expects 75% of business buyers to use AI agents for bounded parts of a purchase, such as supplier discovery or contract renewal analysis. Consumers are much further behind. In Kantar’s global survey 37% say they would trust an agent to choose goods for a basket, which is a stated willingness, while Forrester’s forecast is that around one in 20 US and UK consumers will actually move routine replenishment to agents next year.
+Scrutiny changes what has to be demonstrated. Business buyers researching suppliers with AI tools can set one company’s claims against another’s in minutes, and Forrester predicts that two-thirds of B2B providers will fail some part of that check.
+Financial pressure changes when, and under what constraints, people decide. Epsilon reports that 63% of UK consumers are putting off bigger purchases, which lengthens the time between first consideration and sale.
+GLP-1 medicines work on demand itself, which makes them a different kind of development. Sylvia Hristakeva and Jura Liaukonyte at Cornell matched US household purchase records with survey data on medication use and found that households in which someone started a GLP-1 cut grocery spending by an average of 5.3% within six months, with savoury snacks down about 10%. The effect narrowed over time and disappeared when people stopped. Because this is observed behaviour, it carries weight, and it suggests some businesses have depended on the intensity of appetite more than they realised.
+### The economics of comparison
+In 1961 George Stigler argued that information has a cost, and that much of it is the buyer’s time. Because searching is costly, prices for the same thing can stay dispersed and buyers can stay uninformed, sometimes for good reason. Plenty of revenue depends on customers finding it inconvenient to reconsider.
+Plenty of revenue depends on customers finding it inconvenient to reconsider
+The home insurance policy that renews at a higher premium each year is the familiar example. So is the software licence nobody audits, the savings account left on a rate that quietly fell, and the subscription that continues because cancelling takes more effort than paying. An agent asked to renew a policy can request five quotes as easily as one. A procurement agent preparing a renewal analysis will list the unused seats. In many categories, inertia may be a more significant commercial exposure than impulse, because it supports margin as well as volume.
+Agents won’t make comparison costless. They introduce costs of their own, in reliability, verification and dependence on whoever runs the platform. But they could reduce the particular costs that have protected some of the most profitable revenue in insurance, financial services, telecoms and software.
+The same logic reaches premium pricing. When comparison is cheaper, a premium has to rest on something a buyer, or a buyer’s software, can see and confirm. In Adobe’s survey of US consumers and marketers, consumers named products that fail to match their marketing claims as the likeliest reason they would lose trust in a brand in 2027, while marketers ranked it last of eight factors. Some companies already design proof into the offer. Framework, which makes repairable laptops, has published a running account of its memory pricing, set close to the average cost of its purchases from suppliers, and when costs fell it automatically refunded the difference on orders already shipped. Intercom charges $0.99 for each conversation its Fin agent resolves. Both are decisions about pricing and commercial terms that make a claim easy to believe, taken long before anyone wrote an advertisement.
+### Being recommended and being requested
+Consider three instructions given to the same shopping assistant.
+Three instructions to the same shopping assistant
+Open competition
+“Find me the best running shoes under £150”
+Every brand in the category is in play
+Constrained competition
+“Find me something like my last pair of Hokas”
+A few similar options stay in contention
+Directed purchase
+“Order me another pair of Hokas”
+The brand is chosen before the agent starts
+Illustrative. Each block is a brand the agent could consider; the pink, orange and yellow block is the brand the customer has in mind.
+The technology is identical in each case. What changes is the kind of competition a brand faces. The first is open: every brand in the category is judged on the agent’s criteria, the reviews it weighs and the product data it can read. Clarks’ director of performance marketing has described how a shoe listed as navy in one place and blue in another can confuse ChatGPT, which is a reminder of how literal that judgement can be. The second instruction constrains competition. A past experience sets the reference point and narrows the field. The third directs the purchase. The customer has chosen the brand before the agent starts work.
+Most of the current discussion of AI and marketing concerns the first instruction: visibility, recommendation and generative engine optimisation. Kantar finds a net 75% of marketers planning to spend more on ads and visibility in AI answers. That work matters, but it addresses only one of the three conditions. The question it leaves out is how a business influences what customers ask for before the agent begins.
+There is a real difference between being recommended by an agent and being requested by a customer. Decades of marketing science, including the Ehrenberg-Bass Institute’s work on mental availability, describe brands as structures in memory that make some options come to mind more readily than others. Nobody has yet shown how that translates into agent-mediated buying. But if more purchases begin with a sentence spoken or typed to an assistant, the words in that sentence matter commercially, and a brand name is the most valuable word a customer can use. The B2B version is the difference between “shortlist three CRM providers” and “renew with our current provider unless another is materially cheaper”.
+A brand name is the most valuable word a customer can use
+A brand-led instruction is no guarantee of margin. An agent told to buy Hokas can still search every retailer for the lowest price. What it protects is the preference, and with it some of the pricing power that belongs to the brand owner. That is a practical expression of something we believe more generally, that brand is what makes a business worth more than what it sells.
+### Questions for a leadership team
+The useful work in 2027 is investigative. Four questions would tell most leadership teams where they stand.
+- Would customers still choose us if every alternative were equally easy to buy? Branded search against category search, and how assistants describe and compare your offer, are reasonable places to start.
+- How much revenue would be at risk if every customer actively reviewed their renewal? Renewal and switching data usually holds the answer.
+- Which parts of our price premium survive independent verification? That means listing the claims and checking which can be substantiated without your help.
+- How much incremental revenue depends on customers not having time to reconsider? Basket analysis, and tests of what a delay does to conversion, can show it.
+### What would change our view
+Agents are unlikely to be neutral. They reflect their training data, favour information they can read easily, and many will operate inside platforms with commercial incentives. Forrester expects early adopters to shop partly through experiences run by a few companies such as Amazon and Google. Paid placement and preferential recommendation could rebuild familiar forms of persuasion inside a new interface. Consumers are unsure too: in Adobe’s survey, AI recommendations appear both among the sources people expect to trust more next year (16%) and among those they expect to trust less (35%).
+Financial pressure may not produce more deliberate decisions either. Anandi Mani, Sendhil Mullainathan, Eldar Shafir and Jiaying Zhao found that money worries measurably reduced cognitive performance, among shoppers in New Jersey and among sugarcane farmers in India before harvest. Stretched households may delay large purchases while making hastier small ones.
+If consumer delegation stays as limited as Forrester expects, if agents prove easy to persuade, and if the effects of GLP-1s fade as people stop taking them, the cooling of choice will be a modest change, and we will say so. Even then, it leaves most businesses with a question they have rarely had to answer precisely.
+The question for 2027
+How much of our revenue depends on customers not looking closely?
+Chris Shadrick Founder of More & Other, an independent strategy studio helping ambitious businesses discover where their next growth will come from and build the brands, propositions and customer experiences to realise it. Our Story
+Sources and notes
+- Daniel Read and Barbara van Leeuwen, “Predicting hunger: the effects of appetite and delay on choice”, Organizational Behavior and Human Decision Processes, 1998. Link
+- Katherine Milkman, Todd Rogers and Max Bazerman, “I’ll have the ice cream soon and the vegetables later”, Marketing Letters, 2010. Link
+- George Loewenstein, “Hot-cold empathy gaps and medical decision making”, Health Psychology, 2005. Link
+- George J. Stigler, “The economics of information”, Journal of Political Economy, 1961. Link
+- Sylvia Hristakeva and Jura Liaukonyte, GLP-1 adoption and household food purchasing, Journal of Marketing Research, 2025. Link
+- Anandi Mani, Sendhil Mullainathan, Eldar Shafir and Jiaying Zhao, “Poverty impedes cognitive function”, Science, 2013. Link
+- Forrester, Predictions 2027: B2B, and Predictions 2027: B2C Marketing, CX and Digital (forecasts).
+- Kantar, Global trends for CMOs 2027 (survey).
+- Epsilon, 2027 Outlook (survey).
+- Adobe, “Marketing trends 2027: AI optimism meets a consumer trust gap” (US survey). Link
+- Framework, “Navigating the volatile silicon market: updates on memory and storage pricing”, 2026. Link
+- Intercom, Fin AI agent pricing. Link
+- CMSWire, “Inside Clarks’ shift from coupon sites to AI-ready content”, 26 August 2026. Link
+- Ehrenberg-Bass Institute for Marketing Science, work on mental availability.
+Forrester figures are analyst forecasts. Kantar, Epsilon and Adobe figures are survey answers. The Cornell and Milkman studies observe actual purchases.
+### Wondering how exposed your business is?
+Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
+Let's Talk Business The Brand Advantage Review
+
+---
+
+## The option nobody chooses: how the decoy effect shapes choice | More & Other
+URL: https://www.moreandother.com/thinking/the-option-nobody-chooses/
+
+Other Matters · Behavioural science
+## The option nobody chooses
+More & Other · December 2026 · 5 minute read
+Look closely at almost any price list and you will find an option that seems to have been put there for nobody. It costs nearly as much as the option next to it and offers clearly less. Hardly anyone buys it, and that is often the point. Its job is to change how people see the options around it.
+Behavioural scientists call this the decoy effect, or the attraction effect. It is one of the best known findings in consumer psychology, and one of the most misused. Its limits are as useful to understand as the effect itself.
+### The original experiment
+In 1982 Joel Huber, John Payne and Christopher Puto published a paper in the Journal of Consumer Research with an unpromising title: “Adding Asymmetrically Dominated Alternatives”. It challenged an assumption at the heart of standard economic thinking about choice.
+The assumption, known as regularity, says that adding a new option to a set should never increase the share of people choosing one of the options already there. A new option can only take share away. It can’t add any.
+Huber and his colleagues showed people choices between consumer products, then added a third option designed to be clearly worse than one of the originals on every count, while not being clearly worse than the other. That is what “asymmetrically dominated” means. The decoy itself was almost never chosen, around 2% of the time. But its presence increased the share choosing the option it most resembled, which is exactly what regularity says should not happen.
+### A subscription that nobody wanted
+The best known illustration comes from Dan Ariely’s book Predictably Irrational. He noticed an advertisement for The Economist offering three subscriptions: web only for $59, print only for $125, and print and web together for $125.
+Choices made by 100 students
+Web only, $59 Print and web, $125
+With the print-only option 16 84
+Without it 68 32
+Nobody chose print only. Source: Dan Ariely, Predictably Irrational, 2008.
+When Ariely gave the three options to 100 of his students, 16 chose web only, 84 chose print and web, and none chose print only. When he removed the print-only option, the choices swung the other way: 68 chose web only and 32 chose print and web.
+An option that nobody chose had moved most of the room to the more expensive subscription. It was a classroom demonstration with a small group, so it shows the mechanism rather than proving how a real market would behave. But the mechanism is easy to see. Print and web for the same price as print alone looks like a bargain. Without the comparison, it is just a more expensive subscription.
+### Why it works
+Most people find it hard to judge the value of something in isolation. Is $125 a fair price for a year of a magazine? Few readers would know. Judging one option against another is much easier, so that is what people tend to do.
+A decoy gives them an easy comparison and a reason to feel confident. The print and web subscription is obviously better than print only, and that clear win spills over into how it compares with everything else on the list. It also gives people a justification they can explain to themselves or to anyone else: it was the best value.
+This fits a wider idea in decision research. Many preferences are not fixed in advance and simply read off when needed. They are constructed at the moment of choice, from whatever comparisons and cues are to hand. Change the set of options and you can change the preference.
+### Where it stops working
+For years the decoy effect was taught as if it worked almost everywhere. In 2014 Shane Frederick, Leonard Lee and Ernest Baskin published a paper in the Journal of Marketing Research that tested it hard. Across 38 studies, they found that the effect appeared reliably when every attribute was presented as a number. When people judged qualities they experienced or saw for themselves, such as the taste of a drink or the picture on a television, the effect usually disappeared. Sometimes it reversed, and the decoy pushed people away from the option it was meant to promote.
+Their conclusion was blunt. They suggested that researchers should reconsider treating the effect as an established fact.
+Huber, Payne and Puto responded in the same journal. They agreed that the effect has important boundaries, and set out when it is most likely to appear. It is strongest when people don’t already have a firm preference between the main options, when the decoy’s inferiority is easy to see, and when the decoy is unattractive enough that people don’t seriously consider it. Where people already know what they value, or where the comparison is hard to make, it weakens or vanishes.
+Both papers are worth reading. Together they make the effect more useful, because they show where to expect it.
+### What this means for a business
+The first lesson is that the options you show customers are a design decision with commercial consequences. A price list, a set of subscription tiers or the three options at the end of a proposal all shape what people choose, whether anyone designed them with that in mind or not. It is worth looking at what each option is doing, including the ones that rarely sell.
+The second is that context matters more than the textbook suggests. The effect is most likely where customers compare clear, numerical attributes and haven’t yet settled on what they want: subscriptions, software tiers, insurance, service packages. It is much less reliable where people judge with their senses or their experience. A decoy wine will not do much for a customer who can taste the difference.
+The third is about trust. Options that exist only to manipulate tend to be noticed eventually, by customers and by competitors who are happy to point them out. The better use of the research is to design choices that genuinely help people compare, so that the option a business would like to sell is also the one that is easiest to recognise as good value.
+There is a final point that matters for brands. The research finds the decoy effect works best on people who don’t yet have a firm preference between the main options. None of these studies tested brand preference directly, but they suggest that customers who already prefer a brand, and know why, should be harder to sway with a clever price list. If that holds, a preference built over time gives a business some protection from tricks like this, and from the competitors who use them.
+We are interested in how context changes what people are prepared to pay, and it is one of the questions in our research agenda.
+Joel Huber, John W. Payne and Christopher Puto, “Adding Asymmetrically Dominated Alternatives: Violations of Regularity and the Similarity Hypothesis”, Journal of Consumer Research, 1982.
+Dan Ariely, Predictably Irrational, HarperCollins, 2008.
+Shane Frederick, Leonard Lee and Ernest Baskin, “The Limits of Attraction”, Journal of Marketing Research, 2014.
+Joel Huber, John W. Payne and Christopher P. Puto, “Let’s Be Honest About the Attraction Effect”, Journal of Marketing Research, 2014.
+### Are your options doing the work you think they are?
+Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
+Let's Talk Business The Customer Decision Diagnostic
+
+---
+
+## Start a conversation | More & Other
+URL: https://www.moreandother.com/contact/
+
+Let’s Talk Business
+## What are you working on?
+Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
+- You write A few lines on the business and the decision in front of you.
+- We reply Personally, from the people who would do the work.
+- We talk We explore it together, share some initial thoughts and work out where we could be most useful. No commitment on your part.
+Not ready to write yet?
+### Start somewhere smaller
+Two minutes
+#### Find the situation that sounds familiar
+Where we come in → Six minutes
+#### Read the argument behind the studio
+Other Matters → Once in a while
+#### Get the next piece by email
+Other Matters →
