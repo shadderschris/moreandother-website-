@@ -1149,3 +1149,20 @@ p,li,dd,.lede{text-wrap:pretty}
 .wd summary{padding:14px 32px 14px 0;min-height:0}
 .fq summary::after,.pmore summary::after,.wd summary::after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .fq[open] summary::after,.pmore[open] summary::after,.wd[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+/* How we work: the headline sets in six phrase lines sized to its column */
+@media(min-width:901px){
+ .hww-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(40px,5vw,96px)}
+ .hww-h{container-type:inline-size}
+ .hww-h .h2{font-size:min(8.4cqi,84px);max-width:none;text-wrap:wrap}
+ .hww-h .ln{display:block;white-space:nowrap}
+ .hww-l p{font-size:16px}
+}
+@media(min-width:901px){
+ .hww-h .h2{font-size:min(8.8cqi,88px);line-height:1.02}
+ .hww-l li{padding:clamp(18px,2vw,26px) 0}
+}
+@media(min-width:521px) and (max-width:900px){
+ .hww-h{container-type:inline-size}
+ .hww-h .h2{font-size:min(8.8cqi,72px);line-height:1.02;max-width:none;text-wrap:wrap}
+ .hww-h .ln{display:block;white-space:nowrap}
+}
