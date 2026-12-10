@@ -74,6 +74,11 @@ function pin(el,fn){if(!el)return;if(RM||el.hasAttribute('data-still')){fn(1,tru
 /* ---------- home: the combination machine ---------- */
 const mach=$('#machine');
 if(mach){
+  /* keep the M clear of the headline, copy and buttons: if its resting box would reach them, it gets narrower from the left */
+  const fitM=()=>{mach.style.width='';if(getComputedStyle(mach).position!=='absolute')return;const g=40,sv=$('#heroM').getBoundingClientRect();
+    const ts=[...document.querySelectorAll('.hero h1,.hero .lede,.hero .ctas a')].map(e=>e.getBoundingClientRect()).filter(t=>t.bottom+g>sv.top);
+    if(!ts.length)return;const tr=Math.max(...ts.map(t=>t.right))+g;if(sv.left<tr){mach.style.width=Math.max(200,sv.right-tr)+'px'}};
+  fitM();addEventListener('resize',fitM);if(document.fonts)document.fonts.ready.then(fitM);
   const hero=$('.hero'), m=buildM($('#heroM')), CB=D.COMBOS, cmb={classList:{add(){},remove(){}},setAttribute(){}};
   let i=0, playing=!RM, vis=true, loop=false, last=0, formed=RM;
   const pairOf=k=>CB[k][3], D0=M.W*0.55, HS={fl:RM?0:-D0,fr:RM?0:D0,px:0,tx:0};
@@ -88,7 +93,7 @@ if(mach){
     const tl=1-back(cl(a/1500)), tr=1-back(cl((a-260)/1500));HS.fl=-D0*tl;HS.fr=D0*tr;
     if(a>1300)cmb.classList.remove('out');if(a>1800){HS.fl=HS.fr=0;formed=true;last=now}}
   function apply(now){const hh=hero.offsetHeight, sp=cl(scrollY/(hh*0.9)), sx=RM?0:eio(sp)*M.W*0.35;HS.px+=(HS.tx-HS.px)*0.06;
-    const br=(RM||!playing||!formed)?0:(1-Math.cos(now/1000*2*Math.PI/7))/2*M.W*0.01, p=HS.px*26;m.set(HS.fl-p-sx-br+MT.rl,HS.fr+p+sx+br+MT.rr)}
+    const br=(RM||!playing||!formed)?0:(1-Math.cos(now/1000*2*Math.PI/7))/2*M.W*0.01, p=HS.px*26;let L=HS.fl-p-sx-br+MT.rl,R=HS.fr+p+sx+br+MT.rr;if(L<0){R-=L;L=0}m.set(L,R)}
   function tick(now){if(!formed)formation(now);MT.step(now);
     if(formed&&playing&&!MT.busy&&now-last>5200&&scrollY<hero.offsetHeight*0.6&&document.visibilityState==='visible')next(false);
     apply(now);if(vis||MT.busy||!formed)requestAnimationFrame(tick);else loop=false}
