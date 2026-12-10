@@ -972,3 +972,19 @@ p,dd,li{text-wrap:pretty}
 .nav .links .ulink{display:none}
 @media(max-width:1060px){.nav .util{display:none}.nav.open .links .ulink{display:block;font-size:18px;font-weight:600;margin-top:18px;opacity:.85}}
 @media(min-width:1061px){.hero{padding-top:132px}.ph{padding-top:clamp(156px,20vh,214px)}}
+
+/* featured article card: The cooling of choice */
+.art.feat{background:var(--ink);color:var(--crm)}
+.art.feat .ftx{display:grid;gap:16px;position:relative;z-index:1}
+.art.feat .ftx p{margin:0;color:#D5D2EE;font-size:17px;line-height:1.45;max-width:44ch}
+.art.feat h3{font-size:clamp(34px,4.2vw,58px);max-width:12ch}
+.art.feat .meta{color:#D5D2EE}
+.fsh{display:flex;align-items:flex-end;gap:4px;height:72px;width:min(100%,380px);border-bottom:2px solid var(--crm);padding-bottom:5px}
+.fsh i{flex:1;height:calc(var(--h) * 1%);background:#3B3770;transition:opacity .6s}
+.fsh i.r{background:linear-gradient(90deg,var(--pnk) 0 40%,var(--org) 40% 60%,var(--yel) 60% 100%)}
+.art.feat:hover .fsh i:not(.r){opacity:.35}
+.tg .art.wide{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(24px,4vw,64px);row-gap:24px}
+.art.wide .ty{grid-column:1/-1}.art.wide .ftx{grid-column:1}.art.wide .meta{grid-column:1;grid-row:3}
+.art.wide .fsh{grid-column:2;grid-row:2/4;align-self:end;justify-self:end;height:clamp(90px,10vw,140px);width:100%;max-width:460px}
+@media(max-width:860px){.tg .art.wide{grid-template-columns:minmax(0,1fr)}.art.wide .fsh{grid-column:1;grid-row:auto;justify-self:start;height:80px}.art.wide .meta{grid-row:auto}}
+@media(min-width:1101px){.fmts{grid-template-columns:repeat(3,minmax(0,1fr))}}
