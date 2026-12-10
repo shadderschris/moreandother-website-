@@ -29,8 +29,8 @@ function meeter(m,onSwap,T){T=T||{out:.9,hold:.35,back:1.5};
       this.rl=-e*dl;this.rr=e*dr;if(t>=T.out+T.hold+T.back){this.rl=this.rr=0;this.busy=false}}};
 }
 /* headlines rise word by word */
-function splitWords(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
-  parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='wr';const x=document.createElement('span');x.className='wi';x.textContent=p;x.style.transitionDelay=Math.min(i++*80,1100)+'ms';w.appendChild(x);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('wr'))walk(c)})};walk(el);el.classList.add('sw')}
+function splitWords(el){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/([ \t\n\r\f]+)/),f=document.createDocumentFragment();
+  parts.forEach(p=>{if(!p)return;if(/^[ \t\n\r\f]+$/.test(p)){f.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='wr';const x=document.createElement('span');x.className='wi';x.textContent=p;x.style.transitionDelay=Math.min(i++*80,1100)+'ms';w.appendChild(x);f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('wr'))walk(c)})};walk(el);el.classList.add('sw')}
 const heads=$$('h1,.h2.sp');
 heads.forEach(splitWords);
 const reveal=()=>{if(RM){heads.forEach(h=>h.classList.add('in'));return}const first=$('h1');setTimeout(()=>first&&first.classList.add('in'),200);
@@ -310,3 +310,6 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
   if(getConsent().none)show(false);else activate()})();
 /* working with us: the section button carries the engagement last opened */
 {const go=document.getElementById('wgo');if(go)document.querySelectorAll('.wd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){const a=d.querySelector('a[data-eng]');if(a)go.href=a.getAttribute('href')}}))}
+
+/* accordions: toggle on any tap or click, the same way in every browser */
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary');if(!s)return;var d=s.parentElement;if(!d||d.tagName!=='DETAILS')return;e.preventDefault();d.open=!d.open});
