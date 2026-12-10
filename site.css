@@ -1127,3 +1127,12 @@ p,li,dd,.lede{text-wrap:pretty}
 .oread .lede{margin-top:clamp(18px,2vw,28px)}
 .trio .q b{text-wrap:balance}.trio .q span{text-wrap:pretty}
 .trio-src a{white-space:nowrap}
+/* home: How we work, editorial split (10 Dec) */
+.hww-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.hww-h .h2{font-size:clamp(40px,4.7vw,78px);line-height:.98;max-width:14ch;text-wrap:balance}
+.hww-l{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(22,19,58,.35)}
+.hww-l li{border-top:1px solid rgba(22,19,58,.35);padding:clamp(20px,2.4vw,30px) 0}
+.hww-l h3{margin:0 0 10px;font-size:clamp(20px,1.7vw,24px);font-weight:700;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.hww-l p{margin:0;font-size:17px;line-height:1.55;max-width:40ch;text-wrap:pretty}
+@media(min-width:901px){.hww-l{margin-top:calc(15px + 18px + .4em)}}
+@media(max-width:900px){.hww-g{grid-template-columns:minmax(0,1fr);gap:36px}.hww-h .h2{max-width:16ch}}
