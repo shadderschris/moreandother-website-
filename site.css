@@ -1136,3 +1136,16 @@ p,li,dd,.lede{text-wrap:pretty}
 .hww-l p{margin:0;font-size:17px;line-height:1.55;max-width:40ch;text-wrap:pretty}
 @media(min-width:901px){.hww-l{margin-top:calc(15px + 18px + .4em)}}
 @media(max-width:900px){.hww-g{grid-template-columns:minmax(0,1fr);gap:36px}.hww-h .h2{max-width:16ch}}
+.rbr .rbw,.rbr .rbn{text-wrap:pretty}
+/* hero headline: always two lines, never balanced or rewrapped by the browser */
+.hero h1{font-size:clamp(40px,6.2vw,88px);max-width:none;text-wrap:wrap}
+.hero h1 .hl{display:block;white-space:nowrap}
+@media(max-width:520px){.hero h1{font-size:9.6vw}}
+@media(max-width:520px){.ph h1{font-size:min(10vw,42px)}}
+/* accordions: plain block summaries (Safari can ignore taps on flex summaries); the + sits on the right */
+.fq summary,.pmore summary,.wd summary{display:block;position:relative;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.fq summary{padding:22px 44px 22px 0}
+.pmore summary{padding:12px 32px 12px 0}
+.wd summary{padding:14px 32px 14px 0;min-height:0}
+.fq summary::after,.pmore summary::after,.wd summary::after{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.fq[open] summary::after,.pmore[open] summary::after,.wd[open] summary::after{transform:translateY(-50%) rotate(45deg)}
