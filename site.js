@@ -118,20 +118,22 @@ pin($('#trioPin'),p=>{const t=$('#trio'),tM=$('.wd.m',t),tA=$('.wd.a',t),tO=$('.
   [[q[0],seg(p,.18,.36)],[q[2],seg(p,.44,.62)],[q[1],seg(p,.72,.9)]].forEach(([el,v])=>{v=e3(v);el.style.opacity=v.toFixed(3);el.style.transform=`translate3d(0,${((1-v)*24).toFixed(1)}px,0)`})});
 /* ---------- home: pick a challenge; two disciplines meet in the M and make a third colour ---------- */
 const needs=$('#needs');
-if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30,30,30]), MT=meeter(am,k=>fill(k),{out:.7,hold:.3,back:1.3});let cur=0,loop=false;
+if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30,30,30]), MT=meeter(am,k=>fill(k),{out:.7,hold:.3,back:1.3});let cur=-1,loop=false;
   const inks=k=>[X[NE[k][1]].ink,X[NE[k][2]].ink];
-  am.ink(...inks(0));
+  am.ink('cobalt','pink');
   function fill(k){const [t,a,b,q,how]=NE[k],[ia,ib]=inks(k);
     $('#xa').textContent=X[a].short;$('#xb').textContent=X[b].short.toLowerCase();
     ans.style.setProperty('--ca',C[ia]);ans.style.setProperty('--cb',C[ib]);ans.style.setProperty('--ct',TH(ia,ib));
-    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;ans.classList.remove('out')}
-  fill(0);
-  const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});fill(cur);ans.style.minHeight=h+'px'};
+    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;ans.classList.remove('out','idle')}
+  const idle=()=>{ans.classList.add('idle')};
+  idle();
+  const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});if(cur<0)idle();else fill(cur);ans.style.minHeight=h+'px'};
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});
   function tick(now){MT.step(now);am.set(MT.rl,MT.rr);if(MT.busy)requestAnimationFrame(tick);else loop=false}
   const place=bt=>{if(innerWidth<=860)bt.closest('li').after(ans);else if(ans.parentElement!==needs)needs.append(ans)};
-  place($$('#chips button')[0]);addEventListener('resize',()=>place($$('#chips button')[cur]));
+  addEventListener('resize',()=>{if(cur>=0)place($$('#chips button')[cur])});
   $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur||MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+    if(cur<0){cur=k;place(bt);am.ink(...inks(k));fill(k);return}
     const from=inks(cur),to=inks(k);cur=k;place(bt);
     if(RM){am.ink(...to);fill(k);return}
     ans.classList.add('out');MT.start(performance.now(),from,to,k);if(!loop){loop=true;requestAnimationFrame(tick)}});
