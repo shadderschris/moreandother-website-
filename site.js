@@ -312,4 +312,10 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
 {const go=document.getElementById('wgo');if(go)document.querySelectorAll('.wd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){const a=d.querySelector('a[data-eng]');if(a)go.href=a.getAttribute('href')}}))}
 
 /* accordions: toggle on any tap or click, the same way in every browser */
-document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary');if(!s)return;var d=s.parentElement;if(!d||d.tagName!=='DETAILS')return;e.preventDefault();d.open=!d.open});
+(function(){
+  /* one tap = one toggle. The wanted state is decided on the first click and applied after the browser has finished,
+     so a second click, a touch-generated duplicate or the browser's own toggle can't undo it */
+  document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary');if(!s)return;var d=s.parentElement;if(!d||d.tagName!=='DETAILS')return;
+    e.preventDefault();var now=Date.now();if(d._moT&&now-d._moT<450)return;d._moT=now;var want=!d.open;d.open=want;
+    setTimeout(function(){if(d.open!==want)d.open=want},0);setTimeout(function(){if(d.open!==want)d.open=want},120)},true);
+})();
