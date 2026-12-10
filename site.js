@@ -125,15 +125,15 @@ if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30
     $('#xa').textContent=X[a].short;$('#xb').textContent=X[b].short.toLowerCase();
     ans.style.setProperty('--ca',C[ia]);ans.style.setProperty('--cb',C[ib]);ans.style.setProperty('--ct',TH(ia,ib));
     $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;ans.classList.remove('out','idle')}
-  const idle=()=>{ans.classList.add('idle')};
+  let fullH=0;const idle=()=>{ans.classList.add('idle');if(innerWidth>860){const ch=$('#chips');ans.style.minHeight=Math.max(ch.offsetHeight,0)+'px'}};
   idle();
-  const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});if(cur<0)idle();else fill(cur);ans.style.minHeight=h+'px'};
+  const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});fullH=h;if(cur<0)idle();else{fill(cur);ans.style.minHeight=h+'px'}};
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);let ft;addEventListener('resize',()=>{clearTimeout(ft);ft=setTimeout(fit,150)});
   function tick(now){MT.step(now);am.set(MT.rl,MT.rr);if(MT.busy)requestAnimationFrame(tick);else loop=false}
   const place=bt=>{if(innerWidth<=860)bt.closest('li').after(ans);else if(ans.parentElement!==needs)needs.append(ans)};
   addEventListener('resize',()=>{if(cur>=0)place($$('#chips button')[cur])});
   $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur||MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
-    if(cur<0){cur=k;place(bt);am.ink(...inks(k));fill(k);return}
+    if(cur<0){cur=k;place(bt);am.ink(...inks(k));fill(k);if(fullH)ans.style.minHeight=fullH+'px';return}
     const from=inks(cur),to=inks(k);cur=k;place(bt);
     if(RM){am.ink(...to);fill(k);return}
     ans.classList.add('out');MT.start(performance.now(),from,to,k);if(!loop){loop=true;requestAnimationFrame(tick)}});
