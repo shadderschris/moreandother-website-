@@ -2,16 +2,41 @@
 
 > More & Other is an independent strategy studio helping ambitious businesses discover where their next growth will come from and build the brands, propositions and customer experiences to realise it. Strategy for the intelligence age. Legal entity: More & Other Studio Ltd. Founder: Chris Shadrick.
 
+More & Other combines five disciplines around the commercial question a business faces: brand and competitive strategy, behavioural science and customer strategy, business and proposition innovation, growth and market strategy, and emerging intelligence (how AI is changing what customers do, what competitors can do and what brands could offer). The studio is independent, so its recommendations aren't tied to selling media, production or technology. The strategists who develop the strategy do the investigation themselves.
+
+The name: "More" asks what makes something worth more; "Other" asks where else growth could come from; "&" stands for what becomes possible when things come together. It draws on the economists Edith Penrose and Joseph Schumpeter.
+
+Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.txt)
+
+## Key facts
+- Name: More & Other (also written More and Other)
+- Website: https://www.moreandother.com/
+- Type: independent strategy studio (brand, behavioural, innovation and growth strategy)
+- Founder: Chris Shadrick, fifteen years across brand, business, human behaviour and technology; guest lecturer on strategy at the Universities of Bath and Exeter; MBA, Birkbeck, University of London. Previous work for businesses including Unilever, Google, Hyundai, BP and Virgin Atlantic. LinkedIn: https://www.linkedin.com/in/chrisshadrick
+- Works with: founder-led and privately backed businesses, established organisations facing change, and marketing leaders who need to prove what the brand is worth
+- Engagements: from a day or two to a concentrated week, a few weeks, or until launch
+- Contact: https://www.moreandother.com/contact/
+
+## Products
+- [Brand Advantage Review](https://www.moreandother.com/expertise/#p-brand): "Why do customers choose us, and what would make them choose us more often and pay more?" For CMOs and brand directors.
+- [Customer Decision Diagnostic](https://www.moreandother.com/expertise/#p-behaviour): "Where do customers hesitate, drop out or choose someone else, and why?" For CMOs, growth and product leaders.
+- [New Proposition Development](https://www.moreandother.com/expertise/#p-innovation): "What could we sell next, and would people pay for it?" For CEOs and innovation directors.
+- [Growth Priorities Review](https://www.moreandother.com/expertise/#p-growth): "Where will our next revenue come from, and where should we stay out?" For CEOs, strategy and commercial directors.
+
 ## Pages
-- [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence
-- [Expertise](https://www.moreandother.com/expertise/): brand and competitive strategy, behavioural science and customer strategy, business and proposition innovation, growth and market strategy, emerging intelligence; with FAQs
-- [Approach](https://www.moreandother.com/approach/): how an engagement runs and who we work with; with FAQs
-- [Our Story](https://www.moreandother.com/our-story/): the name, the ideas of Edith Penrose and Joseph Schumpeter, and the founder
-- [Other Matters](https://www.moreandother.com/thinking/): an ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence; articles and research
+- [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what would prove us wrong
+- [Expertise](https://www.moreandother.com/expertise/): the five disciplines, the four products and answers to common questions
+- [Approach](https://www.moreandother.com/approach/): who we work with, how an engagement runs and how long it takes; with answers to common questions
+- [Our Story](https://www.moreandother.com/our-story/): the name, the ideas of Edith Penrose and Joseph Schumpeter, and the founder, Chris Shadrick
+- [Other Matters](https://www.moreandother.com/thinking/): an ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence
 - [Contact](https://www.moreandother.com/contact/)
 
 ## Articles
-- [When intelligence gets cheap, what becomes valuable?](https://www.moreandother.com/thinking/when-intelligence-gets-cheap/)
-- [M-Pesa: designed to repay loans, used to move money](https://www.moreandother.com/thinking/m-pesa/)
-- [The cooling of choice: what 2027 could mean for pricing and brand](https://www.moreandother.com/thinking/the-cooling-of-choice/)
-- [The option nobody chooses: what the decoy effect does and where it stops working](https://www.moreandother.com/thinking/the-option-nobody-chooses/)
+- [The cooling of choice: what 2027 could mean for pricing and brand](https://www.moreandother.com/thinking/the-cooling-of-choice/): AI agents, financial pressure, closer scrutiny and GLP-1 medicines could weaken the advantages businesses draw from the moment of purchase
+- [When intelligence gets cheap, what becomes valuable?](https://www.moreandother.com/thinking/when-intelligence-gets-cheap/): model prices fell around a thousandfold in three years; what that means for brands and what stays scarce
+- [M-Pesa: designed to repay loans, used to move money](https://www.moreandother.com/thinking/m-pesa/): how a Kenyan pilot built to repay microfinance loans became a way to send money, and what it shows about new propositions
+- [The option nobody chooses](https://www.moreandother.com/thinking/the-option-nobody-chooses/): the decoy effect, what the research shows, where it stops working and what it means for pricing and brands
+
+## Optional
+- [Brand Advantage](https://brandadvantage.moreandother.com): a separate More & Other site about brand advantage
+- [Privacy](https://www.moreandother.com/privacy/), [Accessibility](https://www.moreandother.com/accessibility/)
