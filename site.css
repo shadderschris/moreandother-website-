@@ -1196,3 +1196,60 @@ p,li,dd,.lede{text-wrap:pretty}
 .hero .htext .ctas{margin-top:clamp(28px,3vw,40px)}
 @media(max-width:520px){.hero .htext{grid-template-columns:minmax(0,1fr)}.hero .htext .lede{font-size:18px;text-wrap:pretty}}
 @media(min-width:521px) and (max-width:900px){.hero .htext{grid-template-columns:minmax(0,1fr)}.hero .htext .lede{max-width:31em;font-size:20px}}
+
+/* ============================================================
+   DESIGN SYSTEM, 10 Dec (design review)
+   One scale for every repeated element. Later rules win, so
+   these override the one-off sizes accumulated above.
+   ============================================================ */
+:root{
+ /* type */
+ --fs-h3l:clamp(22px,2.1vw,28px);   /* card and product titles */
+ --fs-h3:clamp(20px,1.8vw,24px);    /* list and item titles */
+ --fs-h3s:clamp(17px,1.4vw,19px);   /* questions, compact titles */
+ --fs-body:17px;--fs-small:15px;--fs-label:13px;
+ --lh-body:1.55;--lh-tight:1.15;
+ --fs-num:clamp(22px,2vw,28px);     /* numbered items */
+ /* lines */
+ --rule:1px solid rgba(22,19,58,.18);--rule-strong:2px solid var(--ink);
+ /* motion */
+ --dur:.7s;--dur-fast:.2s;--ease:cubic-bezier(.2,.7,.2,1);
+}
+/* Titles: three levels only */
+.ptop h3,.dlh h3,.hx-lab h3,.art:not(.big):not(.feat) h3{font-size:var(--fs-h3l);line-height:1.08;letter-spacing:-.02em}
+.item h3,.scarce h3,.sc3 h3,.ag h3,.prl h3{font-size:var(--fs-h3);line-height:var(--lh-tight);font-weight:800;letter-spacing:-.012em}
+.fq summary h3,.wc h3{font-size:var(--fs-h3s);line-height:1.3;font-weight:700;letter-spacing:0}
+/* Body inside lists: one size, one leading */
+.item p,.scarce p,.sc3 p,.prl p,.dlh p,.ag p,.fq p{font-size:16px;line-height:var(--lh-body)}
+/* Small labels: one style */
+.agk,.evk,.hx .evk,.pdis,.art .ty,.art .meta,.xpn{font-size:var(--fs-label)!important;font-weight:600;letter-spacing:.01em;line-height:1.4}
+/* Numbers: one treatment, cobalt on light grounds (AA for large text) */
+.agn,.prn,.sc3 .sn{color:var(--cob);-webkit-text-stroke:0;font-weight:800;font-size:var(--fs-num)!important;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.scarce li::before{font-size:var(--fs-num);font-variant-numeric:tabular-nums}
+/* Inline links: same underline everywhere, clear hover */
+main p a:not(.btn):not(.more):not(.go),main li a:not(.btn):not(.more):not(.go):not(.art){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-thickness var(--dur-fast) var(--ease)}
+main p a:not(.btn):not(.more):hover,main li a:not(.btn):not(.more):not(.art):hover{text-decoration-thickness:2px}
+/* Focus: visible on every ground */
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Reveal: shorter, smaller, calmer */
+.rv{transform:translateY(14px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+/* No sticky columns */
+@media(min-width:861px){.prch{position:static}}
+/* Article cards: one frame for every card */
+.art.tl,.art.c1{box-shadow:inset 0 0 0 1px var(--line)}
+.btn{transition:background-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
+.io h3{font-size:var(--fs-h3);line-height:var(--lh-tight)}
+.xph{font-size:var(--fs-h3l)!important;line-height:1.1!important}
+.hww-l h3{font-weight:800}
+/* How we work: balance with spacing, never with type size */
+@media(min-width:1100px){
+ .hww-g{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(48px,5vw,96px)}
+ .hww-h .h2{font-size:min(8.2cqi,72px);line-height:1.04}
+ .hww-l{margin-top:0}
+ .hww-l li{padding:var(--pv,22px) 0}
+ .hww-l h3{font-size:var(--fs-h3);margin-bottom:8px}
+ .hww-l p{font-size:17px;line-height:1.55;max-width:none}
+}
+@media(max-width:1099px){.hww-l h3{font-size:var(--fs-h3)}.hww-l p{font-size:17px;line-height:1.55}}
+@media(min-width:1100px){.hww-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(44px,4.5vw,88px)}.hww-h .h2{font-size:min(8.8cqi,76px)}}

@@ -322,10 +322,7 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
 
 /* How we work: spacing between the principles is set so the list ends level with the headline */
 (function(){var g=document.querySelector('.hww-g');if(!g)return;var h=g.querySelector('.hww-h .h2'),l=g.querySelector('.hww-l');
-  function fit(){l.style.removeProperty('--pv');h.style.lineHeight='';if(innerWidth<1100)return;l.style.setProperty('--pv','0px');
-    var L0=l.getBoundingClientRect().height,hb=h.getBoundingClientRect(),lt=l.getBoundingClientRect().top;
-    var target=hb.bottom-lt,pv=(target-L0)/6;pv=Math.max(10,Math.min(34,pv));l.style.setProperty('--pv',pv.toFixed(1)+'px');
-    /* if the list is still taller, open the headline's leading a little (never past 1.16) */
-    var gap=l.getBoundingClientRect().bottom-h.getBoundingClientRect().bottom;if(gap>2){var fs=parseFloat(getComputedStyle(h).fontSize),n=h.querySelectorAll('.ln').length||6;
-      var lh=Math.min(1.16,1.06+gap/(n*fs));h.style.lineHeight=lh.toFixed(3)}}
+  function fit(){l.style.removeProperty('--pv');if(innerWidth<1100)return;l.style.setProperty('--pv','18px');
+    var L0=l.getBoundingClientRect().height,H=g.querySelector('.hww-h').getBoundingClientRect().height,n=l.children.length*2;
+    var pv=18+(H-L0)/n;pv=Math.max(18,Math.min(40,pv));l.style.setProperty('--pv',pv.toFixed(1)+'px')}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit)})();
