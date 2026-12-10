@@ -932,3 +932,32 @@ p,dd,li{text-wrap:pretty}
 .ctw .h2{max-width:28ch;text-wrap:balance}
 .ctw .lede{margin-top:clamp(16px,1.8vw,24px);max-width:52ch}
 .ctw .ctas{margin-top:clamp(24px,2.6vw,36px)}
+/* Strategic interventions, calmer: equal columns sharing a top and bottom, card sized to content, quiet before/after */
+@media(min-width:901px){
+ .si .sig{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:stretch;gap:clamp(40px,5vw,88px)}
+ .si .sihead{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3.4vw,52px) 0}
+ .si .sihead .k{margin:0}
+ .si .siq{margin-top:18px}
+ .si .silab{margin-top:auto;padding-top:28px}
+ .si .siwin{align-self:center}
+}
+.si .brief{padding:clamp(28px,3.4vw,52px)}
+.si .sitop{display:block;margin-bottom:clamp(22px,3vh,32px)}
+.si .sitop>span{display:block;margin-bottom:12px}
+.si .siticks{display:flex;gap:3px;width:100%}
+.si .siticks li{flex:1;width:auto;height:2px;background:var(--line)}
+.si .siticks li.on{background:var(--ink)}
+.si .brief .was span{background:none}
+.si .sirows .rowb{gap:0}
+.si .sirows .rowb b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin-bottom:18px}
+.si .sirows .was::before,.si .sirows .now::before{display:block;font-size:12px;font-weight:700;letter-spacing:0;line-height:1.4;margin-bottom:4px;color:var(--sub);font-style:normal}
+.si .sirows .was::before{content:"The original brief"}
+.si .sirows .now::before{content:"Rewritten";color:var(--org)}
+.si .sirows .was{font-size:16px;line-height:1.45;color:var(--sub);padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.si .sirows .now{max-width:none;font-size:clamp(22px,2vw,30px);line-height:1.2}
+.si .sirows .rowb:last-child .now{max-width:none}
+.si .sirows .rowb:last-child .now::before{color:var(--ink)}
+@media(max-width:900px){.si .sirows .now{max-width:none}}
+.si .sirows .was{align-self:stretch}
+.si .sirows .rowb:last-child .now::before{opacity:calc(1 - var(--o,0) * 2.2)}
+.si .sirows .rowb:last-child .was{border-bottom-color:rgba(0,0,0,calc(.08 * (1 - var(--o,0))))}
