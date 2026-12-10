@@ -1125,3 +1125,5 @@ p,li,dd,.lede{text-wrap:pretty}
 .nxt b{font-weight:700}
 @media(max-width:760px){.nxt li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .oread .lede{margin-top:clamp(18px,2vw,28px)}
+.trio .q b{text-wrap:balance}.trio .q span{text-wrap:pretty}
+.trio-src a{white-space:nowrap}
