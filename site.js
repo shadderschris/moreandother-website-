@@ -54,7 +54,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
   e.preventDefault();let ok=true;try{sessionStorage.setItem('mo-pt','1')}catch(x){ok=false}if(!ok){location.href=h;return}nav.classList.remove('open');menu.textContent='Menu';menu.setAttribute('aria-expanded','false');pt.classList.add('shut');setTimeout(()=>{location.href=h},950)});
 addEventListener('pageshow',e=>{if(e.persisted){pt.classList.remove('shut');root.classList.remove('ptin')}});
 /* edges: each ground hangs a V into the next and draws it back slowly as the new section arrives */
-const BG={cob:'var(--cob)',crm:'var(--crm)',white:'#fff',ink:'var(--ink)',pnk:'var(--pnk)',yel:'var(--yel)'};
+const BG={org:'var(--org)',cob:'var(--cob)',crm:'var(--crm)',white:'#fff',ink:'var(--ink)',pnk:'var(--pnk)',yel:'var(--yel)'};
 const seq=grounds.filter(e=>e.matches('header,section,footer'));const edges=[];
 for(let i=1;i<seq.length;i++){const p=seq[i-1].dataset.g,c=seq[i].dataset.g;if((p===c&&!seq[i].dataset.ep)||seq[i-1].contains(seq[i]))continue;
   const d=document.createElement('div');d.className='edge';d.setAttribute('aria-hidden','true');d.style.setProperty('--ep',seq[i].dataset.ep||BG[p]);seq[i].prepend(d);edges.push([seq[i],d])}
@@ -66,7 +66,7 @@ const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$('.rv,.io').forEach(el=>RM?el.classList.add('in'):rv.observe(el));
 const frames=[navGround];
 /* pinned set pieces: the stage holds still while the scroll drives it */
-function pin(el,fn){if(!el)return;if(RM){fn(1,true);addEventListener('resize',()=>fn(1,true));return}const en=el.dataset.enter;
+function pin(el,fn){if(!el)return;if(RM||el.hasAttribute('data-still')){fn(1,true);addEventListener('resize',()=>fn(1,true));return}const en=el.dataset.enter;
   frames.push(vh=>{const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const H=el.offsetHeight;
     /* enter mode: the piece starts as the section arrives, so the screen is never empty when it settles */
     fn(en?cl((vh*0.9-r.top)/(vh*0.9+(H-vh)*0.75)):cl(-r.top/Math.max(1,H-vh)),false)})}
