@@ -55,20 +55,37 @@ if(hs){
  if(!RM){(function loop(){if(hero.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=base+(1-base)*scrollT;b.t+=(want-b.t)*.08;b.spin=.3*(1-scrollT);b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
 }
 
-/* ---- inner page headers: the same four pieces, placed in a different position on every page ---- */
-const POS={'/perspective/':.18,'/expertise/':.46,'/approach/':.3,'/our-story/':.72};const SKIP=['/contact/','/thinking/'];
+/* ---- every other page opens on the table too, with the pieces in this page's own position ---- */
+const POS={'/perspective/':.2,'/expertise/':.46,'/approach/':.32,'/our-story/':.72,'/thinking/':.58,'/contact/':.1};
+const SPIN={'/perspective/':.5,'/expertise/':.1,'/approach/':.7,'/our-story/':.2,'/thinking/':.4,'/contact/':.6};
 const ph=document.querySelector('header.ph');
 const path0=location.pathname.replace(/index\.html$/,'');
-if(ph&&!ph.querySelector('.phart')&&SKIP.indexOf(path0)<0){
- const path=path0;let t=POS[path];
- if(t===undefined&&/^\/thinking\/.+/.test(path))t=.86;
- if(t===undefined)t=.94;
- const g=ph.dataset.g||'crm';const wrap=document.createElement('div');wrap.className='phart';wrap.setAttribute('aria-hidden','true');
- const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-.9 -.9 1.8 1.8');wrap.appendChild(sv);ph.appendChild(wrap);ph.classList.add('has-art');
- const b=board(sv,g,{t:Math.max(0,t-.16),spin:-.2});b.to(t,RM?0:1800);
- const onS=()=>{const r=ph.getBoundingClientRect();const k=Math.min(1,Math.max(0,-r.top/r.height));b.t=t+(1-t)*k*.6;b.draw()};
- setTimeout(()=>addEventListener('scroll',onS,{passive:true}),1900);
+if(ph&&!ph.querySelector('.phart')&&path0!=='/contact/'){
+ let t=POS[path0];if(t===undefined&&/^\/thinking\/.+/.test(path0))t=.86;if(t===undefined)t=.94;
+ const sp=SPIN[path0]!==undefined?SPIN[path0]:.3;
+ const wrap=document.createElement('div');wrap.className='phart';wrap.setAttribute('aria-hidden','true');
+ const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-1 -1 2 2');wrap.appendChild(sv);ph.appendChild(wrap);ph.classList.add('has-art');
+ const b=board(sv,'cob',{t:Math.max(0,t-.2),spin:sp,blur:.016,dy:.03,dx:.012,sh:.42});b.to(t,RM?0:2000,()=>ph.classList.add('settled'));
+ let target={x:0,y:0},cur={x:0,y:0},sc=0;
+ addEventListener('scroll',()=>{const r=ph.getBoundingClientRect();sc=Math.min(1,Math.max(0,-r.top/(r.height*.8)))},{passive:true});
+ ph.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=ph.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*.05;target.y=((e.clientY-r.top)/r.height-.5)*.04},{passive:true});
+ if(!RM){(function loop(){if(ph.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=t+(1-t)*sc;b.t+=(want-b.t)*.08;b.spin=sp*(1-sc);b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
 }
+
+/* ---- boards placed in the page: covers, calls to action ---- */
+document.querySelectorAll('svg.cb').forEach(sv=>{const g=sv.dataset.g||'crm',t=parseFloat(sv.dataset.t||0);
+ if(sv.dataset.to===undefined){let m=0;state(t).flat().forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]))});const hs=Math.max(.4,m*1.12);sv.setAttribute('viewBox',`${-hs} ${-hs} ${2*hs} ${2*hs}`)}
+ const b=board(sv,g,{t,blur:.012,dy:.02,dx:.008});
+ if(sv.dataset.to!==undefined){const to=parseFloat(sv.dataset.to);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>b.to(to,2600),300)}},{threshold:.45});io.observe(sv);
+  sv.style.cursor='pointer';sv.addEventListener('click',()=>b.to(b.t>.5?0:1,2000))}});
+
+/* ---- photographs cut into the four pieces ---- */
+const PCT=[[[71.9,25.5],[42.8,0],[0,0],[0,50]],[[0,50],[0,100],[57.2,100],[71.9,25.5]],[[42.8,0],[100,50],[100,0]],[[100,50],[71.9,25.5],[57.2,100],[100,100]]];
+document.querySelectorAll('.cutimg[data-src]').forEach(c=>{const src=c.dataset.src;const gap=innerWidth<700?7:14;
+ PCT.forEach(Q=>{const cx=Q.reduce((a,p)=>a+p[0],0)/Q.length-50,cy=Q.reduce((a,p)=>a+p[1],0)/Q.length-50,L=Math.hypot(cx,cy)||1;
+  const i=document.createElement('i');i.style.clipPath='polygon('+Q.map(p=>p[0]+'% '+p[1]+'%').join(',')+')';i.style.backgroundImage=`url('${src}')`;
+  i.style.setProperty('--dx',(cx/L*gap).toFixed(1)+'px');i.style.setProperty('--dy',(cy/L*gap).toFixed(1)+'px');c.appendChild(i)});
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>c.classList.add('shut'),500)}},{threshold:.4});io.observe(c)});
 
 /* ---- home selector: each situation is a different position of the pieces ---- */
 const am=document.querySelector('.answer .am');
