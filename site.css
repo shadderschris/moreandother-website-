@@ -1264,43 +1264,50 @@ main p a:not(.btn):not(.more):hover,main li a:not(.btn):not(.more):not(.art):hov
  .fnote span:empty{display:none}
 }
 
+
 /* =====================================================================
-   CARD IDENTITY (Dec 2026, preview). Four pieces of coloured board on a cobalt table.
-   Pages are sheets laid on the table, each with one corner cut at the mechanism's own angle.
-   Type: Epilogue. Papers: saffron, bone, persimmon, rose. Ink for type.
+   CARD IDENTITY (Dec 2026). Four pieces of coloured board on a cobalt table.
+   Every page opens on the table with the pieces as its picture. Content sits on sheets of
+   paper laid on the table: they have weight (shadow), overlap a little and lose one corner
+   to the mechanism's own angle. Photographs are printed and cut into the four pieces.
+   Type: Epilogue. Papers: saffron, bone, persimmon, rose, paper white. Ink for type.
    ===================================================================== */
 @font-face{font-family:'Epilogue';src:url(/fonts/Epilogue.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Epilogue';src:url(/fonts/Epilogue-Italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
-:root{--f:'Epilogue',system-ui,sans-serif;--paper:#F6F1E7;--cut:clamp(44px,6vw,92px);--gap:clamp(10px,1.4vw,18px);--inset:clamp(8px,1.6vw,24px)}
+:root{--f:'Epilogue',system-ui,sans-serif;--paper:#F6F1E7;--cut:clamp(48px,6.4vw,96px);--inset:clamp(10px,2vw,28px)}
 html,body{background:var(--cob)}
-body{font-family:var(--f);font-size:17.5px}
+body{font-family:var(--f);font-size:17.5px;color:var(--ink)}
 .g-white{background:var(--paper)}
-.edge{display:none!important}
+.edge,.pt b{display:none!important}
 h1,h2,h3,.h2{font-family:var(--f)}
-h1,.h2,h2{font-weight:700;letter-spacing:-.035em}
-.k{font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:13px}
-/* sheets */
-main>section:not(.g-cob),main>header.ph:not(.g-cob){margin-left:var(--inset);margin-right:var(--inset);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% calc(var(--cut) * .875),100% 100%,0 100%)}
-main>section:not(.g-cob):nth-of-type(even){clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}
-main>*+section:not(.g-cob),main>*+header{margin-top:var(--gap)}
-main>section.pin{clip-path:none}
-main>section.pin .stage{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% calc(var(--cut) * .875),100% 100%,0 100%)}
-main>section.g-cob+section.g-cob{margin-top:0}
-footer{background:var(--cob)!important;color:var(--crm)}
-/* the mark and wordmark */
+h1,h2,.h2{font-weight:700;letter-spacing:-.035em}
+.k{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12.5px;opacity:.75}
+.g-cob .k{opacity:.8}
+/* ---- sheets ---- */
+.sh{position:relative;z-index:1;margin:0 var(--inset);filter:drop-shadow(0 22px 34px rgba(4,8,70,.36))}
+.sh+.sh{margin-top:-30px}
+.sh>section,.sh>section.band{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% calc(var(--cut) * .875),100% 100%,0 100%);padding-top:clamp(84px,9vw,140px);padding-bottom:clamp(84px,9vw,140px)}
+.sh.sh-l>section{clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}
+.sh+.sh{z-index:2}.sh+.sh+.sh{z-index:3}.sh+.sh+.sh+.sh{z-index:4}.sh+.sh+.sh+.sh+.sh{z-index:5}.sh+.sh+.sh+.sh+.sh+.sh{z-index:6}
+main>.sh:last-child{margin-bottom:clamp(56px,7vw,110px)}
+main>header+.sh{margin-top:0}
+/* pinned or sticky behaviour has no place on a sheet */
+.sh .pin{height:auto!important}.sh .pin .stage{position:static!important;height:auto!important}
+/* ---- the mark and the wordmark ---- */
 .cwm{display:inline-flex;align-items:center;gap:11px;font:700 21px/1 var(--f);letter-spacing:-.025em;color:inherit;white-space:nowrap}
 .cmk{width:30px;height:30px;flex:none;overflow:visible}
 #cq .q1{fill:#F2B233}#cq .q2{fill:var(--q2,#EFE6D6)}#cq .q3{fill:#E8613A}#cq .q4{fill:#F0A7A1}
 #cq polygon{stroke:var(--cg,#1D2CC4);stroke-width:.014;stroke-linejoin:round}
-.nav .logo svg.cmk,.fgrid .logo svg.cmk{height:30px;width:30px}
+.nav .logo svg.cmk{height:30px;width:30px}
 .fgrid .logo .cwm{font-size:clamp(24px,2.6vw,34px)}.fgrid .logo svg.cmk{height:clamp(34px,3.6vw,46px);width:clamp(34px,3.6vw,46px)}
 .nav[data-g=crm],.nav[data-g=white],.nav[data-g=yel],.nav[data-g=pnk],.nav[data-g=org]{--q2:var(--cob)}
-.nav[data-g=crm]{--cg:var(--crm)}.nav[data-g=white]{--cg:var(--paper)}.nav[data-g=yel]{--cg:var(--yel)}.nav[data-g=pnk]{--cg:var(--pnk)}.nav[data-g=org]{--cg:var(--org)}.nav[data-g=ink]{--cg:var(--ink)}
-/* buttons: cut board, not pills */
-.btn{border-radius:3px;font-weight:600;letter-spacing:-.005em}
+.nav[data-g=crm]{--cg:var(--crm)}.nav[data-g=white]{--cg:var(--paper)}.nav[data-g=yel]{--cg:var(--yel)}.nav[data-g=pnk]{--cg:var(--pnk)}.nav[data-g=org]{--cg:var(--org)}
+/* ---- buttons ---- */
+.btn{border-radius:3px;font-weight:600}
 .g-cob .btn:not(.line),.hero .btn:not(.line),.nav .go{background:var(--yel);color:var(--ink)}
+.g-org .btn:not(.line){background:var(--ink);color:var(--crm)}
 .btn.line{box-shadow:inset 0 0 0 1.5px currentColor}
-/* ---- home hero: immersive, the table itself ---- */
+/* ---- the cobalt table: home hero ---- */
 .hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;background:var(--cob)}
 .hero .hgrid{position:relative;z-index:2;width:100%;padding:120px var(--pad) clamp(44px,8vh,96px);pointer-events:none}
 .hero .hgrid a{pointer-events:auto}
@@ -1311,26 +1318,102 @@ footer{background:var(--cob)!important;color:var(--crm)}
 .chero{position:absolute;inset:0;z-index:1;pointer-events:none}
 #cardHero{position:absolute;right:-3vw;top:-12vh;width:min(60vw,76vh);height:auto;overflow:visible}
 @media (max-width:1100px){#cardHero{right:-14vw;top:0;width:min(92vw,90vh)}}
-@media (max-width:700px){.hero{align-items:flex-end}.hero h1{font-size:clamp(40px,11.4vw,64px)}.hero h1 .hl{white-space:normal}#cardHero{right:-22vw;top:2vh;width:128vw}.hero .hgrid{padding-top:46vh}}
-/* ---- inner page headers: the pieces in this page's position ---- */
-header.ph{position:relative;overflow:hidden}
-.phart{position:absolute;right:-3vw;top:50%;transform:translateY(-50%);width:clamp(260px,34vw,520px);pointer-events:none}
+@media (max-width:700px){.hero h1{font-size:clamp(40px,11.4vw,64px)}.hero h1 .hl{white-space:normal}#cardHero{right:-22vw;top:2vh;width:128vw}.hero .hgrid{padding-top:46vh}}
+/* ---- the cobalt table: every other page opens the same way ---- */
+header.ph{position:relative;overflow:hidden;background:var(--cob)!important;color:var(--crm);padding-top:clamp(150px,20vh,210px);padding-bottom:clamp(110px,14vh,170px);min-height:min(88vh,820px);display:flex;align-items:flex-end}
+header.ph>.wrap{width:100%;position:relative;z-index:2}
+header.ph h1{font-size:clamp(46px,6.6vw,112px);line-height:.94;letter-spacing:-.048em;max-width:12ch}
+header.ph .lede{max-width:34em;font-size:clamp(18px,1.4vw,21px);color:var(--crm);opacity:.92}
+header.ph a{color:var(--crm)}
+.phart{position:absolute;right:-6vw;top:-6vh;width:min(62vw,82vh);pointer-events:none;z-index:1}
 .phart svg{width:100%;height:auto;display:block;overflow:visible}
-header.ph.has-art .wrap>*{position:relative;z-index:1}
-header.ph.has-art h1,header.ph.has-art .lede{max-width:min(16ch,58vw)}
-header.ph.has-art .lede{max-width:min(46ch,56vw)}
-@media (max-width:900px){.phart{position:relative;right:auto;top:auto;transform:none;width:200px;margin:0 0 0 auto;margin-top:-10px}header.ph.has-art h1,header.ph.has-art .lede{max-width:none}}
-/* ---- home selector ---- */
+header.ph .xlegend a{color:var(--crm)}
+@media (max-width:900px){header.ph{min-height:0;padding-top:52vw}.phart{width:100vw;right:-18vw;top:-4vw}}
+/* article headers stay calmer: the words matter most */
+body[data-art] header.ph{min-height:0}
+/* contact: the form sits on a sheet on the table */
+.cform-sheet{background:var(--crm);color:var(--ink);padding:clamp(28px,3.4vw,48px);clip-path:polygon(0 0,calc(100% - 56px) 0,100% 49px,100% 100%,0 100%);filter:drop-shadow(0 18px 30px rgba(4,8,70,.35))}
+/* ---- papers ---- */
+.g-yel,.g-pnk,.g-org,.g-crm,.g-white{color:var(--ink)}
+/* ---- photographs, cut into the four pieces ---- */
+figure.cut{margin:0}
+.cutimg{position:relative;display:block;aspect-ratio:1.45;width:100%}
+.cutimg i{position:absolute;inset:0;background-size:cover;background-position:center;transform:translate(var(--dx),var(--dy));transition:transform 1.6s cubic-bezier(.6,0,.2,1);filter:drop-shadow(0 10px 16px rgba(4,8,70,.28))}
+.cutimg.shut i{transform:translate(calc(var(--dx) * .25),calc(var(--dy) * .25))}
+.photo-cut{padding:clamp(56px,7vw,110px) var(--pad)!important}
+.photo-cut figure.cut{max-width:1060px;margin:0 auto}
+figure.cut.tallc .cutimg{aspect-ratio:.82}
+/* ---- home: a name with intent ---- */
+.nm3 .k{margin-bottom:clamp(28px,4vw,56px)}
+.nms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,56px)}
+.nm .w{font:700 clamp(64px,8.2vw,128px)/.9 var(--f);letter-spacing:-.05em;margin:0 0 26px}
+.nm h3{font-size:clamp(20px,1.7vw,24px);line-height:1.22;letter-spacing:-.015em;margin:0 0 12px}
+.nm p{margin:0}.nm .t{margin-top:20px;padding-top:12px;border-top:1.5px solid var(--ink);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.nm3 .trio-src{margin-top:clamp(36px,4vw,56px);font-size:16px}
+@media (max-width:860px){.nms{grid-template-columns:1fr}}
+/* ---- home: a brief, rewritten (on bone) ---- */
+.rbx .rbr{border-color:rgba(25,23,42,.16)!important}
+.rbx .rbw{color:rgba(25,23,42,.55)!important}
+.rbx .rbn{color:var(--ink)!important}
+.rbx .rbaim .rbn,.rbx .rbaim b{color:var(--org)!important}
+.rbx .rbaim{background:none!important}
+.rbx .rbhd span{color:var(--ink)!important;opacity:.7}
+/* ---- Other Matters: covers ---- */
+.covs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3vw,44px)}
+.cov{position:relative;display:flex;flex-direction:column;aspect-ratio:4/5;padding:clamp(20px,2.4vw,30px);text-decoration:none;color:var(--ink);container-type:inline-size;filter:drop-shadow(0 16px 24px rgba(4,8,70,.3));transition:transform .5s cubic-bezier(.2,.9,.1,1)}
+.cov:hover{transform:translateY(-6px)}
+.cov.g-org{color:var(--ink)}.cov.g-crm{background:var(--crm)}
+.cov .ck{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.cov .cart{flex:1;display:flex;align-items:center;justify-content:center;padding:6% 10%;min-height:0}
+.cov .cart svg{width:100%;height:100%;overflow:visible}
+.cov .ch{font:700 clamp(22px,8.6cqw,34px)/1.02 var(--f);letter-spacing:-.03em}
+.cov .cm{font-size:13.5px;margin-top:10px;opacity:.78}
+.omc{color:var(--crm)}.omc .sec-head .more{color:var(--crm)}
+.omc .lede{color:var(--crm)}
+/* ---- CTA: persimmon sheet with the board closing ---- */
+.cta.g-org .wrap.two,.cta .ctw2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.ctaboard{max-width:360px;width:100%;justify-self:end}
+.ctaboard svg{width:100%;height:auto;overflow:visible}
+.cta.g-org .ctnote,.cta.g-org p{color:var(--ink)}
+@media (max-width:860px){.cta.g-org .wrap.two,.cta .ctw2{grid-template-columns:1fr}.ctaboard{max-width:220px;justify-self:start}}
+/* ---- selector ---- */
 .answer .am svg:not(.amc){display:none}
-.answer .am .amc{width:clamp(150px,14vw,210px);height:auto;display:block;overflow:visible}
+.answer .am .amc{width:clamp(170px,16vw,240px);height:auto;display:block;overflow:visible}
+.answer{background:transparent!important}
+#chips button[aria-pressed=true]{color:var(--ink)}#chips button[aria-pressed=true] .cn{color:var(--org);opacity:1}
 /* ---- contact ---- */
 #formM{display:none}.fmc{width:clamp(150px,16vw,220px);height:auto;display:block;overflow:visible}
-/* ---- product cards: square mark sits on its tile ---- */
+/* ---- product cards and approach rows ---- */
 .pm{--mkg:#fff}
-/* ---- page change: two sheets of board slide together ---- */
-.pt .pl{background:var(--cob)}.pt .pr{background:var(--yel);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}.pt b{display:none}
-/* calmer reading */
-.lede{letter-spacing:-.005em}
-@media (max-width:600px){:root{--cut:36px;--inset:6px;--gap:8px}.cwm{font-size:18px}.nav .logo svg.cmk{width:26px;height:26px}}
-.wsc svg.wcb{height:100%;width:auto;aspect-ratio:1;overflow:visible;display:block}
-.wsc{height:clamp(64px,6vw,84px)}
+.wsc{height:clamp(64px,6vw,84px)}.wsc svg.wcb{height:100%;width:auto;aspect-ratio:1;overflow:visible;display:block}
+/* ---- footer: back on the table ---- */
+footer{background:var(--cob)!important;color:var(--crm)}
+/* ---- page change: two boards slide together ---- */
+.pt .pl{background:var(--cob)}.pt .pr{background:var(--yel);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}
+@media (max-width:600px){:root{--cut:36px;--inset:6px}.sh+.sh{margin-top:-16px}.cwm{font-size:18px}.nav .logo svg.cmk{width:26px;height:26px}}
+/* contact: the form is a sheet of bone on the table */
+body[data-card] #form{background:var(--crm);color:var(--ink);padding:clamp(26px,3.2vw,44px);clip-path:polygon(0 0,calc(100% - 64px) 0,100% 56px,100% 100%,0 100%);filter:drop-shadow(0 18px 30px rgba(4,8,70,.35))}
+body[data-card] #form input:not([type=radio]):not([type=checkbox]),body[data-card] #form textarea{background:#fff!important;color:var(--ink)!important;border:0!important;border-bottom:1.5px solid var(--ink)!important}
+body[data-card] #form input::placeholder,body[data-card] #form textarea::placeholder{color:rgba(25,23,42,.5)!important}
+body[data-card] #form label,body[data-card] #form legend,body[data-card] #form p{color:var(--ink)!important}
+body[data-card] #form .topics span{box-shadow:inset 0 0 0 1.5px var(--ink)!important;color:var(--ink)!important;background:transparent!important}
+body[data-card] #form .topics input:checked+span{background:var(--ink)!important;color:var(--crm)!important}
+body[data-card] #form a{color:var(--ink)!important}
+body[data-card] #form .btn{background:var(--org)!important;color:var(--ink)!important}
+header.ph:has(#form){min-height:0;align-items:flex-start}
+.sh>section:is(.g-pnk,.g-org,.g-crm,.g-yel,.g-white) :where(p,h2,h3,h4,li,span,b,em,label,legend,small,a:not(.btn),i,strong,dt,dd){color:var(--ink)}
+.sh>section .rbaim :where(b,.rbn){color:var(--org)!important}
+.sh>section.g-org .rbaim :where(b,.rbn){color:var(--ink)!important}
+.sh #sub input,.sh>section.g-pnk input[type=email]{background:#fff!important;color:var(--ink)!important;border:0!important;border-bottom:1.5px solid var(--ink)!important}
+.sh>section.g-pnk .btn:not(.line){background:var(--ink)!important;color:var(--crm)!important}
+.fin.g-org{background:var(--org)!important;color:var(--ink)!important}
+.fin.g-org *{color:var(--ink)!important;border-color:rgba(25,23,42,.3)!important}
+.covs{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.rbx .rbl{color:var(--ink)!important;opacity:.7}
+header.ph .thimg{display:none}
+.sh .covs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+@media (max-width:600px){.sh .covs{grid-template-columns:1fr}}
+.cov .cart{padding:2% 4%}
+.cov{overflow:hidden}
+@media (max-width:900px){header.ph{padding-top:72vw}}
+body[data-card] #form .topics span{border:0!important}
