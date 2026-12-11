@@ -5,7 +5,7 @@
    PICTURE: the M combining live, carrying real combinations from the strategy
    COLOUR and TYPE: cobalt, ink, cream, white and pink fields; pink, yellow, mint and their thirds; Schibsted Grotesk
    LAYOUT: full-bleed colour fields that hand over through a V at the M's notch, nav takes the ground beneath it */
-:root{color-scheme:light;--cob:#3341FF;--pnk:#FF9CC2;--yel:#FFC94A;--org:#FF7B38;--mnt:#A2E3C9;--grn:#2FA46E;--vio:#3416D0;--crm:#FFF6EC;--ink:#16133A;--sub:#4A4766;--line:#E6DCCD;
+:root{color-scheme:light;--cob:#1D2CC4;--pnk:#F0A7A1;--yel:#F2B233;--org:#E8613A;--mnt:#CDB89A;--grn:#2F5D50;--vio:#14208F;--crm:#EFE6D6;--ink:#19172A;--sub:#4E4A5E;--line:#DCCFB8;
  --l:var(--pnk);--r:var(--yel);--t:var(--org);--w:var(--crm);--a:var(--org);--f:'Schibsted Grotesk',system-ui,sans-serif;--pad:max(5vw,20px)}
 :root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -22,7 +22,7 @@ h1,h2,h3{text-wrap:balance}
 .g-cob{background:var(--cob);color:var(--crm)}.g-ink{background:var(--ink);color:var(--crm)}.g-crm{background:var(--crm)}.g-white{background:#fff}.g-pnk{background:var(--pnk)}.g-yel{background:var(--yel)}
 /* pale grounds: cobalt takes one half of the M so it reads as a letter */
 .g-crm,.g-white,.g-pnk,.g-yel,.nav[data-g=crm],.nav[data-g=white],.nav[data-g=pnk],.nav[data-g=yel]{--l:var(--cob);--r:var(--pnk);--t:var(--vio);--a:var(--vio);--w:var(--ink)}
-.g-pnk,.nav[data-g=pnk]{--r:var(--yel);--t:#350192;--a:#350192}
+.g-pnk,.nav[data-g=pnk]{--r:var(--yel);--t:#14208F;--a:#14208F}
 .k{font-weight:600;font-size:15px;margin:0 0 18px;opacity:.8}
 .h2{font-weight:800;font-size:clamp(36px,5.2vw,74px);line-height:1;letter-spacing:-.035em;margin:0}
 .h3{font-weight:800;font-size:clamp(24px,2.6vw,36px);line-height:1.05;letter-spacing:-.025em;margin:0}
@@ -318,7 +318,7 @@ footer{background:var(--ink);color:var(--crm);padding:clamp(48px,6vw,80px) var(-
 .art.c1 .amp,.art.c2 .amp,.art.c3 .amp{top:calc(clamp(96px,9vw,130px) / 2);bottom:auto;right:auto;left:50%;transform:translate(-50%,-50%);font-size:clamp(56px,5vw,80px);z-index:1}
 .art.c1 h3,.art.c2 h3,.art.c3 h3{max-width:16ch}
 .art.c1::before,.art.c2::before,.art.c3::before{background:linear-gradient(90deg,var(--ca) 0 42%,var(--cc) 42% 58%,var(--cb) 58% 100%)}
-.art.c1{--cc:#FF7B38}.art.c2{--cc:#A2B33A}.art.c3{--cc:#C275A8}
+.art.c1{--cc:#E8613A}.art.c2{--cc:#A2B33A}.art.c3{--cc:#C275A8}
 .art.big .split{bottom:-2%;width:42%}
 @media(max-width:759px){#storyPin .panel.pa{z-index:2}#storyPin .panel.pb{z-index:1;margin-top:0}}
 
@@ -867,18 +867,18 @@ p,dd,li{text-wrap:pretty}
 .hx .sw{display:inline-block;width:12px;height:12px;border-radius:50%}
 .hx-lab{margin-bottom:clamp(24px,3vw,36px)}
 .hfs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
-.hf{border-top:3px solid #FF9CC2;padding-top:18px}
+.hf{border-top:3px solid #F0A7A1;padding-top:18px}
 .hf b{display:block;font-weight:800;font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;line-height:1;white-space:nowrap}
 .hf p{font-size:15px;line-height:1.5;margin:12px 0 0;max-width:30ch}
 .hf sup{font-size:10px;font-weight:700;margin-left:2px;opacity:.7}
 .hsrc{margin:clamp(28px,3vw,40px) 0 0;padding:16px 0 0 18px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.6;opacity:.85;columns:2;column-gap:40px}
 .hsrc li{break-inside:avoid;margin-bottom:4px}
-.hx-in{background:#FFC94A;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,4vw,64px)}
+.hx-in{background:#F2B233;padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,4vw,64px)}
 .hx-in .hx-lab,.hx-te .hx-lab{margin:0}
 .hx-body p{font-size:17px;line-height:1.6;margin:0 0 16px;max-width:60ch}
 .hx-body p.big{font-size:clamp(22px,2.1vw,30px);line-height:1.3;font-weight:600;letter-spacing:-.01em;max-width:30ch;margin-bottom:24px}
 .hx-body p:last-child{margin-bottom:0}
-.hx-te{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,4vw,64px);padding-top:clamp(28px,3vw,40px);border-top:3px solid #FF7B38}
+.hx-te{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(24px,4vw,64px);padding-top:clamp(28px,3vw,40px);border-top:3px solid #E8613A}
 .htest{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px}
 .htest li{font-size:17px;line-height:1.6;max-width:60ch;padding-left:22px;position:relative}
 .htest li:before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--ink)}
@@ -1113,7 +1113,7 @@ p,li,dd,.lede{text-wrap:pretty}
 .pin[data-still] .stage{position:relative;height:auto;min-height:0}
 .ctnote{font-size:15px;line-height:1.5;max-width:52ch;margin:20px 0 0;opacity:.85}
 .g-org{background:var(--org);color:var(--ink)}
-.g-org,.nav[data-g=org]{--l:var(--cob);--r:var(--yel);--t:#350192;--a:var(--ink);--w:var(--ink)}
+.g-org,.nav[data-g=org]{--l:var(--cob);--r:var(--yel);--t:#14208F;--a:var(--ink);--w:var(--ink)}
 .nav[data-g=org]{color:var(--ink)}
 .nav[data-g=org].scrolled{background:rgba(255,123,56,.97)}
 .oread .two{align-items:center}
@@ -1263,3 +1263,74 @@ main p a:not(.btn):not(.more):hover,main li a:not(.btn):not(.more):not(.art):hov
  .fnote{display:block;margin-top:24px}
  .fnote span:empty{display:none}
 }
+
+/* =====================================================================
+   CARD IDENTITY (Dec 2026, preview). Four pieces of coloured board on a cobalt table.
+   Pages are sheets laid on the table, each with one corner cut at the mechanism's own angle.
+   Type: Epilogue. Papers: saffron, bone, persimmon, rose. Ink for type.
+   ===================================================================== */
+@font-face{font-family:'Epilogue';src:url(/fonts/Epilogue.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Epilogue';src:url(/fonts/Epilogue-Italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+:root{--f:'Epilogue',system-ui,sans-serif;--paper:#F6F1E7;--cut:clamp(44px,6vw,92px);--gap:clamp(10px,1.4vw,18px);--inset:clamp(8px,1.6vw,24px)}
+html,body{background:var(--cob)}
+body{font-family:var(--f);font-size:17.5px}
+.g-white{background:var(--paper)}
+.edge{display:none!important}
+h1,h2,h3,.h2{font-family:var(--f)}
+h1,.h2,h2{font-weight:700;letter-spacing:-.035em}
+.k{font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-size:13px}
+/* sheets */
+main>section:not(.g-cob),main>header.ph:not(.g-cob){margin-left:var(--inset);margin-right:var(--inset);clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% calc(var(--cut) * .875),100% 100%,0 100%)}
+main>section:not(.g-cob):nth-of-type(even){clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}
+main>*+section:not(.g-cob),main>*+header{margin-top:var(--gap)}
+main>section.pin{clip-path:none}
+main>section.pin .stage{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% calc(var(--cut) * .875),100% 100%,0 100%)}
+main>section.g-cob+section.g-cob{margin-top:0}
+footer{background:var(--cob)!important;color:var(--crm)}
+/* the mark and wordmark */
+.cwm{display:inline-flex;align-items:center;gap:11px;font:700 21px/1 var(--f);letter-spacing:-.025em;color:inherit;white-space:nowrap}
+.cmk{width:30px;height:30px;flex:none;overflow:visible}
+#cq .q1{fill:#F2B233}#cq .q2{fill:var(--q2,#EFE6D6)}#cq .q3{fill:#E8613A}#cq .q4{fill:#F0A7A1}
+#cq polygon{stroke:var(--cg,#1D2CC4);stroke-width:.014;stroke-linejoin:round}
+.nav .logo svg.cmk,.fgrid .logo svg.cmk{height:30px;width:30px}
+.fgrid .logo .cwm{font-size:clamp(24px,2.6vw,34px)}.fgrid .logo svg.cmk{height:clamp(34px,3.6vw,46px);width:clamp(34px,3.6vw,46px)}
+.nav[data-g=crm],.nav[data-g=white],.nav[data-g=yel],.nav[data-g=pnk],.nav[data-g=org]{--q2:var(--cob)}
+.nav[data-g=crm]{--cg:var(--crm)}.nav[data-g=white]{--cg:var(--paper)}.nav[data-g=yel]{--cg:var(--yel)}.nav[data-g=pnk]{--cg:var(--pnk)}.nav[data-g=org]{--cg:var(--org)}.nav[data-g=ink]{--cg:var(--ink)}
+/* buttons: cut board, not pills */
+.btn{border-radius:3px;font-weight:600;letter-spacing:-.005em}
+.g-cob .btn:not(.line),.hero .btn:not(.line),.nav .go{background:var(--yel);color:var(--ink)}
+.btn.line{box-shadow:inset 0 0 0 1.5px currentColor}
+/* ---- home hero: immersive, the table itself ---- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0;overflow:hidden;background:var(--cob)}
+.hero .hgrid{position:relative;z-index:2;width:100%;padding:120px var(--pad) clamp(44px,8vh,96px);pointer-events:none}
+.hero .hgrid a{pointer-events:auto}
+.hero h1{font-weight:700;font-size:clamp(52px,8.4vw,150px);line-height:.92;letter-spacing:-.05em;max-width:none}
+.hero h1 .hl{display:block;white-space:nowrap}
+.hero .htext .lede{max-width:34em;font-size:clamp(18px,1.45vw,21px);margin-top:clamp(22px,3vh,36px);opacity:.94}
+.hero .htext .ctas{margin-top:clamp(24px,3.4vh,40px)}
+.chero{position:absolute;inset:0;z-index:1;pointer-events:none}
+#cardHero{position:absolute;right:-3vw;top:-12vh;width:min(60vw,76vh);height:auto;overflow:visible}
+@media (max-width:1100px){#cardHero{right:-14vw;top:0;width:min(92vw,90vh)}}
+@media (max-width:700px){.hero{align-items:flex-end}.hero h1{font-size:clamp(40px,11.4vw,64px)}.hero h1 .hl{white-space:normal}#cardHero{right:-22vw;top:2vh;width:128vw}.hero .hgrid{padding-top:46vh}}
+/* ---- inner page headers: the pieces in this page's position ---- */
+header.ph{position:relative;overflow:hidden}
+.phart{position:absolute;right:-3vw;top:50%;transform:translateY(-50%);width:clamp(260px,34vw,520px);pointer-events:none}
+.phart svg{width:100%;height:auto;display:block;overflow:visible}
+header.ph.has-art .wrap>*{position:relative;z-index:1}
+header.ph.has-art h1,header.ph.has-art .lede{max-width:min(16ch,58vw)}
+header.ph.has-art .lede{max-width:min(46ch,56vw)}
+@media (max-width:900px){.phart{position:relative;right:auto;top:auto;transform:none;width:200px;margin:0 0 0 auto;margin-top:-10px}header.ph.has-art h1,header.ph.has-art .lede{max-width:none}}
+/* ---- home selector ---- */
+.answer .am svg:not(.amc){display:none}
+.answer .am .amc{width:clamp(150px,14vw,210px);height:auto;display:block;overflow:visible}
+/* ---- contact ---- */
+#formM{display:none}.fmc{width:clamp(150px,16vw,220px);height:auto;display:block;overflow:visible}
+/* ---- product cards: square mark sits on its tile ---- */
+.pm{--mkg:#fff}
+/* ---- page change: two sheets of board slide together ---- */
+.pt .pl{background:var(--cob)}.pt .pr{background:var(--yel);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut) * .875))}.pt b{display:none}
+/* calmer reading */
+.lede{letter-spacing:-.005em}
+@media (max-width:600px){:root{--cut:36px;--inset:6px;--gap:8px}.cwm{font-size:18px}.nav .logo svg.cmk{width:26px;height:26px}}
+.wsc svg.wcb{height:100%;width:auto;aspect-ratio:1;overflow:visible;display:block}
+.wsc{height:clamp(64px,6vw,84px)}

@@ -265,7 +265,7 @@ const form=$('#form');
 if(form){const svg=$('#formM'),m=buildM(svg,[20,M.W*.36,20,M.W*.36]),cap=$('#formCap');m.ink('pink','yellow');let cur=1,target=1,on=false;
   const req=[...form.querySelectorAll('input[name=name],input[name=email],textarea')];
   const score=()=>req.filter(x=>x.value.trim().length>1).length/req.length;
-  const label=s=>cap.textContent=s>=1?'Ready when you are.':s>0?'Coming together.':'Fill in the form and the two halves meet.';
+  const label=s=>cap.textContent=s>=1?'Ready when you are.':s>0?'Coming together.':'Fill in the form and the pieces come together.';
   function tick(){cur+=(target-cur)*0.06;m.set(-cur*M.W*.32,cur*M.W*.32);if(Math.abs(target-cur)>.002)requestAnimationFrame(tick);else{on=false;m.set(-target*M.W*.32,target*M.W*.32)}}
   const upd=()=>{const s=score();target=1-s;label(s);if(RM){m.set(-target*M.W*.32,target*M.W*.32);return}if(!on){on=true;requestAnimationFrame(tick)}};
   form.addEventListener('input',upd);upd();
