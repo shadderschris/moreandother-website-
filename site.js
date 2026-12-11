@@ -137,7 +137,7 @@ if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30
   function tick(now){MT.step(now);am.set(MT.rl,MT.rr);if(MT.busy)requestAnimationFrame(tick);else loop=false}
   const place=bt=>{if(innerWidth<=860)bt.closest('li').after(ans);else if(ans.parentElement!==needs)needs.append(ans)};
   addEventListener('resize',()=>{if(cur>=0)place($$('#chips button')[cur])});
-  $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur||MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+  $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur){/* tapping the open situation closes it */$$('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));cur=-1;ans.style.minHeight='';if(ans.parentElement!==needs)needs.append(ans);idle();return}if(MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
     if(cur<0){cur=k;place(bt);am.ink(...inks(k));fill(k);if(fullH)ans.style.minHeight=fullH+'px';return}
     const from=inks(cur),to=inks(k);cur=k;place(bt);
     if(RM){am.ink(...to);fill(k);return}
