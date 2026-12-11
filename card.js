@@ -30,7 +30,7 @@ function board(svg,ground,opt){
  opt=opt||{};const id='cb'+(uid++);const cols=(opt.cols||SETS[ground]||SETS.cob).map(k=>PAPERS[k]||k);
  svg.innerHTML=`<defs><pattern id="${id}g" patternUnits="userSpaceOnUse" width=".16" height=".16"><image href="/img/paper-grain.png" width=".16" height=".16"/></pattern>
  <filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="${opt.blur||.012}" result="b"/><feOffset dx="${opt.dx||.006}" dy="${opt.dy||.016}" result="o"/><feComponentTransfer in="o" result="sh"><feFuncA type="linear" slope="${opt.sh||.38}"/></feComponentTransfer><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
- const gs=[0,1,2,3].map(i=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter',`url(#${id}s)`);
+ const gs=[0,1,2,3].map(i=>{const g=document.createElementNS(NS,'g');if(!opt.flat)g.setAttribute('filter',`url(#${id}s)`);
   const a=document.createElementNS(NS,'polygon'),b=document.createElementNS(NS,'polygon');a.setAttribute('fill',cols[i]);b.setAttribute('fill',`url(#${id}g)`);
   a.setAttribute('stroke-linejoin','round');g.append(a,b);svg.appendChild(g);return {g,a,b}});
  const o={t:opt.t||0,spin:opt.spin||0,par:[0,0],depth:opt.depth||[.6,0,1,.8]};
@@ -38,9 +38,18 @@ function board(svg,ground,opt){
    const d=o.depth[i];gs[i].g.setAttribute('transform',`translate(${(o.par[0]*d).toFixed(4)} ${(o.par[1]*d).toFixed(4)})`)})};
  o.to=(t,dur,cb)=>{if(RM){o.t=t;o.draw();cb&&cb();return}const f0=o.t,t0=performance.now();cancelAnimationFrame(o.raf);
    const step=n=>{const k=Math.min(1,(n-t0)/dur);o.t=f0+(t-f0)*ease(k);o.draw();if(k<1)o.raf=requestAnimationFrame(step);else cb&&cb()};o.raf=requestAnimationFrame(step)};
+ o.recolor=c=>{c.map(k=>PAPERS[k]||k).forEach((v,i)=>gs[i].a.setAttribute('fill',v))};
  o.draw();return o;
 }
-window.MOCard={state,board};
+/* the code: every discipline has a colour. A situation or product is a board where its two disciplines take the two large pieces;
+   the small triangle, the piece that moves most, is always persimmon: what the combination makes possible. */
+const DISC={brand:'#1D2CC4',behaviour:'#F0A7A1',innovation:'#F2B233',growth:'#CDB89A',intelligence:'#2F5D50'};
+const OPP=[['brand','behaviour'],['brand','innovation'],['brand','behaviour'],['behaviour','growth'],['brand','growth'],['innovation','behaviour'],['growth','innovation'],['intelligence','brand']];
+const code=(a,b,p)=>[p||'#FFFFFF',DISC[a]||a,'#E8613A',DISC[b]||b];
+function mini(cols,t,gap){const st=state(t===undefined?1:t);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;st.flat().forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});const w=x1-x0,h=y1-y0,s=Math.max(w,h),pd=s*.06;
+ return `<svg class="cmini" viewBox="${(x0-pd).toFixed(3)} ${(y0-pd).toFixed(3)} ${(w+2*pd).toFixed(3)} ${(h+2*pd).toFixed(3)}" style="aspect-ratio:${((w+2*pd)/(h+2*pd)).toFixed(3)}" aria-hidden="true">`+st.map((Q,i)=>`<polygon points="${Q.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' ')}" fill="${cols[i]}" stroke="${gap||'#EFE6D6'}" stroke-width="${(s*0.035).toFixed(3)}" stroke-linejoin="round"/>`).join('')+'</svg>'}
+
+window.MOCard={state,board,code,mini};
 
 /* ---- home: the hero. The pieces lie open on the cobalt table, drift with the pointer, and close into the square as you scroll on ---- */
 const hs=document.getElementById('cardHero');
@@ -58,24 +67,42 @@ if(hs){
 /* ---- every other page opens on the table too, with the pieces in this page's own position ---- */
 const POS={'/perspective/':.2,'/expertise/':.46,'/approach/':.32,'/our-story/':.72,'/thinking/':.58,'/contact/':.1};
 const SPIN={'/perspective/':.5,'/expertise/':.1,'/approach/':.7,'/our-story/':.2,'/thinking/':.4,'/contact/':.6};
+const ART={'/thinking/the-cooling-of-choice/':[.32,'brand','innovation'],'/thinking/when-intelligence-gets-cheap/':[.68,'brand','innovation'],'/thinking/m-pesa/':[.5,'growth','innovation'],'/thinking/the-option-nobody-chooses/':[.92,'behaviour','brand']};
+/* on the cobalt table, cobalt pieces turn to bone so they stay visible */
+const onTable=c=>c.map(x=>x==='#1D2CC4'?'#EFE6D6':x);
 const ph=document.querySelector('header.ph');
 const path0=location.pathname.replace(/index\.html$/,'');
 if(ph&&!ph.querySelector('.phart')&&path0!=='/contact/'){
- let t=POS[path0];if(t===undefined&&/^\/thinking\/.+/.test(path0))t=.86;if(t===undefined)t=.94;
+ let t=POS[path0],acols;const art=ART[path0];if(art){t=art[0];acols=onTable(code(art[1],art[2]))}if(t===undefined)t=.94;
  const sp=SPIN[path0]!==undefined?SPIN[path0]:.3;
  const wrap=document.createElement('div');wrap.className='phart';wrap.setAttribute('aria-hidden','true');
  const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-1 -1 2 2');wrap.appendChild(sv);ph.appendChild(wrap);ph.classList.add('has-art');
- const b=board(sv,'cob',{t:Math.max(0,t-.2),spin:sp,blur:.016,dy:.03,dx:.012,sh:.42});b.to(t,RM?0:2000,()=>ph.classList.add('settled'));
+ const b=board(sv,'cob',{t:Math.max(0,t-.2),spin:sp,blur:.016,dy:.03,dx:.012,sh:.42,cols:acols});b.to(t,RM?0:2000,()=>ph.classList.add('settled'));
+ if(art){const lab=ph.querySelector('.k');if(lab)lab.insertAdjacentHTML('afterbegin','<span class="dmk">'+mini(code(art[1],art[2]).map(x=>x==='#FFFFFF'?'#EFE6D6':x),.85,'#1D2CC4')+'</span>')}
  let target={x:0,y:0},cur={x:0,y:0},sc=0;
  addEventListener('scroll',()=>{const r=ph.getBoundingClientRect();sc=Math.min(1,Math.max(0,-r.top/(r.height*.8)))},{passive:true});
  ph.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=ph.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*.05;target.y=((e.clientY-r.top)/r.height-.5)*.04},{passive:true});
  if(!RM){(function loop(){if(ph.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=t+(1-t)*sc;b.t+=(want-b.t)*.08;b.spin=sp*(1-sc);b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
 }
 
+/* ---- articles: each section heading carries the article's board, closing a little more with every section ---- */
+const artc=ART[path0];
+if(artc){const hs=[...document.querySelectorAll('.article h2')];hs.forEach((h,k)=>{const t=.72+.28*(k+1)/hs.length;h.insertAdjacentHTML('afterbegin','<span class="amk">'+mini(code(artc[1],artc[2],'#19172A'),t,'#F6F1E7')+'</span>')})}
+
+/* ---- page change: the four pieces arrive and assemble into the square; on the new page they open out again ---- */
+const pt=document.querySelector('.pt');
+if(pt){const c=document.createElement('div');c.className='ptc';const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-1 -1 2 2');sv.setAttribute('aria-hidden','true');c.appendChild(sv);pt.appendChild(c);
+ const b=board(sv,'cob',{t:document.documentElement.classList.contains('ptin')?1:.2,blur:.016,dy:.03,dx:.012,sh:.42});
+ let was='';new MutationObserver(()=>{const cl=pt.className;if(cl.includes('shut')&&!was.includes('shut')){b.t=.15;b.draw();b.to(1,820)}if(cl.includes('opening')&&!was.includes('opening')){b.to(.5,900)}was=cl}).observe(pt,{attributes:true,attributeFilter:['class']});
+ addEventListener('pageshow',e=>{if(e.persisted){b.t=.2;b.draw()}});
+}
+
 /* ---- boards placed in the page: covers, calls to action ---- */
+const CAT=[[/Behavioural/i,['behaviour','brand']],[/Commercial observation/i,['growth','innovation']],[/Strategic argument/i,['brand','innovation']]];
 document.querySelectorAll('svg.cb').forEach(sv=>{const g=sv.dataset.g||'crm',t=parseFloat(sv.dataset.t||0);
+ const cov=sv.closest('.cov');let cols;if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1])}
  if(sv.dataset.to===undefined){let m=0;state(t).flat().forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]))});const hs=Math.max(.4,m*1.12);sv.setAttribute('viewBox',`${-hs} ${-hs} ${2*hs} ${2*hs}`)}
- const b=board(sv,g,{t,blur:.012,dy:.02,dx:.008});
+ const b=board(sv,g,{t,flat:1,cols});
  if(sv.dataset.to!==undefined){const to=parseFloat(sv.dataset.to);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>b.to(to,2600),300)}},{threshold:.45});io.observe(sv);
   sv.style.cursor='pointer';sv.addEventListener('click',()=>b.to(b.t>.5?0:1,2000))}});
 
@@ -87,12 +114,20 @@ document.querySelectorAll('.cutimg[data-src]').forEach(c=>{const src=c.dataset.s
   i.style.setProperty('--dx',(cx/L*gap).toFixed(1)+'px');i.style.setProperty('--dy',(cy/L*gap).toFixed(1)+'px');c.appendChild(i)});
  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>c.classList.add('shut'),500)}},{threshold:.4});io.observe(c)});
 
-/* ---- home selector: each situation is a different position of the pieces ---- */
+/* ---- home selector: each situation has its own position and its own two colours ---- */
 const am=document.querySelector('.answer .am');
 if(am){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','amc');sv.setAttribute('viewBox','-.9 -.9 1.8 1.8');sv.setAttribute('aria-hidden','true');am.appendChild(sv);
- const b=board(sv,'white',{t:0,blur:.01,dy:.012});
- document.querySelectorAll('#chips button').forEach((btn,i)=>btn.addEventListener('click',()=>b.to((i+1)/8,900)));
+ const b=board(sv,'white',{t:0,flat:1,cols:['#FFFFFF','#1D2CC4','#E8613A','#F2B233']});
+ document.querySelectorAll('#chips button').forEach((btn,i)=>{const c=OPP[i]||['brand','behaviour'];
+  btn.insertAdjacentHTML('afterbegin','<span class="chm">'+mini(code(c[0],c[1],'#19172A'),.6+.4*i/7,'#F6F1E7')+'</span>');
+  btn.addEventListener('click',()=>{b.recolor(code(c[0],c[1]));b.to((i+1)/8,1000)})});
 }
+
+/* ---- disciplines carry their colour as a one-colour mark ---- */
+document.querySelectorAll('.dl').forEach(li=>{const c=li.style.getPropertyValue('--c').trim();const sw=li.querySelector('.dlh .sw');if(c&&sw)sw.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#F6F1E7')+'</span>'});
+document.querySelectorAll('.xlegend a').forEach(a=>{const c=a.style.getPropertyValue('--c').trim();const i=a.querySelector('i');if(c&&i)i.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#1D2CC4')+'</span>'});
+/* contact topics carry the same marks */
+document.querySelectorAll('#form .topics input[name=topic]').forEach(inp=>{const c=DISC[inp.value];if(!c)return;const sp=inp.nextElementSibling;if(sp)sp.insertAdjacentHTML('afterbegin','<span class="dmk">'+mini([c,c,c,c],1,'#EFE6D6')+'</span>')});
 
 /* ---- approach, working with us: the bigger the commitment, the more complete the square ---- */
 document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','wcb');sv.setAttribute('viewBox','-.85 -.85 1.7 1.7');sv.setAttribute('aria-hidden','true');c.innerHTML='';c.appendChild(sv);
@@ -106,4 +141,8 @@ if(fm&&form){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class'
  const upd=()=>{const names=new Set(),done=new Set();req.forEach(x=>{names.add(x.name);if((x.type==='radio'||x.type==='checkbox')?x.checked:x.value.trim())done.add(x.name)});b.to(.05+.95*done.size/Math.max(1,names.size),900)};
  form.addEventListener('input',upd);form.addEventListener('change',upd);upd();
 }
+/* products are defined things, so their mark is the closed square in their two disciplines */
+document.querySelectorAll('svg.pm').forEach(s=>{const g=v=>s.style.getPropertyValue(v).trim().toUpperCase();const a=g('--l'),b=g('--r');if(!a)return;const bone=x=>x==='#1D2CC4'?'#EFE6D6':x;
+ s.outerHTML='<span class="pmk">'+mini(['#FFFFFF',bone(a),'#E8613A',bone(b)],1,(()=>{const c=(s.closest('.prod')?.style.getPropertyValue('--c').trim()||'#1D2CC4').toUpperCase();return (c===a||c===b)&&c!=='#1D2CC4'?'#F6F1E7':c})())+'</span>'});
 })();
+

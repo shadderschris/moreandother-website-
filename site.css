@@ -1417,3 +1417,42 @@ header.ph .thimg{display:none}
 .cov{overflow:hidden}
 @media (max-width:900px){header.ph{padding-top:72vw}}
 body[data-card] #form .topics span{border:0!important}
+/* the code: marks that categorise */
+.pm{--t:#E8613A!important;--w:#FFFFFF}.pm .w{fill:#fff}
+svg.cmini{display:block;width:100%;height:100%;overflow:visible}
+#chips button{display:flex;align-items:center;gap:14px}
+.chm{flex:none;width:34px;height:34px;display:block;transition:transform .5s cubic-bezier(.2,.9,.1,1)}
+#chips button[aria-pressed=true] .chm{transform:scale(1.18)}
+.dmk{display:inline-block;width:.95em;height:.95em;vertical-align:-.1em;margin-right:.45em}
+.xlegend .dmk{width:16px;height:16px;vertical-align:-3px}
+#form .topics .dmk{width:14px;height:14px;vertical-align:-2px;margin-right:7px}
+.answer .am{width:auto!important}
+.answer .am .amc{width:clamp(220px,24vw,340px)!important;filter:drop-shadow(0 12px 16px rgba(4,8,70,.22))}
+svg.cb,.wcb,.fmc{filter:drop-shadow(0 10px 14px rgba(4,8,70,.24))}
+.cov.g-crm{background:var(--crm)}
+/* page change */
+.pt i,.pt::after,.pt b{display:none!important}
+.pt .ptc{position:absolute;inset:0;background:var(--cob);opacity:0;transition:opacity .28s}
+.pt.shut .ptc,.ptin .pt .ptc{opacity:1}
+.pt.opening .ptc{opacity:0;transition:opacity .5s .35s!important}
+.pt .ptc svg{position:absolute;left:50%;top:50%;width:min(52vw,52vh);transform:translate(-50%,-50%);overflow:visible}
+/* articles */
+.amk{display:block;width:30px;height:30px;margin:0 0 14px}
+header.ph .k .dmk{width:18px;height:18px;vertical-align:-4px;margin-right:9px}
+/* product cards: text on the cobalt band stays light */
+.sh .g-cob :where(p,h2,h3,h4,span,b,em,i,small,a:not(.btn)){color:var(--crm)}
+/* card system fixes */
+.sh>section .g-cob,.sh>section .g-cob :where(p,h2,h3,h4,span,b,em,i,small,a:not(.btn)){color:var(--crm)}
+body[data-art] .phart{width:min(40vw,56vh);right:-2vw;top:auto;bottom:-4vh}
+body[data-art] header.ph h1{max-width:min(13ch,58vw)}
+.amk{width:46px;height:46px;margin:0 0 18px}
+@media (max-width:900px){body[data-art] header.ph{padding-top:64vw}body[data-art] .phart{width:70vw;right:-8vw;top:-2vw;bottom:auto}body[data-art] header.ph h1{max-width:none}}
+body[data-art] .phart{right:3vw;width:min(36vw,52vh)}
+header.ph .k .dmk{width:26px!important;height:26px!important;vertical-align:-8px;margin-right:8px}
+@media (max-width:900px){body[data-art] .phart{width:62vw;right:4vw}}
+.amk{width:auto;height:48px}.amk .cmini{height:100%;width:auto;display:block}
+.cmini{display:block;height:100%;width:auto}
+.chm,.dmk,header.ph .k .dmk{width:auto!important}
+.chm{height:30px}.dmk>.cmini,.chm>.cmini{height:100%;width:auto}
+.pmk{display:block;height:64px;width:64px;filter:drop-shadow(0 6px 10px rgba(4,8,70,.35))}
+.pmk .cmini{height:100%;width:100%}
