@@ -77,7 +77,7 @@ const ART={'/thinking/the-cooling-of-choice/':[.32,'brand','innovation'],'/think
 const onTable=c=>c.map(x=>x==='#1D2CC4'?'#EFE6D6':x);
 const ph=document.querySelector('header.ph');
 const path0=location.pathname.replace(/index\.html$/,'');
-const HV={'/perspective/':'one','/our-story/':'lines','/thinking/':'none','/contact/':'none'};
+const HV={'/expertise/':'disc','/approach/':'seq','/perspective/':'one','/our-story/':'lines','/thinking/':'none','/contact/':'none'};
 if(ph&&!ph.querySelector('.phart')&&!HV[path0]){
  let t=POS[path0],acols;const art=ART[path0];if(art){t=art[0];acols=onTable(code(art[1],art[2]))}if(t===undefined)t=.94;
  const sp=SPIN[path0]!==undefined?SPIN[path0]:.3;
@@ -93,7 +93,14 @@ if(ph&&!ph.querySelector('.phart')&&!HV[path0]){
 
 /* ---- articles: each section heading carries the article's board, closing a little more with every section ---- */
 const artc=ART[path0];
-if(artc){const hs=[...document.querySelectorAll('.article h2')];hs.forEach((h,k)=>{const t=.72+.28*(k+1)/hs.length;h.insertAdjacentHTML('afterbegin','<span class="amk">'+mini(code(artc[1],artc[2],'#19172A'),t,'#F6F1E7')+'</span>')})}
+if(artc){const hs=[...document.querySelectorAll('.article h2')],n=hs.length,mid=Math.floor(n/2);const cols=code(artc[1],artc[2],'#19172A');
+ hs.forEach((h,k)=>{const t=.72+.28*(k+1)/n;h.insertAdjacentHTML('afterbegin','<span class="amk">'+mini(cols,t,'#F6F1E7')+'</span><span class="sn">'+String(k+1).padStart(2,'0')+'</span>');
+  if(k===mid&&n>2){/* one chapter opener per article: the heading set large on the article's own paper, with its board */
+   const g=DISC[artc[1]]||'#1D2CC4',dark=g==='#1D2CC4'||g==='#2F5D50';const c=document.createElement('div');c.className='chap'+(dark?' dk':'');c.style.setProperty('--g',g);
+   const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-.8 -.8 1.6 1.6');sv.setAttribute('class','chb');sv.setAttribute('aria-hidden','true');
+   h.parentNode.insertBefore(c,h);c.appendChild(h);c.appendChild(sv);const bc=code(artc[1],artc[2]).map(x=>x===g?(dark?'#EFE6D6':'#FFFFFF'):x);const bd=board(sv,'crm',{t:.2,flat:1,cols:bc});
+   const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();bd.to(.75,2200)}},{threshold:.4});io.observe(c)}});
+ const em=document.querySelector('.article .endm');if(em)em.innerHTML=mini(cols,1,'#F6F1E7')}
 
 /* ---- page change: the four pieces arrive and assemble into the square; on the new page they open out again ---- */
 const pt=document.querySelector('.pt');
@@ -106,7 +113,7 @@ if(pt){const c=document.createElement('div');c.className='ptc';const sv=document
 /* ---- boards placed in the page: covers, calls to action ---- */
 const CAT=[[/Behavioural/i,['behaviour','brand']],[/Commercial observation/i,['growth','innovation']],[/Strategic argument/i,['brand','innovation']]];
 document.querySelectorAll('svg.cb').forEach(sv=>{const g=sv.dataset.g||'crm',t=parseFloat(sv.dataset.t||0);
- const cov=sv.closest('.cov');let cols;if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1])}
+ const cov=sv.closest('.cov');let cols;if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1]);if(cols&&cov.classList.contains('g-cob'))cols=onTable(cols)}
  if(sv.dataset.to===undefined){let m=0;state(t).flat().forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]))});const hs=Math.max(.4,m*1.12);sv.setAttribute('viewBox',`${-hs} ${-hs} ${2*hs} ${2*hs}`)}
  const b=board(sv,g,{t,flat:1,cols});
  if(sv.dataset.to!==undefined){const to=parseFloat(sv.dataset.to);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>b.to(to,2600),300)}},{threshold:.45});io.observe(sv);
@@ -135,9 +142,12 @@ document.querySelectorAll('.xlegend a').forEach(a=>{const c=a.style.getPropertyV
 /* contact topics carry the same marks */
 
 /* ---- approach, working with us: the bigger the commitment, the more complete the square ---- */
-document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','wcb');sv.setAttribute('viewBox','-.85 -.85 1.7 1.7');sv.setAttribute('aria-hidden','true');c.innerHTML='';c.appendChild(sv);
- const b=board(sv,'crm',{t:0,blur:.008,dy:.01,dx:.004});const t=all.length>1?i/(all.length-1):1;
- const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>b.to(t,1400),i*120)}},{threshold:.6});io.observe(c)});
+/* Approach: time is shown by how many pieces are on the table. A day or two is one piece; through to launch is the whole square */
+document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const COL=['#F2B233','#1D2CC4','#E8613A','#F0A7A1'],ORD=[2,1,0,3];const n=Math.min(4,i+1),last=i===all.length-1&&all.length>4;
+ const st=state(1).map(Q=>Q.map(p=>[p[0]*1000,p[1]*1000]));const pts=Q=>Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ let h='<svg class="wpc" viewBox="-560 -560 1120 1120" aria-hidden="true">'+st.map(Q=>`<polygon points="${pts(Q)}" fill="none" stroke="rgba(25,23,42,.22)" stroke-width="10" stroke-dasharray="26 22"/>`).join('');
+ ORD.slice(0,n).forEach((k,j)=>{h+=`<polygon class="wp" style="transition-delay:${j*140}ms" points="${pts(st[k])}" fill="${last?'none':COL[k]}" ${last?'stroke="#19172A" stroke-width="14"':'stroke="#F6F1E7" stroke-width="16"'} stroke-linejoin="round"/>`});
+ c.innerHTML=h+'</svg>';const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();c.classList.add('in')}},{threshold:.5});io.observe(c)});
 
 /* ---- contact: the pieces close into the square as the form is filled in ---- */
 const fm=document.getElementById('formM'),form=document.getElementById('form');
@@ -171,5 +181,20 @@ if(ph&&hv==='lines'){ph.classList.add('has-art','hv-cut');const st=state(1);cons
 const CTP={'/':[3,'#F2B233'],'/perspective/':[0,'#EFE6D6'],'/expertise/':[1,'#F0A7A1'],'/approach/':[2,'#F2B233'],'/our-story/':[3,'#EFE6D6'],'/thinking/':[1,'#F2B233']};
 document.querySelectorAll('.ctaboard').forEach(cb=>{const sec=cb.closest('section');const wr=cb.parentElement;cb.remove();if(wr)wr.classList.add('ct1');
  const c=CTP[path0];if(!c||!sec)return;sec.classList.add('ctp');onePiece(sec,c[0],c[1],'ctpiece p'+c[0])});
+
+/* Expertise: the five disciplines, one piece each, in their own colours, laid loosely on the table */
+if(ph&&hv==='disc'){ph.classList.add('has-art');const st=state(1).map(Q=>Q.map(p=>[p[0]*1000,p[1]*1000]));const pts=Q=>Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ const L=[[1,'#EFE6D6',-260,-230,-12],[0,'#F0A7A1',170,-300,18],[3,'#F2B233',290,40,-8],[2,'#E8613A',-40,60,24],[1,'#CDB89A',-300,250,32],[0,'#2F5D50',180,330,-20]];
+ /* brand shows as bone on the cobalt table */
+ const w=document.createElement('div');w.className='phdisc';w.setAttribute('aria-hidden','true');
+ w.innerHTML='<svg viewBox="-720 -720 1440 1440"><defs><pattern id="dg" patternUnits="userSpaceOnUse" width="160" height="160"><image href="/img/paper-grain.png" width="160" height="160"/></pattern></defs>'+L.filter((x,i)=>i!==3).map((x,i)=>{const Q=st[x[0]],cx=Q.reduce((a,p)=>a+p[0],0)/Q.length,cy=Q.reduce((a,p)=>a+p[1],0)/Q.length;const q=Q.map(p=>[p[0]-cx,p[1]-cy]);
+  return `<g class="dp" style="--d:${i*120}ms" transform="translate(${x[2]} ${x[3]}) rotate(${x[4]}) scale(.62)"><polygon points="${pts(q)}" fill="${x[1]}"/><polygon points="${pts(q)}" fill="url(#dg)" opacity=".9"/></g>`}).join('')+'</svg>';
+ ph.appendChild(w);requestAnimationFrame(()=>setTimeout(()=>w.classList.add('in'),200))}
+/* Approach: the same board, frame by frame, from open to closed */
+if(ph&&hv==='seq'){ph.classList.add('has-art');const w=document.createElement('div');w.className='phseq';w.setAttribute('aria-hidden','true');const N=5;
+ for(let i=0;i<N;i++){const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-.75 -.75 1.5 1.5');sv.style.setProperty('--d',(i*160)+'ms');w.appendChild(sv);board(sv,'cob',{t:i/(N-1),spin:0})}
+ ph.appendChild(w);requestAnimationFrame(()=>setTimeout(()=>w.classList.add('in'),200))}
+
+document.querySelectorAll('.econ').forEach(e=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>e.classList.add('in'),150)}},{threshold:.35});io.observe(e)});
 })();
 
