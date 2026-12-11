@@ -27,17 +27,22 @@ const SETS={cob:['sa','bo','pe','ro'],ink:['sa','bo','pe','ro'],crm:['sa','cob',
 let uid=0;
 /* a board: four pieces with paper grain and a soft shadow that deepens as they lift */
 function board(svg,ground,opt){
- opt=opt||{};const id='cb'+(uid++);const cols=(opt.cols||SETS[ground]||SETS.cob).map(k=>PAPERS[k]||k);
- svg.innerHTML=`<defs><pattern id="${id}g" patternUnits="userSpaceOnUse" width=".16" height=".16"><image href="/img/paper-grain.png" width=".16" height=".16"/></pattern>
- <filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="${opt.blur||.012}" result="b"/><feOffset dx="${opt.dx||.006}" dy="${opt.dy||.016}" result="o"/><feComponentTransfer in="o" result="sh"><feFuncA type="linear" slope="${opt.sh||.38}"/></feComponentTransfer><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
- const gs=[0,1,2,3].map(i=>{const g=document.createElementNS(NS,'g');if(!opt.flat)g.setAttribute('filter',`url(#${id}s)`);
-  const a=document.createElementNS(NS,'polygon'),b=document.createElementNS(NS,'polygon');a.setAttribute('fill',cols[i]);b.setAttribute('fill',`url(#${id}g)`);
-  a.setAttribute('stroke-linejoin','round');g.append(a,b);svg.appendChild(g);return {g,a,b}});
+ /* drawn at x1000 inside a scaled group, with no SVG filters: WebKit drops filters and patterns in tiny user units */
+ opt=opt||{};const id='cb'+(uid++);const cols=(opt.cols||SETS[ground]||SETS.cob).map(k=>PAPERS[k]||k);const K=1000;
+ while(svg.firstChild)svg.removeChild(svg.firstChild);
+ const defs=document.createElementNS(NS,'defs'),pat=document.createElementNS(NS,'pattern'),im=document.createElementNS(NS,'image');
+ pat.setAttribute('id',id+'g');pat.setAttribute('patternUnits','userSpaceOnUse');pat.setAttribute('width','160');pat.setAttribute('height','160');
+ im.setAttribute('href','/img/paper-grain.png');im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','/img/paper-grain.png');im.setAttribute('width','160');im.setAttribute('height','160');
+ pat.appendChild(im);defs.appendChild(pat);svg.appendChild(defs);
+ const root=document.createElementNS(NS,'g');root.setAttribute('transform','scale(0.001)');svg.appendChild(root);
+ const gs=[0,1,2,3].map(i=>{const g=document.createElementNS(NS,'g');
+  const a=document.createElementNS(NS,'polygon'),b=document.createElementNS(NS,'polygon');a.setAttribute('fill',cols[i]);b.setAttribute('fill',`url(#${id}g)`);b.setAttribute('opacity','.9');
+  a.setAttribute('stroke-linejoin','round');g.append(a,b);root.appendChild(g);return {g,a,b}});
  const o={t:opt.t||0,spin:opt.spin||0,par:[0,0],depth:opt.depth||[.6,0,1,.8]};
- o.draw=()=>{const st=state(o.t,o.spin);st.forEach((Q,i)=>{const pts=Q.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(' ');gs[i].a.setAttribute('points',pts);gs[i].b.setAttribute('points',pts);
-   const d=o.depth[i];gs[i].g.setAttribute('transform',`translate(${(o.par[0]*d).toFixed(4)} ${(o.par[1]*d).toFixed(4)})`)})};
- o.to=(t,dur,cb)=>{if(RM){o.t=t;o.draw();cb&&cb();return}const f0=o.t,t0=performance.now();cancelAnimationFrame(o.raf);
-   const step=n=>{const k=Math.min(1,(n-t0)/dur);o.t=f0+(t-f0)*ease(k);o.draw();if(k<1)o.raf=requestAnimationFrame(step);else cb&&cb()};o.raf=requestAnimationFrame(step)};
+ o.draw=()=>{const st=state(o.t,o.spin);st.forEach((Q,i)=>{const pts=Q.map(p=>(p[0]*K).toFixed(1)+','+(p[1]*K).toFixed(1)).join(' ');gs[i].a.setAttribute('points',pts);gs[i].b.setAttribute('points',pts);
+   const d=o.depth[i];gs[i].g.setAttribute('transform',`translate(${(o.par[0]*d*K).toFixed(1)} ${(o.par[1]*d*K).toFixed(1)})`)})};
+ o.to=(t,dur,cb)=>{if(RM||!dur){o.t=t;o.draw();cb&&cb();return}const f0=o.t,t0=performance.now();cancelAnimationFrame(o.raf);
+   const step=n=>{const k=Math.min(1,Math.max(0,(n-t0)/dur));o.t=f0+(t-f0)*ease(k);o.draw();if(k<1)o.raf=requestAnimationFrame(step);else cb&&cb()};o.raf=requestAnimationFrame(step)};
  o.recolor=c=>{c.map(k=>PAPERS[k]||k).forEach((v,i)=>gs[i].a.setAttribute('fill',v))};
  o.draw();return o;
 }
@@ -72,7 +77,8 @@ const ART={'/thinking/the-cooling-of-choice/':[.32,'brand','innovation'],'/think
 const onTable=c=>c.map(x=>x==='#1D2CC4'?'#EFE6D6':x);
 const ph=document.querySelector('header.ph');
 const path0=location.pathname.replace(/index\.html$/,'');
-if(ph&&!ph.querySelector('.phart')&&path0!=='/contact/'){
+const HV={'/perspective/':'one','/our-story/':'lines','/thinking/':'none','/contact/':'none'};
+if(ph&&!ph.querySelector('.phart')&&!HV[path0]){
  let t=POS[path0],acols;const art=ART[path0];if(art){t=art[0];acols=onTable(code(art[1],art[2]))}if(t===undefined)t=.94;
  const sp=SPIN[path0]!==undefined?SPIN[path0]:.3;
  const wrap=document.createElement('div');wrap.className='phart';wrap.setAttribute('aria-hidden','true');
@@ -127,7 +133,6 @@ if(am){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','amc'
 document.querySelectorAll('.dl').forEach(li=>{const c=li.style.getPropertyValue('--c').trim();const sw=li.querySelector('.dlh .sw');if(c&&sw)sw.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#F6F1E7')+'</span>'});
 document.querySelectorAll('.xlegend a').forEach(a=>{const c=a.style.getPropertyValue('--c').trim();const i=a.querySelector('i');if(c&&i)i.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#1D2CC4')+'</span>'});
 /* contact topics carry the same marks */
-document.querySelectorAll('#form .topics input[name=topic]').forEach(inp=>{const c=DISC[inp.value];if(!c)return;const sp=inp.nextElementSibling;if(sp)sp.insertAdjacentHTML('afterbegin','<span class="dmk">'+mini([c,c,c,c],1,'#EFE6D6')+'</span>')});
 
 /* ---- approach, working with us: the bigger the commitment, the more complete the square ---- */
 document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','wcb');sv.setAttribute('viewBox','-.85 -.85 1.7 1.7');sv.setAttribute('aria-hidden','true');c.innerHTML='';c.appendChild(sv);
@@ -144,5 +149,27 @@ if(fm&&form){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class'
 /* products are defined things, so their mark is the closed square in their two disciplines */
 document.querySelectorAll('svg.pm').forEach(s=>{const g=v=>s.style.getPropertyValue(v).trim().toUpperCase();const a=g('--l'),b=g('--r');if(!a)return;const bone=x=>x==='#1D2CC4'?'#EFE6D6':x;
  s.outerHTML='<span class="pmk">'+mini(['#FFFFFF',bone(a),'#E8613A',bone(b)],1,(()=>{const c=(s.closest('.prod')?.style.getPropertyValue('--c').trim()||'#1D2CC4').toUpperCase();return (c===a||c===b)&&c!=='#1D2CC4'?'#F6F1E7':c})())+'</span>'});
+
+/* ---- a wider vocabulary, so the board isn't the answer everywhere ----
+   one piece: a single piece at large scale, cropped by the sheet, turning on its hinge
+   the cut: only the cut lines, drawn like a die line, with the one missing piece set in
+   quiet: no device at all */
+const bbox=Q=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;Q.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});return [x0,y0,x1-x0,y1-y0]};
+function onePiece(host,idx,col,cls){const Q=state(1)[idx].map(p=>[p[0]*1000,p[1]*1000]),bb=bbox(Q),pts=Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');const id='op'+(uid++);
+ const w=document.createElement('div');w.className=cls;w.setAttribute('aria-hidden','true');
+ w.innerHTML=`<svg viewBox="${bb[0].toFixed(1)} ${bb[1].toFixed(1)} ${bb[2].toFixed(1)} ${bb[3].toFixed(1)}"><defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="160" height="160"><image href="/img/paper-grain.png" width="160" height="160"/></pattern></defs><polygon points="${pts}" fill="${col}"/><polygon points="${pts}" fill="url(#${id})" opacity=".9"/></svg>`;
+ host.appendChild(w);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>w.classList.add('in'),200)}},{threshold:.25});io.observe(host);return w}
+const hv=HV[path0];if(ph&&hv==='none'&&path0!=='/contact/')ph.classList.add('no-art');
+if(ph&&hv==='one'){ph.classList.add('has-art','hv-one');const st=state(1).map(Q=>Q.map(p=>[p[0]*1000,p[1]*1000]));const P2=st[1],hg=P2[0];const pts=Q=>Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+ const w=document.createElement('div');w.className='phlift';w.setAttribute('aria-hidden','true');
+ w.innerHTML=`<svg viewBox="-640 -640 1280 1280"><defs><pattern id="lg" patternUnits="userSpaceOnUse" width="160" height="160"><image href="/img/paper-grain.png" width="160" height="160"/></pattern></defs>`+st.map(Q=>`<polygon class="cl" points="${pts(Q)}"/>`).join('')+`<g class="lp"><polygon points="${pts(P2)}" fill="#F2B233"/><polygon points="${pts(P2)}" fill="url(#lg)" opacity=".9"/></g></svg>`;
+ ph.appendChild(w);const g=w.querySelector('.lp');const set=k=>g.setAttribute('transform',`translate(${(-60*k).toFixed(1)} ${(-90*k).toFixed(1)}) rotate(${(-16*k).toFixed(2)} ${hg[0].toFixed(1)} ${hg[1].toFixed(1)})`);
+ if(RM){set(1)}else{set(0);const t0=performance.now()+500;const step=n=>{const k=Math.min(1,Math.max(0,(n-t0)/2200));set(ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+if(ph&&hv==='lines'){ph.classList.add('has-art','hv-cut');const st=state(1);const w=document.createElement('div');w.className='phcut';w.setAttribute('aria-hidden','true');
+ w.innerHTML='<svg viewBox="-.62 -.62 1.24 1.24">'+st.map((Q,i)=>`<polygon class="cl${i===2?' fillp':''}" pathLength="1" points="${Q.map(p=>p[0].toFixed(4)+','+p[1].toFixed(4)).join(' ')}"/>`).join('')+'</svg>';ph.appendChild(w);requestAnimationFrame(()=>setTimeout(()=>w.classList.add('in'),250))}
+/* calls to action: one large piece, different on every page; articles stay quiet */
+const CTP={'/':[3,'#F2B233'],'/perspective/':[0,'#EFE6D6'],'/expertise/':[1,'#F0A7A1'],'/approach/':[2,'#F2B233'],'/our-story/':[3,'#EFE6D6'],'/thinking/':[1,'#F2B233']};
+document.querySelectorAll('.ctaboard').forEach(cb=>{const sec=cb.closest('section');const wr=cb.parentElement;cb.remove();if(wr)wr.classList.add('ct1');
+ const c=CTP[path0];if(!c||!sec)return;sec.classList.add('ctp');onePiece(sec,c[0],c[1],'ctpiece p'+c[0])});
 })();
 
