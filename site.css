@@ -1605,3 +1605,7 @@ blockquote.pq{max-width:none!important;font-size:clamp(21px,1.9vw,27px)!importan
 @media (max-width:900px){.sh .covs.lead{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.sh .covs.lead{grid-template-columns:1fr}.covs.lead .cov-lead{grid-template-columns:1fr;grid-template-rows:auto;min-height:0}.cov-lead .ck,.cov-lead .cart,.cov-lead .ch,.cov-lead .cs,.cov-lead .cm{grid-column:1;grid-row:auto}.cov-lead .cart{aspect-ratio:1.2}}
 .article h2{padding-right:60px}.article .chap h2{padding-right:0}
+/* in-page links land just under the nav */
+html{scroll-padding-top:calc(var(--navh,72px) + 28px)!important}
+[id]{scroll-margin-top:0}
+.anc{top:-24px!important}

@@ -138,7 +138,7 @@ if(am){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','amc'
 
 /* ---- disciplines carry their colour as a one-colour mark ---- */
 document.querySelectorAll('.dl').forEach(li=>{const c=li.style.getPropertyValue('--c').trim();const sw=li.querySelector('.dlh .sw');if(c&&sw)sw.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#F6F1E7')+'</span>'});
-document.querySelectorAll('.xlegend a').forEach(a=>{const c=a.style.getPropertyValue('--c').trim();const i=a.querySelector('i');if(c&&i)i.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#1D2CC4')+'</span>'});
+document.querySelectorAll('.xlegend a').forEach(a=>{let c=a.style.getPropertyValue('--c').trim();if(c.toUpperCase()==='#1D2CC4')c='#EFE6D6';const i=a.querySelector('i');if(c&&i)i.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#1D2CC4')+'</span>'});
 /* contact topics carry the same marks */
 
 /* ---- approach, working with us: the bigger the commitment, the more complete the square ---- */
@@ -196,5 +196,8 @@ if(ph&&hv==='seq'){ph.classList.add('has-art');const w=document.createElement('d
  ph.appendChild(w);requestAnimationFrame(()=>setTimeout(()=>w.classList.add('in'),200))}
 
 document.querySelectorAll('.econ').forEach(e=>{const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>e.classList.add('in'),150)}},{threshold:.35});io.observe(e)});
+
+/* keep anchor targets clear of the nav, whatever height it is */
+const navEl=document.getElementById('nav');if(navEl){const setH=()=>document.documentElement.style.setProperty('--navh',(navEl.classList.contains('scrolled')?navEl.offsetHeight:Math.min(navEl.offsetHeight,80))+'px');setH();addEventListener('scroll',setH,{passive:true});addEventListener('resize',setH)}
 })();
 
