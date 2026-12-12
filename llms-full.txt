@@ -4,11 +4,11 @@
 
 ---
 
-## More & Other | Independent brand strategy studio
+## More & Other | Independent Brand Strategy Studio
 URL: https://www.moreandother.com/
 
 ## Strategy for the intelligence age
-More & Other is an independent strategy studio helping ambitious businesses discover where their next growth will come from and build the brands, propositions and customer experiences to realise it.
+More & Other is an independent strategy studio helping ambitious businesses discover where their next growth will come from.
 Get in Touch Explore our expertise
 Where we come in
 ### What do you want to change about your business?
@@ -18,41 +18,20 @@ What we’d do
 Let’s talk about it
 A name with intent
 More
-What makes something worth more? Why people choose one brand over another, pay more for seemingly similar things and value businesses beyond the products they sell. Brand value
+#### What makes something worth more?
 &
-What becomes possible when things come together? New combinations of ideas, knowledge and capabilities can create propositions, experiences and businesses that didn’t exist before. Commercial invention
+#### What becomes possible when things come together?
 Other
-Where else could growth come from? The customers nobody considered, the needs nobody recognised or the opportunities hiding beyond the boundaries of an industry. Growth opportunities
-Our name draws on two economists, Edith Penrose and Joseph Schumpeter. Why More & Other
-How we work
-### The judgement to spot what’s worth pursuing, the expertise to make it real and the independence to get on with it
-#### Expertise without the layers
-The strategists developing your strategy do the investigation themselves. Their recommendations are informed by first‑hand knowledge of your business and its customers.
-#### Independent by design
-We’re free to pursue the best commercial opportunities for your business. Our recommendations aren’t tied to selling media, production or technology.
-#### More time for ingenuity
-We use AI and our own technology to investigate more extensively, experiment earlier and spend more time developing ideas worth pursuing.
-A brief, rewritten
-### What if buyers are choosing the company more than the product?
-Rethinking competitive advantage in enterprise software
-The original brief The More & Other perspective
-Objective The original brief Generate more enterprise leads. The More & Other perspective Become the brand people walk into a boardroom wanting to recommend.
-Problem The original brief Our competitors have similar capabilities. The More & Other perspective We’ve given buyers plenty of reasons to believe in our software, but few reasons to believe in us.
-Question The original brief What makes our software better? The More & Other perspective What would make someone proud to recommend us and confident putting their reputation behind that decision?
-Strategic outcome The original brief A new positioning and messaging framework. The More & Other perspective A brand whose reputation makes choosing it feel like a good decision, personally and professionally.
-Commercial value The original brief More qualified leads. The More & Other perspective Enter more buying conversations as the preferred choice, withstand price comparisons and give internal advocates a stronger case for choosing us.
+#### Where else could growth come from?
+Edith Penrose The Theory of the Growth of the Firm, 1959
+Our name draws on two economists
+Why More & Other
+Joseph Schumpeter The Theory of Economic Development, English edition 1934
 Thinking
 ### Other Matters
 Our research and arguments, published as we go.
 Read Other Matters
-Looking ahead to 2027 · Strategic argument
-#### The cooling of choice
-Our view of 2027. AI agents, tighter budgets, sharper scrutiny and GLP-1 medicines could weaken advantages many businesses never knew they relied on.
-Chris Shadrick · 7 minute read Strategic argument
-#### When intelligence gets cheap, what becomes valuable?
-6 minute read Behavioural science
-#### The option nobody chooses
-The decoy effect · 5 minute read
+Looking ahead to 2027 · Strategic argument The cooling of choice Chris Shadrick · 7 minute read Strategic argument When intelligence gets cheap, what becomes valuable? 6 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
 ### The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 
@@ -100,7 +79,7 @@ How we would start: We’d examine which sources of advantage are vulnerable to 
 
 ---
 
-## Brand, AI and the value of ingenuity | More & Other
+## Brand, AI and the Value of Ingenuity | More & Other
 URL: https://www.moreandother.com/perspective/
 
 Our perspective
@@ -119,13 +98,13 @@ Our hypothesis is that more of the commercial advantage will come from what busi
 We’re investigating how far this holds true, where it doesn’t and what it means for the future of brand.
 Evidence
 #### What has been measured
-$60 to $0.06
+- $60 to $0.06
 Price per million tokens of the cheapest model scoring 42 on the MMLU benchmark, November 2021 to November 20241
-9× to 900×
+- 9× to 900×
 Annual fall in the price of reaching a fixed level of benchmark performance, varying widely by task2
-12% to 38%
+- 12% to 38%
 UK businesses with ten or more employees using at least one AI technology, September 2023 to September 20263
-37%
+- 37%
 Respondents whose organisations attribute any EBIT impact to AI, although nearly nine in ten use it regularly4
 - Guido Appenzeller, “Welcome to LLMflation”, a16z, November 2024
 - Epoch AI, “LLM inference prices have fallen rapidly but unequally across tasks”, March 2025
@@ -157,7 +136,7 @@ Some of the most valuable knowledge about customers and businesses exists outsid
 - 03
 #### Finding new sources of value
 The capabilities, relationships and reputation a business already possesses may have applications it has never considered. M-Pesa began as a way to repay loans by phone. How customers actually used it revealed a much larger commercial opportunity.
-Read the M-Pesa story
+Read the M-Pesa story →
 These ideas draw on Edith Penrose’s work on the growth of firms, Joseph Schumpeter’s on innovation and Gabriel Szulanski’s on knowledge that resists transfer.
 Research agenda
 ### Six questions with commercial consequences
@@ -216,7 +195,7 @@ Get in Touch
 
 ---
 
-## Brand, behavioural and growth strategy | More & Other
+## Brand, Proposition and Growth Strategy | More & Other
 URL: https://www.moreandother.com/expertise/
 
 Expertise
@@ -228,7 +207,7 @@ Building brands people actively want to choose and discovering new ways for busi
 - Growth strategy
 - Emerging intelligence
 Outcomes
-### What the work is designed to move
+### What changes for the business
 We want our work to change something in your business: a proposition ready for market, a price customers will pay, a reason to choose you that nobody else can claim.
 #### Greater desirability
 Brands and propositions that more people actively seek out and choose.
@@ -243,7 +222,7 @@ Incremental sales, new-market revenue, diversification
 A more valuable and lasting relationship between a business and its customers.
 Retention, purchase frequency, customer lifetime value
 Our expertise
-### Five disciplines, combined as each question needs
+### Five areas of expertise, mixed to suit the question
 Most questions need two or three of these at once. You can bring us one question or ask for advice over time, without starting from one of the products below.
 #### Brand & competitive strategy
 What makes a brand worth choosing, and how to make more of it.
@@ -291,7 +270,7 @@ How AI is changing what customers do, what competitors can do and what brands co
 Our advice covers what AI means for your brand, your customers and your competitors. For the technology itself, we work with your own teams and partners.
 Ask about emerging intelligence
 Or start with something defined
-### Four products, each answering one question
+### Four products, each built around one question
 Useful when you want to know exactly what you’ll get. Bigger pieces of work combine two or more, and we can stay with you until launch.
 01
 #### Brand Advantage Review
@@ -318,7 +297,7 @@ CMOs, growth and product leaders
 Worth doing when
 Conversion or retention has stalled
 You leave with
-A short list of changes designed to win and keep more customers, with a way to test each one
+A short list of changes to win and keep more customers, with a way to test each one
 How it runs
 - Your conversion or retention data, with interviews or observation where they’re needed
 - What sways the choice and where, keeping what people do apart from what they say
@@ -379,7 +358,7 @@ Get in Touch
 
 ---
 
-## How we work and how long it takes | More & Other
+## How We Work and How Long It Takes | More & Other
 URL: https://www.moreandother.com/approach/
 
 Approach
@@ -394,6 +373,14 @@ Big ambitions, and choices to make about where to grow next.
 A proposition losing relevance, a new competitor or customers starting to behave differently.
 #### Marketing leaders who need to prove what the brand is worth
 Evidence for the brand, and a clearer view of why people buy.
+How we work
+### The judgement to spot what’s worth pursuing, the expertise to make it real and the independence to get on with it
+#### Expertise without the layers
+The strategists developing your strategy do the investigation themselves. Their recommendations are informed by first‑hand knowledge of your business and its customers.
+#### Independent by design
+We’re free to pursue the best commercial opportunities for your business. Our recommendations aren’t tied to selling media, production or technology.
+#### More time for ingenuity
+We use AI and our own technology to investigate more extensively, experiment earlier and spend more time developing ideas worth pursuing.
 Working with us
 ### As involved as the decision needs us to be
 We can see a repositioning all the way to launch or give you a fresh opinion before a big decision, and we get a great deal done without taking months of your time.
@@ -432,6 +419,15 @@ Develop the strongest opportunities into tangible propositions, concepts or stra
 - 05
 #### Turn strategic advantage into business advantage
 Build the strategic and commercial case for action, secure alignment across the business and work directly with your teams and creative partners to bring the strategy to market. Establish how its impact will be measured and where further opportunities for growth may emerge.
+A brief, rewritten
+### What if buyers are choosing the company more than the product?
+Rethinking competitive advantage in enterprise software
+The original brief The More & Other perspective
+Objective The original brief Generate more enterprise leads. The More & Other perspective Become the brand people walk into a boardroom wanting to recommend.
+Problem The original brief Our competitors have similar capabilities. The More & Other perspective We’ve given buyers plenty of reasons to believe in our software, but few reasons to believe in us.
+Question The original brief What makes our software better? The More & Other perspective What would make someone proud to recommend us and confident putting their reputation behind that decision?
+Strategic outcome The original brief A new positioning and messaging framework. The More & Other perspective A brand whose reputation makes choosing it feel like a good decision, personally and professionally.
+Commercial value The original brief More qualified leads. The More & Other perspective Enter more buying conversations as the preferred choice, withstand price comparisons and give internal advocates a stronger case for choosing us.
 Questions
 ### Questions about working with us
 #### How do we get started?
@@ -458,16 +454,16 @@ Get in Touch
 
 ---
 
-## Our Story and founder Chris Shadrick | More & Other
+## Our Story and Founder Chris Shadrick | More & Other
 URL: https://www.moreandother.com/our-story/
 
 Our Story
 ## There’s a great deal of the commercial world still to be invented
-We started More & Other to do more with strategy. To get involved earlier in business decisions, explore new commercial opportunities and see ideas through. We’re building a studio where talented people from different disciplines can do that together.
+We started More & Other to get involved earlier in business decisions, explore new commercial opportunities and see ideas through. We’re building a studio where talented people from different disciplines can do that together.
 Our founder
 ### Chris Shadrick
 Chris has spent fifteen years working across brand, business, human behaviour and technology, seven of them in leadership roles.
-His work explores how businesses create value, what drives human choice and how ideas from different disciplines can open up new commercial possibilities. This thinking led him to establish More & Other.
+His work explores how businesses create value, what drives human choice and how ideas from different disciplines can open up new commercial possibilities. That thinking led him to start More & Other.
 > “Strategy should expand a business’s sense of what’s possible. It can change what a company sells, how it competes and what people are willing to pay for it. That’s the potential of brand I want More & Other to explore.”
 His work has spanned brand strategy, behavioural science, product innovation and emerging technology for businesses including Unilever, Google, Hyundai, BP and Virgin Atlantic.
 Alongside his commercial work, Chris guest lectures on strategy at the Universities of Bath and Exeter and holds an MBA from Birkbeck, University of London.
@@ -488,6 +484,19 @@ The Theory of the Growth of the Firm, 1959
 Joseph Schumpeter
 > Development, he wrote, is defined “by the carrying out of new combinations”: a new good, a new method, a new market, a new source of supply or a new organisation of an industry.
 The Theory of Economic Development, English edition 1934
+A name with intent
+More
+#### What makes something worth more?
+Why people choose one brand over another, pay more for seemingly similar things and value businesses beyond the products they sell.
+Brand value
+&
+#### What becomes possible when things come together?
+New combinations of ideas, knowledge and capabilities can create propositions, experiences and businesses that didn’t exist before.
+Commercial invention
+Other
+#### Where else could growth come from?
+The customers nobody considered, the needs nobody recognised or the opportunities hiding beyond the boundaries of an industry.
+Growth opportunities
 Our thinking
 ### A business can outgrow the market it was built for
 - A manufacturer known for its reliability might discover that customers would pay for its expertise as well as its equipment.
@@ -496,7 +505,10 @@ Our thinking
 We look for these opportunities, establish their commercial potential and develop the brand and proposition strategies to realise them.
 Influences
 ### Good ideas come from many places
-Beyond Penrose and Schumpeter, we draw on Michael Porter on competitive strategy; Byron Sharp and Jenni Romaniuk on buying behaviour, availability and recognition; Daniel Kahneman and Richard Thaler on judgement and decision-making; and Michael Polanyi and Gabriel Szulanski on knowledge that is hard to put into words or pass on.
+- Competitive strategy Michael Porter
+- Buying behaviour Byron Sharp, Jenni Romaniuk
+- Judgement and decisions Daniel Kahneman, Richard Thaler
+- Knowledge that is hard to pass on Michael Polanyi, Gabriel Szulanski
 We treat them as starting points. Over time, our own research, client work and experiments should add to them.
 ### We want to spend our time on work that changes the fortunes of brands
 There’s enormous satisfaction in seeing something you helped discover become a commercially successful part of a business.
@@ -504,7 +516,7 @@ Get in Touch
 
 ---
 
-## Other Matters: thinking on brands and AI | More & Other
+## Other Matters: Brand, Behaviour and AI | More & Other
 URL: https://www.moreandother.com/thinking/
 
 Thinking
@@ -512,18 +524,7 @@ Thinking
 An ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence.
 Published
 ### The latest pieces
-Looking ahead to 2027 · Strategic argument
-#### The cooling of choice
-Our view of 2027. AI agents, tighter budgets, sharper scrutiny and GLP-1 medicines could weaken advantages many businesses never knew they relied on.
-Chris Shadrick · 7 minute read Strategic argument
-#### When intelligence gets cheap, what becomes valuable?
-The price of machine intelligence is falling fast. What that does to competitive advantage, and where brands fit.
-6 minute read
-Commercial observation
-#### Designed to repay loans, used to move money
-M-Pesa’s pilot · 5 minute read Behavioural science
-#### The option nobody chooses
-The decoy effect · 5 minute read
+Looking ahead to 2027 · Strategic argument The cooling of choice What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour? Chris Shadrick · 7 minute read Strategic argument When intelligence gets cheap, what becomes valuable? 6 minute read Commercial observation Designed to repay loans, used to move money M-Pesa’s pilot · 5 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
 See the questions behind these pieces
 By email
 ### Get the next one
@@ -531,10 +532,10 @@ We email when we publish something new, and that’s all.
 
 ---
 
-## When intelligence gets cheap, what becomes valuable? | More & Other
+## When Intelligence Gets Cheap, What Becomes Valuable? | More & Other
 URL: https://www.moreandother.com/thinking/when-intelligence-gets-cheap/
 
-Other Matters · Perspective
+Other Matters · Strategic argument
 ## When intelligence gets cheap, what becomes valuable?
 More & Other · December 2026 · 6 minute read
 In November 2021 the cheapest language model that could reach a modest score on a standard reasoning benchmark cost $60 per million tokens. Three years later a far smaller model reached the same score for six cents.
@@ -586,10 +587,10 @@ Get in Touch The Brand Advantage Review
 
 ---
 
-## M-Pesa: designed to repay loans, used to move money | More & Other
+## M-Pesa: Built to Repay Loans, Used to Move Money | More & Other
 URL: https://www.moreandother.com/thinking/m-pesa/
 
-Other Matters · Overlooked
+Other Matters · Commercial observation
 ## Designed to repay loans, used to move money
 More & Other · December 2026 · 5 minute read
 M-Pesa is now so familiar that it is easy to forget it began as something else. Before it became the way millions of Kenyans send and keep money, it was a pilot with a narrow job: to let microfinance borrowers receive and repay small loans using a mobile phone.
@@ -615,6 +616,10 @@ None of this was in the brief. All of it showed up because the pilot was watched
 By the time the pilot ended, the team had concluded that a mass-market launch built around microfinance would be too complex. They had also seen a much bigger opportunity. Sending money home to family elsewhere in the country was a familiar need, and the existing ways of doing it were slow, costly or risky.
 So they rebuilt the proposition around what customers had shown them. The key message for the launch became three words: Send Money Home. The service let people deposit and withdraw cash at agents, transfer money to another phone and buy airtime. It launched in March 2007.
 Safaricom registered more than 20,000 customers in the first month. According to Vodafone, the original business plan aimed for 350,000 customers by the end of the first year. The service reached 1.2 million. By its tenth anniversary, Vodafone reported nearly 30 million customers in ten countries.
+The first year, against the plan
+350,000 customers in the original business plan
+1.2 million customers actually reached
+Source: Vodafone, “How M-Pesa was created”, March 2017.
 ### What it did for people
 The commercial success is only part of the story. In 2016 the economists Tavneet Suri and William Jack published a study in Science on the long-run effects of mobile money in Kenya. They estimated that access to M-Pesa had lifted about 2% of Kenyan households, around 194,000, out of extreme poverty. It also helped an estimated 185,000 women move from farming into business or retail work.
 A loan repayment tool would have been useful to Faulu’s borrowers. The service customers pointed towards went on to change how much of a country moves its money.
@@ -622,6 +627,7 @@ A loan repayment tool would have been useful to Faulu’s borrowers. The service
 Every pilot has a job, and it is natural to judge it only on that job. Did borrowers repay by phone? The more valuable finding sat outside the question: what people chose to do once the capability was in their hands.
 What a pilot was for and what customers used it for are two separate findings. Both are evidence. The second is the one most businesses miss, for understandable reasons. Teams are measured against the brief. Unexpected behaviour looks like noise, or like customers using the product wrongly. And changing direction means admitting that the original plan wasn’t the best one.
 The M-Pesa team did three things that are worth copying.
+Worth copying
 They watched behaviour as well as results. The overnight safes and the journeys from Thika would never have appeared in a report on repayment rates. They were found by people paying attention to how the service was actually used.
 They treated the brief as a starting point. The original purpose was a reasonable guess about where value lay. When the evidence pointed somewhere else, they followed it.
 They made the new proposition simple. Send Money Home described a need people already had in words they already used. The technology underneath was the same. What changed was the reason to use it.
@@ -636,10 +642,10 @@ Get in Touch New Proposition Development
 
 ---
 
-## The cooling of choice: what 2027 could mean for pricing and brand | More & Other
+## The Cooling of Choice: 2027, Pricing and Brand | More & Other
 URL: https://www.moreandother.com/thinking/the-cooling-of-choice/
 
-Other Matters · Looking ahead to 2027
+Other Matters · Looking ahead to 2027 · Strategic argument
 ## The cooling of choice
 What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour?
 Chris Shadrick Founder, More & Other · 10 December 2026 · 7 minute read
@@ -717,7 +723,7 @@ Get in Touch The Brand Advantage Review
 
 ---
 
-## The option nobody chooses: how the decoy effect shapes choice | More & Other
+## The Decoy Effect: How It Works and When It Stops | More & Other
 URL: https://www.moreandother.com/thinking/the-option-nobody-chooses/
 
 Other Matters · Behavioural science
@@ -763,22 +769,25 @@ Get in Touch The Customer Decision Diagnostic
 
 ---
 
-## Start a conversation | More & Other
+## Get in Touch | More & Other
 URL: https://www.moreandother.com/contact/
 
-Get in Touch
+Let’s Talk Business
 ## What are you working on?
 Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
 - You write A few lines on the business and the decision in front of you.
 - We reply Personally, from the people who would do the work.
 - We talk We explore it together, share some initial thoughts and work out where we could be most useful. No commitment on your part.
+Write to Chris
+Send your brief straight to me
+A brief, a deck or a few half-formed thoughts. Send whatever you have and I’ll read it and reply myself.
+chris@moreandother.com
+Chris Shadrick, Founder
 ### Get to know us better
 Your business
 #### Where we help, in the situations businesses bring us
-See where we come in →
-Our perspective
+See where we come in → Our perspective
 #### Why we think the intelligence age changes what brand is for
-Read our perspective →
-Other Matters
+Read our perspective → Other Matters
 #### Writing on brand, behaviour and how competition is changing
 Read the latest articles →
