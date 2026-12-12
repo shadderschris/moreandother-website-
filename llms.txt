@@ -21,7 +21,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [Brand Advantage Review](https://www.moreandother.com/expertise/#p-brand): "Why do customers choose us, and what would make them choose us more often and pay more?" For CMOs and brand directors.
 - [Customer Decision Diagnostic](https://www.moreandother.com/expertise/#p-behaviour): "Where do customers hesitate, drop out or choose someone else, and why?" For CMOs, growth and product leaders.
 - [New Proposition Development](https://www.moreandother.com/expertise/#p-innovation): "What could we sell next, and would people pay for it?" For CEOs and innovation directors.
-- [Growth Priorities Review](https://www.moreandother.com/expertise/#p-growth): "Where will our next revenue come from, and where should we stay out?" For CEOs, strategy and commercial directors.
+- [Growth Priorities Review](https://www.moreandother.com/expertise/#p-growth): "Where will our next revenue come from, and where should we focus?" For CEOs, strategy and commercial directors.
 
 ## Pages
 - [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what would prove us wrong
