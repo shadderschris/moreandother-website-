@@ -1,0 +1,131 @@
+/* =====================================================================
+   More & Other: THE RANGE (Dec 2026)
+   Card keeps its constants: the cobalt table, the die-cut corner, Epilogue 400/500, the four-piece geometry, the discipline code.
+   Range comes from five families, each with one job. A page or a piece of content picks its family by what it has to do.
+     BOARD     coloured pieces that move          the signature moment: home hero, page change, outlooks, the call to action
+     CUT       photographs taken apart on seams   the world and the evidence: case histories, expertise, people
+     SEAM      the board's cut lines, drawn fine  reasoning: diagrams, data, method, product screens
+     DOCUMENT  deliverables as objects            what a client receives: products, proposals
+     FIGURE    type and numbers sliced on a seam  the argument: strategic arguments, key figures
+   ===================================================================== */
+
+/* ---------- CUT ---------- */
+.cutp{position:relative;margin:0;--seam:#F6F1E7;--under:#E8613A}
+.cutp>svg{display:block;width:100%;height:auto;overflow:visible}
+.cutp figcaption{font-size:13.5px;line-height:1.45;color:#4E4A5E;margin-top:12px;max-width:44ch}
+.g-cob .cutp figcaption,header.ph .cutp figcaption{color:rgba(239,230,214,.78)}
+
+/* ---------- FIGURE: sliced type ---------- */
+.slice{position:relative;display:block}
+.slice .sl-a{display:block}
+.slice .sl-b{position:absolute;left:0;top:0;width:100%;display:block;transform:translate(-.024em,.13em)}
+.slice .sl-c{position:absolute;left:0;width:100%;overflow:visible;background:#E8613A;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.slice .sl-b{transition:transform 1.1s cubic-bezier(.2,.9,.1,1)}}
+
+/* ---------- format covers (Other Matters) ----------
+   One text block for every format, so the listing reads as one publication; the art above it changes with the family. */
+.fcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(28px,3vw,44px)}
+.fc{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#19172A;filter:drop-shadow(0 16px 24px rgba(4,8,70,.22));transition:transform .5s cubic-bezier(.2,.9,.1,1)}
+.fc:hover{transform:translateY(-6px)}
+.fc-in{display:flex;flex-direction:column;flex:1;background:#F6F1E7;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 35px,100% 100%,0 100%)}
+.g-white .fc-in,.g-crm .fc-in{background:#FFFFFF}
+.fc-art{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;container-type:inline-size}
+.fc-tx{display:flex;flex-direction:column;gap:10px;padding:clamp(18px,2vw,26px) clamp(20px,2.2vw,28px) clamp(22px,2.4vw,30px);flex:1}
+.fc-k{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;line-height:1.35}
+.fc-k i{flex:none;width:10px;height:10px;background:var(--fk,#E8613A)}
+.fc-k i.tri{clip-path:polygon(0 0,100% 0,100% 100%)}
+.fc-h{font:500 clamp(21px,1.9vw,27px)/1.08 var(--f);letter-spacing:-.025em;text-wrap:balance}
+.fc-s{font-size:16px;line-height:1.5;color:#4E4A5E;max-width:40ch}
+.fc-m{font-size:13.5px;color:#4E4A5E;margin-top:auto;padding-top:6px}
+/* the lead piece spans the row: art left, text right */
+.fc.lead{grid-column:1/-1}
+.fc.lead .fc-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);clip-path:polygon(0 0,calc(100% - 56px) 0,100% 49px,100% 100%,0 100%)}
+.fc.lead .fc-art{aspect-ratio:4/3}
+.fc.lead .fc-tx{justify-content:flex-end;padding:clamp(28px,3.4vw,48px);gap:14px}
+.fc.lead .fc-h{font-size:clamp(30px,3.6vw,52px);line-height:1.03}
+@media (max-width:900px){.fcs{grid-template-columns:repeat(2,minmax(0,1fr))}.fc.lead .fc-in{grid-template-columns:1fr}.fc.lead .fc-art{aspect-ratio:3/2}}
+@media (max-width:600px){.fcs{grid-template-columns:1fr}.fc .fc-art{aspect-ratio:5/4}.fc.lead .fc-art{aspect-ratio:5/4}.fc.lead .fc-h{font-size:clamp(28px,8vw,34px)}}
+
+/* family art inside a cover */
+.fa-board{background:#1D2CC4}
+.fa-board svg.cb{position:absolute;inset:8% 6% 14% 30%;width:64%;height:78%;overflow:visible}
+.fa-board .yr{position:absolute;left:7%;bottom:5%;font:500 28cqw/.8 var(--f);letter-spacing:-.06em;color:#EFE6D6!important;margin:0;width:auto}
+.fa-board .yr span{color:#EFE6D6!important}
+.fa-fig{background:#EFE6D6;display:flex!important;align-items:flex-end;padding:8%}
+.fa-fig .slice{font:500 13.4cqw/.98 var(--f);letter-spacing:-.045em;color:#19172A;margin:0;text-wrap:balance}
+.fc.lead .fa-fig .slice{font-size:10cqw}
+.fa-seam{background:#FFFFFF;border-bottom:1px solid rgba(25,23,42,.14)}
+.fa-seam svg{position:absolute;inset:0;width:100%;height:100%}
+.fa-cut{background:#CDB89A}
+.fa-cut .cutp{position:absolute;inset:7% 9% 5%;--seam:#CDB89A}
+.fa-cut .cutp>svg{height:100%;width:100%}
+
+/* ---------- article headers: the device slot takes the format's family ---------- */
+header.ph[data-fam] .phart{pointer-events:none}
+header.ph[data-fam="cut"] .phart .cutp{height:100%;aspect-ratio:1;--seam:#1D2CC4}
+header.ph[data-fam="cut"] .phart .cutp>svg{height:100%!important;width:auto!important}
+header.ph[data-fam="seam"] .phart>svg{height:100%!important;width:auto!important;overflow:visible}
+header.ph h1.slice .sl-b{transform:translate(-.02em,.11em)}
+/* figure family: no device; the headline carries the cut, set larger, and the header keeps a calm depth */
+body header.ph[data-fam="fig"] h1{font-size:clamp(40px,6.2vw,96px)!important;line-height:.98!important;letter-spacing:-.045em!important;max-width:17ch!important}
+@media (max-width:700px){body header.ph[data-fam="fig"] h1{font-size:clamp(36px,10.4vw,46px)!important;line-height:1.02!important}}
+header.ph[data-fam="fig"]{padding-bottom:clamp(72px,8vw,128px)!important}
+header.ph .fmt{display:inline-flex;align-items:center;gap:9px}
+header.ph .fmt i{width:10px;height:10px;background:var(--fk,#E8613A);display:inline-block}
+
+/* ---------- chapter bands by family (one per article, mid-way) ---------- */
+.chap.fam-fig{background:#EFE6D6}
+.chap.fam-fig h2{font-size:clamp(34px,4.4vw,64px)!important;line-height:1!important;letter-spacing:-.04em!important;max-width:16ch}
+.chap.fam-seam{background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(25,23,42,.14)}
+.chap.fam-seam .chs{width:100%;max-width:280px;height:auto;justify-self:end}
+.chap.fam-cut{background:#CDB89A}
+.chap.fam-cut .chc{width:100%;max-width:300px;justify-self:end;--seam:#CDB89A}
+@media (max-width:700px){.chap.fam-seam .chs,.chap.fam-cut .chc{max-width:200px;justify-self:start}}
+
+/* a cut figure inside an article */
+.article .acut{margin:clamp(36px,4vw,56px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+.article .acut .cutp{--seam:#FFFFFF}
+@media (max-width:700px){.article .acut{grid-template-columns:1fr}}
+
+/* seam chart: hairline construction, one persimmon accent */
+.sfig{margin:clamp(36px,4vw,56px) 0;padding:clamp(20px,2.6vw,32px);background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(25,23,42,.16)}
+.sfig svg{display:block;width:100%;height:auto}
+.sfig .src{font-size:13.5px;color:#4E4A5E;margin-top:14px}
+
+/* ---------- DOCUMENT: products as the reports a client receives ---------- */
+.prod .ptop.pdoc{background:#1D2CC4!important;color:#EFE6D6!important;padding:0!important;display:block;position:relative;overflow:hidden;min-height:0}
+.prod .ptop.pdoc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%;aspect-ratio:1/1}
+@media (min-width:901px){.prod .ptop.pdoc img{aspect-ratio:auto;min-height:100%;position:absolute;inset:0}.prod .ptop.pdoc{min-height:440px}}
+.prod .ptop.pdoc .pid{position:absolute;left:clamp(18px,2vw,28px);top:clamp(16px,1.8vw,24px);z-index:1}
+.prod .ptop.pdoc .pn{color:#EFE6D6}
+.prod .ptop.pdoc .pm{display:none}
+.prod .pbody .pname{font:500 clamp(22px,2.1vw,28px)/1.08 var(--f);letter-spacing:-.025em;margin:0 0 6px}
+.prod .pbody .pdis2{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;color:#4E4A5E;margin:0 0 16px}
+.prod .pbody .pdis2 i{display:inline-block;width:10px;height:10px}
+.prod .pbody .pq2{font:400 clamp(19px,1.6vw,22px)/1.3 var(--f);letter-spacing:-.015em;margin:0 0 20px;padding-bottom:20px;border-bottom:1px solid rgba(25,23,42,.18)}
+
+/* ---------- discipline plates on Expertise: each discipline has a photograph, cut ---------- */
+.disc-cut{width:clamp(96px,10vw,150px);flex:none;--seam:#FFFFFF}
+.g-white .disc-cut{--seam:#FFFFFF}
+.dl[data-img] .dlh{display:flex;gap:clamp(16px,2vw,28px);align-items:flex-start}
+.dl[data-img] .dlt{min-width:0;flex:1}
+@media (max-width:600px){.disc-cut{width:84px}}
+@media (min-width:901px){
+ body[data-art] header.ph[data-fam="fig"]{min-height:0!important}
+ body[data-art] header.ph[data-fam="fig"]>.wrap>*{max-width:none!important}
+ body[data-art] header.ph[data-fam="seam"] .phart{bottom:clamp(56px,6vw,96px)!important;height:calc(var(--dhd) * .78)!important}
+ body[data-art] header.ph[data-fam="seam"] .phart>svg{height:100%!important}
+}
+@media (max-width:900px){
+ header.ph[data-fam="seam"] .phart{height:auto!important}
+ header.ph[data-fam="seam"] .phart>svg{height:calc(var(--dh) * .9)!important}
+}
+/* a board cover sitting on the cobalt table keeps its edge */
+.g-cob .fa-board{box-shadow:inset 0 0 0 1px rgba(239,230,214,.4)}
+@media (max-width:900px){
+ header.ph[data-fam="cut"] .phart{height:auto!important;margin-bottom:-56px!important}
+ header.ph[data-fam="cut"] .phart .cutp{height:auto;width:min(74vw,340px)}
+ header.ph[data-fam="cut"] .phart .cutp>svg{width:100%!important;height:auto!important}
+}
+/* phones: a long headline over four lines reads as broken when sliced, so the header headline stays whole */
+@media (max-width:700px){header.ph h1.slice .sl-b,header.ph h1.slice .sl-c{display:none}}
