@@ -17,7 +17,13 @@
 <link rel="stylesheet" href="/range.css">
 <script>try{var c=JSON.parse(localStorage.getItem("mo-consent")||"null");if(c&&c.pref&&sessionStorage.getItem("mo-pt")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ptin")}catch(e){}</script>
 <style>
-.hyp-in{align-items:start}
+.wv-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.wv-body .cutimg{aspect-ratio:1.7}
+.wv-text p{font-size:17px;line-height:1.6;margin:0 0 16px;max-width:54ch}
+.wv-text p:last-child{margin-bottom:0}
+@media(max-width:1100px){.wv-body{grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,40px)}.wv-text p{max-width:60ch}}
+.hyp-in{align-items:start;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:clamp(24px,5vw,80px)!important}
+@media(max-width:860px){.hyp-in{grid-template-columns:minmax(0,1fr)!important}}
 .hyp-in .lede{margin:0}
 .hyp-in p:not(.lede){font-size:17px;line-height:1.6;margin:0 0 14px;max-width:56ch}
 .hyp-in p:not(.lede):last-child{margin-bottom:0}
@@ -42,12 +48,9 @@
 <header class="ph g-cob" data-g="cob"><div class="wrap"><p class="k">Our perspective</p><h1>Brand is what makes a business worth more than what it sells</h1><p class="lede">Our perspective on how businesses create value and where competitive advantage will come from in the intelligence&nbsp;age.</p>
  <nav class="toc" aria-label="On this page"><a href="#worldview">The worldview</a><a href="#hypothesis">The hypothesis</a><a href="#scarce">What stays scarce</a><a href="#research">Research agenda</a></nav></div></header>
 
-<div class="sh sh-r"><section class="band g-white" data-g="white" id="worldview"><div class="wrap asym">
- <figure class="cut" role="img" aria-label="Two people stand small in a dark room, facing a floor-to-ceiling projection of swirling orange, blue and yellow light"><span class="cutimg op" data-src="/img/future.jpg"></span></figure>
- <div class="rv"><p class="k">Our worldview</p><h2 class="h2 sp">There is no final version of the commercial&nbsp;world</h2>
-  <p class="lede" style="margin-top:22px">Much of what we buy today, how we buy it and what we consider worth paying for would have been unfamiliar to previous generations. Businesses continually reshape markets by introducing new products, changing expectations and creating new forms of&nbsp;value.</p>
-  <p>An established business can find an entirely new market for its capabilities. An ordinary product can command an extraordinary price. A trusted brand can give a business permission to enter a category in which it has never&nbsp;competed.</p>
-  <p>That is why brand sits at the centre of our work. Its influence extends across what a business can sell, who will buy it and what they are prepared to pay. Understanding that potential takes us into behavioural science, competitive strategy, innovation and&nbsp;economics.</p></div>
+<div class="sh sh-r"><section class="band g-white" data-g="white" id="worldview"><div class="wrap">
+ <div class="sec-head wv-head"><div><p class="k">Our worldview</p><h2 class="h2 sp">There is no final version of the commercial&nbsp;world</h2></div><p class="lede rv">Much of what we buy today, how we buy it and what we consider worth paying for would have been unfamiliar to previous generations. Businesses continually reshape markets by introducing new products, changing expectations and creating new forms of&nbsp;value.</p></div>
+ <div class="wv-body"><figure class="cut" role="img" aria-label="Two people stand small in a dark room, facing a floor-to-ceiling projection of swirling orange, blue and yellow light"><span class="cutimg op" data-src="/img/future.jpg"></span></figure><div class="wv-text rv"><p>An established business can find an entirely new market for its capabilities. An ordinary product can command an extraordinary price. A trusted brand can give a business permission to enter a category in which it has never&nbsp;competed.</p><p>That is why brand sits at the centre of our work. Its influence extends across what a business can sell, who will buy it and what they are prepared to pay. Understanding that potential takes us into behavioural science, competitive strategy, innovation and&nbsp;economics.</p></div></div>
 </div></section></div>
 
 <div class="sh sh-l"><section class="band g-cob xing-s" data-g="cob" id="hypothesis"><div class="wrap xing-g">
