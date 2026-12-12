@@ -1737,3 +1737,10 @@ body[data-art] header.ph>.wrap,header.ph>.wrap{max-width:1240px!important;margin
  .omc .fcs .fc:not(:first-child) .fc-h{font-size:19px;line-height:1.2}
  .omc .fcs{gap:14px}
 }
+/* Contact, "Start somewhere smaller": a ruled list, not boxes */
+.starts{gap:0 clamp(24px,3vw,48px)!important}
+.starts .art{min-height:0!important;background:none!important;box-shadow:none!important;border-top:1.5px solid var(--ink);padding:18px 0 22px!important;gap:10px!important;justify-content:flex-start!important}
+.starts .art h3{max-width:20ch;font-size:clamp(22px,2vw,28px);line-height:1.15}
+.starts .art .meta{margin-top:auto;padding-top:6px}
+.starts .art:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+@media (max-width:900px){.starts{grid-template-columns:1fr!important}.starts .art:last-child{border-bottom:1.5px solid var(--ink)}.starts .art h3{max-width:none}}
