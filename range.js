@@ -58,6 +58,8 @@ function slice(h){
   h.innerHTML=`<span class="sl-a">${h.dataset.txt}</span><span class="sl-b" aria-hidden="true">${h.dataset.txt}</span><span class="sl-c" aria-hidden="true"></span>`}
  const a=h.querySelector('.sl-a'),b=h.querySelector('.sl-b'),c=h.querySelector('.sl-c');
  const W=a.offsetWidth,H=a.offsetHeight;if(!W)return;
+ /* where the slipped half is switched off (phone headers), the headline stays whole */
+ if(getComputedStyle(b).display==='none'){a.style.clipPath='';return}
  const at=parseFloat(h.dataset.at||'.56'),x0=W*at+H*LEAN/2,x1=W*at-H*LEAN/2;
  a.style.clipPath=`polygon(0 -20%, ${x0}px -20%, ${x1}px 120%, 0 120%)`;
  b.style.clipPath=`polygon(${x0}px -20%, 100% -20%, 100% 120%, ${x1}px 120%)`;
