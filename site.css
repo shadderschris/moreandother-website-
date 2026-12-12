@@ -1776,3 +1776,12 @@ header.ph.has-art h1{max-width:68%!important}
 .nmc .nm h3{max-width:none!important}
 .lede,blockquote,figcaption,.pq2,.pq,dd,.sf,.sub,.fnq,.ctnote,.fq p,.xhow{text-wrap:balance}
 main p,main li{text-wrap:pretty}
+
+/* ---- OUR STORY, OUR THINKING: headline left, three examples as a ruled list right ---- */
+.oread .two.oth{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;align-items:start;gap:clamp(32px,6vw,96px)}
+.oread .two.oth>div{max-width:none}
+.oth .h2{max-width:17ch;margin-bottom:0}
+.oth-l{list-style:none;margin:calc(15px + 18px + .4em) 0 0;padding:0;border-bottom:1px solid rgba(22,19,58,.35)}
+.oth-l li{border-top:1px solid rgba(22,19,58,.35);padding:clamp(18px,2vw,26px) 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;text-wrap:pretty}
+.oth-c{margin:clamp(22px,2.4vw,32px) 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:500;text-wrap:pretty}
+@media(max-width:900px){.oread .two.oth{grid-template-columns:minmax(0,1fr)!important;gap:28px}.oth .h2{max-width:none}.oth-l{margin-top:0}}

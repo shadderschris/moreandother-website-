@@ -488,10 +488,12 @@ The Theory of the Growth of the Firm, 1959
 Joseph Schumpeter
 > Development, he wrote, is defined “by the carrying out of new combinations”: a new good, a new method, a new market, a new source of supply or a new organisation of an industry.
 The Theory of Economic Development, English edition 1934
-Our reading
-### What a business already has, and what it could be combined with
-A reputation earned in one industry can be worth a great deal in another. A better understanding of how people behave can revive a product that already exists, and something familiar can find a very different value once people have a new reason to choose it.
-These are the opportunities we build our work around.
+Our thinking
+### A business can outgrow the market it was built for
+- A manufacturer known for its reliability might discover that customers would pay for its expertise as well as its equipment.
+- An established brand might have the credibility to enter a market it has never considered.
+- A product losing market share might find renewed success with an entirely different audience.
+We look for these opportunities, establish their commercial potential and develop the brand and proposition strategies to realise them.
 Influences
 ### Good ideas come from many places
 Beyond Penrose and Schumpeter, we draw on Michael Porter on competitive strategy; Byron Sharp and Jenni Romaniuk on buying behaviour, availability and recognition; Daniel Kahneman and Richard Thaler on judgement and decision-making; and Michael Polanyi and Gabriel Szulanski on knowledge that is hard to put into words or pass on.
