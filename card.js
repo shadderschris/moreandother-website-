@@ -78,24 +78,28 @@ const onTable=c=>c.map(x=>x==='#1D2CC4'?'#EFE6D6':x);
 const ph=document.querySelector('header.ph');
 const path0=location.pathname.replace(/index\.html$/,'');
 const HV={'/expertise/':'disc','/approach/':'seq','/perspective/':'one','/our-story/':'lines','/thinking/':'none','/contact/':'none'};
-if(ph&&!ph.querySelector('.phart')&&!HV[path0]){
+if(ph&&!ph.querySelector('.phart')&&!HV[path0]&&!(ph.dataset.fam&&ph.dataset.fam!=='board')){
  let t=POS[path0],acols;const art=ART[path0];if(art){t=art[0];acols=onTable(code(art[1],art[2]))}if(t===undefined)t=.94;
  const sp=SPIN[path0]!==undefined?SPIN[path0]:.3;
  const wrap=document.createElement('div');wrap.className='phart';wrap.setAttribute('aria-hidden','true');
  const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-1 -1 2 2');wrap.appendChild(sv);ph.appendChild(wrap);ph.classList.add('has-art');
  const b=board(sv,'cob',{t:Math.max(0,t-.2),spin:sp,blur:.016,dy:.03,dx:.012,sh:.42,cols:acols});b.to(t,RM?0:2000,()=>ph.classList.add('settled'));
- if(art){const lab=ph.querySelector('.k');if(lab)lab.insertAdjacentHTML('afterbegin','<span class="dmk">'+mini(code(art[1],art[2]).map(x=>x==='#FFFFFF'?'#EFE6D6':x),.85,'#1D2CC4')+'</span>')}
- let target={x:0,y:0},cur={x:0,y:0},sc=0;
+  let target={x:0,y:0},cur={x:0,y:0},sc=0;
  addEventListener('scroll',()=>{const r=ph.getBoundingClientRect();sc=Math.min(1,Math.max(0,-r.top/(r.height*.8)))},{passive:true});
  ph.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=ph.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*.05;target.y=((e.clientY-r.top)/r.height-.5)*.04},{passive:true});
  if(!RM){(function loop(){if(ph.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=t+(1-t)*sc;b.t+=(want-b.t)*.08;b.spin=sp*(1-sc);b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
 }
 
+/* the coded mark beside an article's label, whichever family its header uses */
+{const art=ART[path0];if(ph&&art){const lab=ph.querySelector('.k');if(lab&&!lab.querySelector('.dmk'))lab.insertAdjacentHTML('afterbegin','<span class="dmk">'+mini(code(art[1],art[2]).map(x=>x==='#FFFFFF'?'#EFE6D6':x),.85,'#1D2CC4')+'</span>')}}
 /* ---- articles: each section heading carries the article's board, closing a little more with every section ---- */
 const artc=ART[path0];
 if(artc){const hs=[...document.querySelectorAll('.article h2')],n=hs.length,mid=Math.floor(n/2);const cols=code(artc[1],artc[2],'#19172A');
  hs.forEach((h,k)=>{const t=.72+.28*(k+1)/n;h.insertAdjacentHTML('afterbegin','<span class="amk">'+mini(cols,t,'#F6F1E7')+'</span><span class="sn">'+String(k+1).padStart(2,'0')+'</span>');
   if(k===mid&&n>2){/* one chapter opener per article: the heading set large on the article's own paper, with its board */
+   const fam=(ph&&ph.dataset.fam)||'board';
+   if(fam!=='board'){/* the other families make their own chapter band: range.js fills it */
+    const c=document.createElement('div');c.className='chap fam-'+fam;h.parentNode.insertBefore(c,h);c.appendChild(h);if(fam==='fig')h.classList.add('slice');return}
    const g=DISC[artc[1]]||'#1D2CC4',dark=g==='#1D2CC4'||g==='#2F5D50';const c=document.createElement('div');c.className='chap'+(dark?' dk':'');c.style.setProperty('--g',g);
    const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-.8 -.8 1.6 1.6');sv.setAttribute('class','chb');sv.setAttribute('aria-hidden','true');
    h.parentNode.insertBefore(c,h);c.appendChild(h);c.appendChild(sv);const bc=code(artc[1],artc[2]).map(x=>x===g?(dark?'#EFE6D6':'#FFFFFF'):x);const bd=board(sv,'crm',{t:.2,flat:1,cols:bc});
@@ -113,7 +117,7 @@ if(pt){const c=document.createElement('div');c.className='ptc';const sv=document
 /* ---- boards placed in the page: covers, calls to action ---- */
 const CAT=[[/Behavioural/i,['behaviour','brand']],[/Commercial observation/i,['growth','innovation']],[/Strategic argument/i,['brand','innovation']]];
 document.querySelectorAll('svg.cb').forEach(sv=>{const g=sv.dataset.g||'crm',t=parseFloat(sv.dataset.t||0);
- const cov=sv.closest('.cov');let cols;if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1]);if(cols&&cov.classList.contains('g-cob'))cols=onTable(cols)}
+ const cov=sv.closest('.cov');let cols;if(sv.dataset.code){const cc=sv.dataset.code.split(',');cols=code(cc[0],cc[1]);if(sv.closest('.fa-board,.g-cob'))cols=onTable(cols)}if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1]);if(cols&&cov.classList.contains('g-cob'))cols=onTable(cols)}
  if(sv.dataset.to===undefined){let m=0;state(t).flat().forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]))});const hs=Math.max(.4,m*1.12);sv.setAttribute('viewBox',`${-hs} ${-hs} ${2*hs} ${2*hs}`)}
  const b=board(sv,g,{t,flat:1,cols});
  if(sv.dataset.to!==undefined){const to=parseFloat(sv.dataset.to);const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>b.to(to,2600),300)}},{threshold:.45});io.observe(sv);
