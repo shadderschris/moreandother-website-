@@ -1744,3 +1744,9 @@ body[data-art] header.ph>.wrap,header.ph>.wrap{max-width:1240px!important;margin
 .starts .art .meta{margin-top:auto;padding-top:6px}
 .starts .art:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 @media (max-width:900px){.starts{grid-template-columns:1fr!important}.starts .art:last-child{border-bottom:1.5px solid var(--ink)}.starts .art h3{max-width:none}}
+/* situations: one quiet open state. No side bars; the arrow turns down and the answer sits under the row without a box */
+#where #chips button[aria-pressed=true]{box-shadow:none!important;padding-left:0!important}
+#where #chips button[aria-pressed=true]::before{display:none!important}
+#where #chips button::after{transition:opacity .3s,transform .3s}
+@media(max-width:860px){#where #chips button[aria-pressed=true]::after{transform:translateY(-50%) rotate(90deg)}}
+@media(max-width:860px){#where #chips>.answer{box-shadow:none!important;padding:6px 0 26px!important;margin:0!important;border-bottom:1px solid var(--line)}}
