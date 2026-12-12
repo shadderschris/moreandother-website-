@@ -127,5 +127,5 @@ header.ph .fmt i{width:10px;height:10px;background:var(--fk,#E8613A);display:inl
  header.ph[data-fam="cut"] .phart .cutp{height:auto;width:min(74vw,340px)}
  header.ph[data-fam="cut"] .phart .cutp>svg{width:100%!important;height:auto!important}
 }
-/* phones: a long headline over four lines reads as broken when sliced, so the header headline stays whole */
-@media (max-width:700px){header.ph h1.slice .sl-b,header.ph h1.slice .sl-c{display:none}}
+/* phones and portrait tablets: a long headline over four lines reads as broken when sliced, so the header headline stays whole */
+@media (max-width:900px){header.ph h1.slice .sl-b,header.ph h1.slice .sl-c{display:none}header.ph h1.slice .sl-a{clip-path:none!important}}
