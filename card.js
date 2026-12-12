@@ -147,7 +147,7 @@ document.querySelectorAll('.xlegend a').forEach(a=>{let c=a.style.getPropertyVal
 
 /* ---- approach, working with us: the bigger the commitment, the more complete the square ---- */
 /* Approach: time is shown by how many pieces are on the table. A day or two is one piece; through to launch is the whole square */
-document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const COL=['#F2B233','#1D2CC4','#E8613A','#F0A7A1'],ORD=[2,1,0,3];const n=Math.min(4,i+1),last=i===all.length-1&&all.length>4;
+document.querySelectorAll('.wgrid .wsc').forEach((c,i,all)=>{const COL=['#F2B233','#1D2CC4','#E8613A','#F0A7A1'],ORD=[2,1,0,3];const n=c.dataset.n?+c.dataset.n:Math.min(4,i+1),last=c.dataset.open?true:(i===all.length-1&&all.length>4&&!c.dataset.n);
  const st=state(1).map(Q=>Q.map(p=>[p[0]*1000,p[1]*1000]));const pts=Q=>Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
  let h='<svg class="wpc" viewBox="-560 -560 1120 1120" aria-hidden="true">'+st.map(Q=>`<polygon points="${pts(Q)}" fill="none" stroke="rgba(25,23,42,.22)" stroke-width="10" stroke-dasharray="26 22"/>`).join('');
  ORD.slice(0,n).forEach((k,j)=>{h+=`<polygon class="wp" style="transition-delay:${j*140}ms" points="${pts(st[k])}" fill="${last?'none':COL[k]}" ${last?'stroke="#19172A" stroke-width="14"':'stroke="#F6F1E7" stroke-width="16"'} stroke-linejoin="round"/>`});

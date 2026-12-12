@@ -246,6 +246,11 @@ if(relayPin){const R=D.RELAY,n=R.length,L=$('#rL'),Rr=$('#rR'),O=$('#rO'),tA=$('
    FORM_ENDPOINT is the one setting. Paste the address Formspree gives you,
    for example https://formspree.io/f/abcdwxyz, between the quote marks. */
 const FORM_ENDPOINT='https://formspree.io/f/mjyrgrwp';
+/* analytics: CTA clicks and completed forms go to the dataLayer for GTM, only once analytics is agreed */
+function track(ev,data){try{if(!getConsent().an)return;(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev,page_path:location.pathname},data||{}))}catch(_){}}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/contact"]');if(!a)return;
+  const zone=a.closest('.links')?'navigation':a.closest('footer')?'footer':a.closest('.hero')?'hero':a.closest('.cta,.wfoot')?'cta band':a.closest('.prod')?'product':a.closest('.dl')?'expertise':'in page';
+  track('cta_click',{cta_text:a.textContent.replace(/\s*→\s*/,'').trim(),cta_location:zone,link_url:a.getAttribute('href')})},true);
 function sendForm(f,out,thanks,done){
   f.addEventListener('submit',async e=>{
     e.preventDefault();out.classList.remove('err');
@@ -256,7 +261,7 @@ function sendForm(f,out,thanks,done){
     try{
       const r=await fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
       if(!r.ok)throw 0;
-      f.reset();f.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);out.textContent=thanks;done&&done();
+      const tp=f.querySelector('[name=topic]:checked,select[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});f.reset();f.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true);out.textContent=thanks;done&&done();
     }catch(_){btn.disabled=false;out.classList.add('err');out.textContent='Sorry, that didn’t send. Please try again in a moment.'}
   });
 }
