@@ -1715,3 +1715,25 @@ body[data-art] header.ph>.wrap,header.ph>.wrap{max-width:1240px!important;margin
  #cardHero{left:calc(var(--pad) - 3vw)!important;right:auto!important;width:46vw!important;top:96px!important}
  .hero .hgrid{padding-top:calc(96px + 40vw)!important;padding-bottom:56px!important}
 }
+
+/* ===== HOME, CALM (12 Dec): fewer grounds, less copy, Perspective pacing ===== */
+.hero .lede{max-width:30ch}
+#where #chips .chm,#where #chips .cn{display:none!important}
+#where #chips button{gap:0;padding-top:18px;padding-bottom:18px;font-size:clamp(18px,1.5vw,21px);line-height:1.3}
+#where #chips button[aria-pressed=true]{color:var(--ink);box-shadow:inset 3px 0 0 var(--org);padding-left:14px}
+.nmc .k{margin-bottom:clamp(28px,4vw,52px)}
+.nmc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.nmc .nm{border-top:1.5px solid var(--ink);padding-top:clamp(18px,2vw,26px)}
+.nmc .nm .w{font-size:clamp(56px,6.6vw,104px);margin:0 0 18px}
+.nmc .nm h3{max-width:16ch;margin:0}
+.nmc-l{margin:clamp(36px,4vw,56px) 0 0}
+@media (max-width:900px){.nmc-g{grid-template-columns:1fr;gap:0}.nmc .nm{padding:18px 0 22px}.nmc .nm .w{font-size:clamp(48px,13vw,64px);margin:0 0 10px}.nmc .nm h3{max-width:22ch}.nmc .nm:last-child{border-bottom:1.5px solid var(--ink)}}
+/* Other Matters on phone: one cover, then two quiet rows with a small cover */
+@media (max-width:600px){
+ .omc .fcs .fc:not(:first-child) .fc-in{display:grid;grid-template-columns:104px 1fr;align-items:center}
+ .omc .fcs .fc:not(:first-child) .fc-art{aspect-ratio:1/1}
+ .omc .fcs .fc:not(:first-child) .fc-tx{padding:14px 16px}
+ .omc .fcs .fc:not(:first-child) .fc-k,.omc .fcs .fc:not(:first-child) .fc-m{display:none}
+ .omc .fcs .fc:not(:first-child) .fc-h{font-size:19px;line-height:1.2}
+ .omc .fcs{gap:14px}
+}
