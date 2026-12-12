@@ -1765,3 +1765,14 @@ body[data-art] header.ph>.wrap,header.ph>.wrap{max-width:1240px!important;margin
  .nmx:not(.in) .nmp-r .nmi{transform:translateX(36px);opacity:0}
 }
 @media (max-width:900px){.nmx{grid-template-columns:1fr;gap:18px}.nmm{order:3;margin-top:6px}.nmi{width:84px}}
+/* Perspective, What we think it means: the statement uses the full column, so it sets in fewer lines */
+@media(min-width:901px){.hx-in{grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr)!important}}
+.hx-body p.big{max-width:none!important;text-wrap:balance}
+.hx-body p:not(.big){max-width:64ch}
+/* Line breaks, site-wide (12 Dec): fewer, more even lines; no one-word last lines (site.js ties the last two words) */
+header.ph h1{max-width:24ch!important}
+header.ph.has-art h1{max-width:68%!important}
+.prch .h2{max-width:20ch}
+.nmc .nm h3{max-width:none!important}
+.lede,blockquote,figcaption,.pq2,.pq,dd,.sf,.sub,.fnq,.ctnote,.fq p,.xhow{text-wrap:balance}
+main p,main li{text-wrap:pretty}

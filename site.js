@@ -326,3 +326,10 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
     var L0=l.getBoundingClientRect().height,H=g.querySelector('.hww-h').getBoundingClientRect().height,n=l.children.length*2;
     var pv=18+(H-L0)/n;pv=Math.max(18,Math.min(40,pv));l.style.setProperty('--pv',pv.toFixed(1)+'px')}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit)})();
+
+/* Typesetting: tie the last two words of headings and short text so no line ends on a single word */
+(function(){var sel='main h1,main h2,main h3,main h4,main p,main li,main dd,main blockquote,main figcaption,main .fc-h,main summary';
+document.querySelectorAll(sel).forEach(function(el){if(el.closest('[aria-hidden=true],svg,.slice'))return;
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
+ if(!last)return;var t=last.nodeValue,full=el.textContent.trim();if(full.split(/\s+/).length<4)return;
+ var m=t.match(/^([\s\S]*\S)( +)(\S{1,14}\s*)$/);if(m&&t.indexOf(' ',m[1].length)<0)last.nodeValue=m[1]+' '+m[3]})})();
