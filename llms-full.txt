@@ -106,83 +106,92 @@ URL: https://www.moreandother.com/perspective/
 
 Our perspective
 ## Brand is what makes a business worth more than what it sells
-The ideas the studio is built on, and the evidence we test them against.
+Our perspective on how businesses create value and where competitive advantage will come from in the intelligence age.
 The worldview The hypothesis What stays scarce Research agenda
 Our worldview
-### What people value never stands still
-What people want, and what they’re prepared to pay for it, keeps shifting. A business that reads the shift early can become desirable in ways its competitors haven’t noticed.
-That is why brand sits at the centre of our work. It affects whether people choose a business and what they’ll pay, and it decides which new things they’ll trust the business to offer. Understanding it properly means drawing on behavioural science, competitive strategy, innovation and economics.
+### There is no final version of the commercial world
+Much of what we buy today, how we buy it and what we consider worth paying for would have been unfamiliar to previous generations. Businesses continually reshape markets by introducing new products, changing expectations and creating new forms of value.
+An established business can find an entirely new market for its capabilities. An ordinary product can command an extraordinary price. A trusted brand can give a business permission to enter a category in which it has never competed.
+That is why brand sits at the centre of our work. Its influence extends across what a business can sell, who will buy it and what they are prepared to pay. Understanding that potential takes us into behavioural science, competitive strategy, innovation and economics.
 Our founding hypothesis
 ### As the cost of intelligence falls, the value of ingenuity rises
-Below we separate what has been measured from what we think it means, and say what would show us to be wrong.
+The intelligence that once gave businesses an advantage is becoming cheaper and more widely available. Competitors can investigate the same markets, analyse the same information and generate many of the same ideas.
+Our hypothesis is that more of the commercial advantage will come from what businesses do with that intelligence: the opportunities they recognise, the decisions they make and the things they create.
+We’re investigating how far this holds true, where it doesn’t and what it means for the future of brand.
 Evidence
 #### What has been measured
-- $60 to $0.06
+$60 to $0.06
 Price per million tokens of the cheapest model scoring 42 on the MMLU benchmark, November 2021 to November 20241
-- 9× to 900×
-How much cheaper it became each year to reach a given level of model performance, depending on the task2
-- 12% to 35%
-UK businesses with ten or more employees using some form of AI, late 2023 to June 20263
-- 88% and 37%
-Organisations using AI regularly in at least one function, and the share attributing any EBIT impact to it4
+9× to 900×
+Annual fall in the price of reaching a fixed level of benchmark performance, varying widely by task2
+12% to 38%
+UK businesses with ten or more employees using at least one AI technology, September 2023 to September 20263
+37%
+Respondents whose organisations attribute any EBIT impact to AI, although nearly nine in ten use it regularly4
 - Guido Appenzeller, “Welcome to LLMflation”, a16z, November 2024
 - Epoch AI, “LLM inference prices have fallen rapidly but unequally across tasks”, March 2025
-- Office for National Statistics, “Artificial intelligence in UK businesses: 2023 to 2026”, July 2026
-- McKinsey, “The state of AI”, August 2026, 1,719 respondents
+- Office for National Statistics, Business Insights and Conditions Survey: “Artificial intelligence in UK businesses: 2023 to 2026”, July 2026, and “Business insights and impact on the UK economy: 8 October 2026”
+- McKinsey, “The state of AI in 2026: On the road to ROI”, August 2026, 1,719 respondents
+The evidence establishes how quickly access to intelligence is changing. The question we are investigating is what this means for the sources of competitive advantage that businesses can build and sustain.
 Interpretation
 #### What we think it means
-Access to AI is spreading much faster than financial results from it. Almost every business now has it, so the advantage comes from what each one decides to do with it.
-When an input becomes cheap and available to everyone, it stops setting businesses apart. Value moves to whatever is still scarce.
-For brands, that puts more weight on distinctiveness and on the quality of the decisions behind them.
+The falling cost of intelligence makes sophisticated analysis available to businesses that could never previously have afforded it.
+That creates new opportunities for smaller companies and puts pressure on advantages that established businesses once took for granted.
+Access to intelligence is only one part of the equation. Businesses with similar information, tools and capabilities can make fundamentally different decisions about where to compete and what to offer their customers.
+We believe brand will become increasingly important in determining the value of those decisions. It can give a business the credibility to enter a new market, create preference for an unfamiliar proposition or command a price its competitors cannot.
+The opportunity is to use cheaper intelligence to explore more ambitious commercial possibilities.
 The test
 #### What would prove us wrong
-- If the gap between leaders and followers turns out to be explained mostly by scale, data or spending, rather than by the quality of their decisions.
-- If AI assistants increasingly make choices on people’s behalf and brand preference weakens as a result, the role of brand changes more than we expect.
-We will publish what we find, including anything that contradicts us.
+- If differences in commercial performance are explained primarily by scale, proprietary data and investment, with little additional contribution from the ingenuity of strategic decisions.
+- If increasingly capable AI systems make original commercial ideas easier to generate and replicate, reducing the advantage businesses gain from them.
+- If AI assistants increasingly make purchasing decisions on people’s behalf and established sources of brand preference and pricing power begin to weaken.
+We will publish what we discover, including evidence that challenges our own thinking.
 What stays scarce
-### Where the advantage moves
-We call it ingenuity, which means seeing the commercial significance of something and finding an imaginative way to put it to work. Our ambition is to make brand a source of that kind of commercial invention.
+### Where competitive advantage moves
+We call it ingenuity: the ability to recognise commercial opportunities and find imaginative ways to realise them. Our ambition is to make brand a source of that kind of commercial invention.
 - 01
-#### Knowing what deserves attention
-Intelligence is at everyone’s fingertips. Knowing what to make of it takes judgement, intuition and experience.
+#### Recognising what matters
+An abundance of information creates its own problem. Understanding which discovery could change the direction of a business requires commercial judgement, experience and knowledge of the context in which decisions are made.
 - 02
-#### Discovering what isn’t written down
-People rarely articulate everything that influences their decisions. Valuable discoveries come from observing behaviour and recognising the significance of things others overlook.
+#### Discovering what others don’t know
+Some of the most valuable knowledge about customers and businesses exists outside published research and available datasets. It comes from observing behaviour, earning people’s trust, investigating contradictions and experimenting with ideas in the real world.
 - 03
-#### Seeing another use for something familiar
-M-Pesa began as a way to repay loans by phone. Customers started using it to send money to each other, revealing a far bigger opportunity.
-Read the M-Pesa story →
+#### Finding new sources of value
+The capabilities, relationships and reputation a business already possesses may have applications it has never considered. M-Pesa began as a way to repay loans by phone. How customers actually used it revealed a much larger commercial opportunity.
+Read the M-Pesa story
+These ideas draw on Edith Penrose’s work on the growth of firms, Joseph Schumpeter’s on innovation and Gabriel Szulanski’s on knowledge that resists transfer.
 Research agenda
-### Six questions we are investigating
-Each one affects a real decision a business has to make. We publish as we learn, with the evidence kept separate from our interpretation.
+### Six questions with commercial consequences
+Where should businesses invest? What gives them pricing power? How will customers make decisions in the future?
+These are questions with significant financial consequences for the businesses we work with. Our research agenda explores them through published evidence, original investigations and experiments. We share what we learn through Other Matters.
 01
-#### What makes an inventive idea commercially successful?
+#### How do businesses recognise and develop commercially valuable opportunities others overlook?
 The economics of ingenuity
 Why it matters
-Most new propositions fail. Knowing which kinds of originality pay back would change where businesses invest.
+Most new propositions fail. Knowing what helps a business spot the right opportunity and develop it, from specialist expertise and judgement to knowledge competitors can’t easily copy, would change where it invests.
 Where we are starting
 Published studies of new product success rates.
 02
 #### Why will people pay very different prices for very similar things?
 The psychology of price
 Why it matters
-Pricing power is one of the clearest commercial returns on brand.
+Pricing power is one of the clearest financial returns on brand, in business markets as much as consumer ones.
 Where we are starting
 Behavioural research on how context changes choice, such as Huber, Payne and Puto’s 1982 work on decoy options.
 Published: The option nobody chooses
 03
-#### How does technological change alter what a brand is worth?
+#### What happens to the value of brand when machines help people make decisions?
 The future of brand
 Why it matters
-If software increasingly helps people choose, the cues brands rely on may change.
+If assistants, agents and recommendation systems increasingly help people choose, the cues brands rely on may change. A trusted name could come to count for less, or for more.
 Where we are starting
 How people search and compare when AI assistants are involved.
 Published: The cooling of choice
 04
-#### Where are businesses reinvesting what they save through automation?
+#### Where should businesses reinvest the time and money they save through AI?
 The AI dividend
 Why it matters
-Savings that go only into lower prices tend to be competed away.
+Savings that go only into lower prices tend to be competed away. We want to know when putting them into customer research, experimentation or new propositions earns more.
 Where we are starting
 Company reporting and surveys of AI adoption, including the ONS and McKinsey figures above.
 Published: When intelligence gets cheap
@@ -190,22 +199,21 @@ Published: When intelligence gets cheap
 #### How do entirely new products and behaviours become part of people’s lives?
 The origins of desire
 Why it matters
-The biggest opportunities are often for things people didn’t know they wanted.
+The biggest opportunities are often for things customers didn’t know they wanted, whether they are households or the buyers inside large organisations.
 Where we are starting
 Cases where customers found an unintended use, such as M-Pesa.
 Published: Designed to repay loans, used to move money
 06
-#### When does doing something genuinely different produce a return?
+#### When does doing something genuinely different produce a competitive advantage?
 The economics of originality
 Why it matters
-Distinctiveness costs money and takes nerve. Boards want to know when it pays.
+Distinctiveness costs money and takes nerve. Boards want to know when it pays, and when the cost of being different outweighs what it earns.
 Where we are starting
 Research on distinctive brand assets and category norms.
 Want to follow one of these? Get new findings by email
-### Facing one of these questions?
-If one of them matters to your business right now, we would like to hear about it.
+### Where will your next advantage come from?
+Whether you’re reconsidering your competitive position, exploring new sources of revenue or deciding where to invest in your brand, we’d welcome the opportunity to investigate it with you.
 Let’s Talk Business
-A first conversation is a chance to explore it together. We’ll share some initial thoughts and work out where we could be most useful, with no commitment on your part.
 
 ---
 
