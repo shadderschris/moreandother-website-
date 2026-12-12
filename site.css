@@ -1750,3 +1750,18 @@ body[data-art] header.ph>.wrap,header.ph>.wrap{max-width:1240px!important;margin
 #where #chips button::after{transition:opacity .3s,transform .3s}
 @media(max-width:860px){#where #chips button[aria-pressed=true]::after{transform:translateY(-50%) rotate(90deg)}}
 @media(max-width:860px){#where #chips>.answer{box-shadow:none!important;padding:6px 0 26px!important;margin:0!important;border-bottom:1px solid var(--line)}}
+/* Home, A name with intent: a nod to the two economists. Penrose under More, Schumpeter under Other, the & between them where they meet */
+.nmx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);align-items:center;margin-top:clamp(40px,4.4vw,64px);padding-top:clamp(22px,2.4vw,32px);border-top:1px solid var(--line)}
+.nmp{margin:0;display:flex;align-items:center;gap:18px}
+.nmi{flex:none;width:clamp(88px,9vw,128px);aspect-ratio:1;background-size:cover;background-position:center;background-blend-mode:multiply;filter:grayscale(1) contrast(1.05);position:relative}
+.nmp-l .nmi{background-color:#F0A7A1;clip-path:polygon(0 0,74% 0,100% 26%,100% 100%,0 100%)}
+.nmp-r .nmi{background-color:#F2B233;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%,0 26%)}
+.nmp-l .nmi,.nmp-r .nmi{filter:none}
+.nmp figcaption{font-size:15px;line-height:1.35}.nmp figcaption b{display:block;font-weight:500;font-size:17px}.nmp figcaption span{color:var(--mut,#4E4A5E)}
+.nmm p{margin:0 0 8px;font-size:17px}
+@media (prefers-reduced-motion:no-preference){
+ .nmx .nmi{transition:transform 1.4s cubic-bezier(.16,1,.3,1) .2s,opacity 1s ease .2s}
+ .nmx:not(.in) .nmp-l .nmi{transform:translateX(-36px);opacity:0}
+ .nmx:not(.in) .nmp-r .nmi{transform:translateX(36px);opacity:0}
+}
+@media (max-width:900px){.nmx{grid-template-columns:1fr;gap:18px}.nmm{order:3;margin-top:6px}.nmi{width:84px}}
