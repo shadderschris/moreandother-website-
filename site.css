@@ -1738,3 +1738,5 @@ main p,main li{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){#cardHero{transition:none}}
 #cardHero{filter:none!important}
 .chero{filter:drop-shadow(0 16px 20px rgba(4,8,70,.34))}
+.nw{white-space:nowrap}
+@media (min-width:901px){header.ph.has-art>.wrap>.k,body[data-art] header.ph>.wrap>.k{max-width:none}}
