@@ -56,14 +56,14 @@ window.MOCard={state,board,code,mini};
 
 const hs=document.getElementById('cardHero');
 if(hs){
- const hero=hs.closest('.hero');const b=board(hs,'cob',{t:.38,spin:.3,blur:.016,dy:.03,dx:.012,sh:.42});
- const PH=innerWidth<700;let base=PH?.86:.62,target={x:0,y:0},cur={x:0,y:0},scrollT=0;
+ const hero=hs.closest('.hero');const PH=innerWidth<700;const SP=PH?.12:.3;const b=board(hs,'cob',{t:.38,spin:SP,blur:.016,dy:.03,dx:.012,sh:.42});hero.classList.add('drawn');
+let base=PH?.86:.62,target={x:0,y:0},cur={x:0,y:0},scrollT=0;
  const settle=()=>{const r=hero.getBoundingClientRect();scrollT=Math.min(1,Math.max(0,-r.top/(r.height*.75)))};
  b.to(base,RM?0:2400,()=>{hero.classList.add('settled')});
  addEventListener('scroll',settle,{passive:true});
  hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hero.getBoundingClientRect();target.x=((e.clientX-r.left)/r.width-.5)*.05;target.y=((e.clientY-r.top)/r.height-.5)*.04},{passive:true});
  hero.addEventListener('pointerleave',()=>{target.x=0;target.y=0});
- if(!RM){(function loop(){if(hero.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=base+(1-base)*scrollT;b.t+=(want-b.t)*.08;b.spin=(PH?.12:.3)*(1-scrollT);b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
+ if(!RM){(function loop(){if(hero.classList.contains('settled')){cur.x+=(target.x-cur.x)*.06;cur.y+=(target.y-cur.y)*.06;const want=base+(1-base)*scrollT;b.t+=(want-b.t)*.08;b.spin+=(SP*(1-scrollT)-b.spin)*.08;b.par=[cur.x,cur.y];b.draw()}requestAnimationFrame(loop)})()}
 }
 
 const POS={'/perspective/':.2,'/expertise/':.46,'/approach/':.32,'/our-story/':.72,'/thinking/':.58,'/contact/':.1};

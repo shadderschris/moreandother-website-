@@ -1733,3 +1733,8 @@ main p,main li{text-wrap:pretty}
 .oth-c{margin:clamp(22px,2.4vw,32px) 0 0;font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:500;text-wrap:pretty}
 @media(max-width:900px){.oread .two.oth{grid-template-columns:minmax(0,1fr)!important;gap:28px}.oth .h2{max-width:none}.oth-l{margin-top:0}}
 @media (max-width:700px){header.ph .phseq{justify-content:space-between;align-items:center;gap:0!important;padding-bottom:20px}header.ph .phseq svg:nth-child(2),header.ph .phseq svg:nth-child(4){display:none}header.ph .phseq svg{height:calc((100vw - 2 * var(--pad)) / 3.6)!important}}
+#cardHero{opacity:0;transition:opacity .5s ease}
+.hero.drawn #cardHero{opacity:1}
+@media (prefers-reduced-motion:reduce){#cardHero{transition:none}}
+#cardHero{filter:none!important}
+.chero{filter:drop-shadow(0 16px 20px rgba(4,8,70,.34))}
