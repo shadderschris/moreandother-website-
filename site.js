@@ -1,3 +1,7 @@
+(function(){function tx(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,a=[];while(n=w.nextNode())a.push(n);return a}
+document.querySelectorAll('main h1,main h2,main h3,main h4,main summary,main .fc-h').forEach(function(el){if(el.closest('svg'))return;
+ tx(el).forEach(function(n){n.nodeValue=n.nodeValue.replace(/(\S+) (\S+)/g,function(m,a,b){return (a.length+b.length>12)?a+' '+b:m})})});
+})();
 {
 const D=window.MO, C=D.C, M=D.M;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -324,8 +328,10 @@ function getConsent(){try{const c=JSON.parse(localStorage.getItem('mo-consent')|
     var pv=18+(H-L0)/n;pv=Math.max(18,Math.min(40,pv));l.style.setProperty('--pv',pv.toFixed(1)+'px')}
   fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);addEventListener('load',fit)})();
 
-(function(){var sel='main h1,main h2,main h3,main h4,main p,main li,main dd,main blockquote,main figcaption,main .fc-h,main summary';
-document.querySelectorAll(sel).forEach(function(el){if(el.closest('[aria-hidden=true],svg,.slice'))return;
- var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
- if(!last)return;var t=last.nodeValue,full=el.textContent.trim();if(full.split(/\s+/).length<4)return;
- var m=t.match(/^([\s\S]*\S)( +)(\S{1,14}\s*)$/);if(m&&t.indexOf(' ',m[1].length)<0)last.nodeValue=m[1]+' '+m[3]})})();
+(function(){var H=/^(H1|H2|H3|H4|SUMMARY)$/;
+function texts(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,a=[];while(n=w.nextNode())a.push(n);return a}
+document.querySelectorAll('main p,main li,main dd,main blockquote,main figcaption').forEach(function(el){if(el.closest('[aria-hidden=true],svg,.slice'))return;
+ var a=texts(el).filter(function(n){return n.nodeValue.trim()}),last=a[a.length-1];if(!last)return;
+ if(el.textContent.trim().split(/\s+/).length<4)return;
+ var t=last.nodeValue,m=t.match(/^([\s\S]*?)(\S+)( +)(\S+\s*)$/);
+ if(m&&(m[2].length+m[4].trim().length)<=16)last.nodeValue=m[1]+m[2]+' '+m[4]})})();
