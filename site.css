@@ -1810,3 +1810,5 @@ main p,main li{text-wrap:pretty}
 .answer .xpl{display:inline-flex;align-items:baseline;gap:8px;min-height:0;margin:0;font-size:15px;line-height:1.4;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px;max-width:100%}
 .answer .xpl[hidden]{display:none!important}
 @media (max-width:860px){.answer .ctas{margin-top:22px;padding-top:0}}
+
+.pre main h1,.pre main .h2.sp{visibility:hidden}
