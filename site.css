@@ -1838,3 +1838,5 @@ header.ph.has-art:not([data-fam]):not(:has(.phseq)){padding-bottom:52px!importan
 .cc .ccb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .cc .ccb .btn{padding:12px 8px;justify-content:center;min-height:44px}
 }
+@media (min-width:901px){.dir-g{grid-template-columns:repeat(3,minmax(0,1fr))}.dir-amp h3{max-width:24ch}}
+@media (max-width:900px){.dir-c2{border-bottom:0}}
