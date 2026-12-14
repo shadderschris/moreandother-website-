@@ -18,10 +18,10 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - Contact: https://www.moreandother.com/contact/
 
 ## Products
-- [Brand Advantage Review](https://www.moreandother.com/expertise/#p-brand): "Why do customers choose us, and what would make them choose us more often and pay more?" For CMOs and brand directors.
-- [Customer Decision Diagnostic](https://www.moreandother.com/expertise/#p-behaviour): "Where do customers hesitate, drop out or choose someone else, and why?" For CMOs, growth and product leaders.
-- [New Proposition Development](https://www.moreandother.com/expertise/#p-innovation): "What could we sell next, and would people pay for it?" For CEOs and innovation directors.
-- [Growth Priorities Review](https://www.moreandother.com/expertise/#p-growth): "Where will our next revenue come from, and where should we focus?" For CEOs, strategy and commercial directors.
+- [Brand Advantage Review](https://www.moreandother.com/expertise/#p-brand): Assess your brand’s competitive position, where it is vulnerable and where it could build a greater advantage. "Why do customers choose us, and what would make them choose us more often and pay more?" For CMOs and brand directors.
+- [The Buying Decision](https://www.moreandother.com/expertise/#p-behaviour): Investigate why customers choose you, go elsewhere or stay, and what you could change to improve commercial performance. "Where do customers hesitate, drop out or choose someone else, and why?" For CMOs, growth and product leaders.
+- [Proof of Demand](https://www.moreandother.com/expertise/#p-innovation): Develop a new commercial proposition and establish whether demand justifies further investment. "What could we sell next, and would people pay for it?" For CEOs and innovation directors.
+- [The Growth Prospectus](https://www.moreandother.com/expertise/#p-growth): Identify and evaluate future sources of revenue, and establish which deserve investment. "Where will our next revenue come from, and where should we focus?" For CEOs, strategy and commercial directors.
 
 ## Pages
 - [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what would prove us wrong
