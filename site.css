@@ -1840,3 +1840,4 @@ header.ph.has-art:not([data-fam]):not(:has(.phseq)){padding-bottom:52px!importan
 }
 @media (min-width:901px){.dir-g{grid-template-columns:repeat(3,minmax(0,1fr))}.dir-amp h3{max-width:24ch}}
 @media (max-width:900px){.dir-c2{border-bottom:0}}
+.prod .pbody .pdesc{font-size:17px;line-height:1.5;margin:0 0 16px;max-width:46ch;color:var(--ink);text-wrap:pretty}
