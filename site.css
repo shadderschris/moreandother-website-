@@ -1812,3 +1812,29 @@ main p,main li{text-wrap:pretty}
 @media (max-width:860px){.answer .ctas{margin-top:22px;padding-top:0}}
 
 .pre main h1,.pre main .h2.sp{visibility:hidden}
+@media (max-width:700px){
+.ctp .wrap{padding-bottom:16vw}
+.ctpiece,.ctpiece.p2{width:34vw;right:-6vw;bottom:-8%}
+.dir-fig{height:104px}
+.dir-f{margin:0 0 14px}
+.dir-f2{margin-top:6px}
+.dsv{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.dsv li{font-size:14.5px}
+.prod .ptop.pdoc img{aspect-ratio:7/6!important;height:auto!important;object-position:50% 52%!important}
+.prl li{grid-template-columns:minmax(0,1fr)}
+.prl .prn{grid-row:auto;margin:0 0 8px}
+.nm{display:flex;flex-direction:column}
+.nm .t{order:-1;margin:0 0 10px;padding:0;border:0;color:var(--sub)}
+.nms .nm+.nm{border-top:1.5px solid var(--ink);padding-top:22px}
+div.cm:has(#formM){display:none}
+.xing{max-width:250px}
+.hf p{max-width:none}
+.lede,dd,.pq2,.fq p,.xhow,blockquote{text-wrap:pretty}
+header.ph:not([data-fam]) :is(.phart,.phlift,.phcut,.phdisc){height:128px!important;margin:22px 0 0!important}
+header.ph:not([data-fam]) :is(.phart,.phlift,.phcut,.phdisc)>svg{height:150px!important;width:auto!important;margin:-9px 0 0!important}
+header.ph.has-art:not([data-fam]):not(:has(.phseq)){padding-bottom:52px!important}
+.cc{font-size:14px}
+.cc .cctx p{font-size:14px;line-height:1.45}
+.cc .ccb{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cc .ccb .btn{padding:12px 8px;justify-content:center;min-height:44px}
+}
