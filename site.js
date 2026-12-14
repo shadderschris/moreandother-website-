@@ -126,13 +126,13 @@ pin($('#trioPin'),p=>{const t=$('#trio'),tM=$('.wd.m',t),tA=$('.wd.a',t),tO=$('.
   [[q[0],seg(p,.18,.36)],[q[2],seg(p,.44,.62)],[q[1],seg(p,.72,.9)]].forEach(([el,v])=>{v=e3(v);el.style.opacity=v.toFixed(3);el.style.transform=`translate3d(0,${((1-v)*24).toFixed(1)}px,0)`})});
 
 const needs=$('#needs');
-if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30,30,30]), MT=meeter(am,k=>fill(k),{out:.7,hold:.3,back:1.3});let cur=-1,loop=false;
+if(needs){const PL=[['brand','the Brand Advantage Review'],['brand','the Brand Advantage Review'],['brand','the Brand Advantage Review'],['behaviour','the Customer Decision Diagnostic'],['growth','the Growth Priorities Review'],['innovation','New Proposition Development'],['growth','the Growth Priorities Review'],null],NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30,30,30]), MT=meeter(am,k=>fill(k),{out:.7,hold:.3,back:1.3});let cur=-1,loop=false;
   const inks=k=>[X[NE[k][1]].ink,X[NE[k][2]].ink];
   am.ink('cobalt','pink');
   function fill(k){const [t,a,b,q,how]=NE[k],[ia,ib]=inks(k);
     $('#xa').textContent=X[a].short;$('#xb').textContent=X[b].short.toLowerCase();
     ans.style.setProperty('--ca',C[ia]);ans.style.setProperty('--cb',C[ib]);ans.style.setProperty('--ct',TH(ia,ib));
-    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;ans.classList.remove('out','idle')}
+    $('#xq').innerHTML=nb(q);$('#xhow').innerHTML=nb(how);$('#xgo').href=(window.MO_CONTACT||'contact.html')+'?situation='+encodeURIComponent(t.replace(/&rsquo;/g,'\u2019'))+'#'+a;const pl=PL[k],xl=$('#xpl');if(xl){if(pl){xl.href='/expertise/#p-'+pl[0];$('#xpn').textContent=nb('Explore '+pl[1]);xl.hidden=false}else xl.hidden=true}ans.classList.remove('out','idle')}
   let fullH=0;const idle=()=>{ans.classList.add('idle');if(innerWidth>860){const ch=$('#chips');ans.style.minHeight=Math.max(ch.offsetHeight,0)+'px'}};
   idle();
   const fit=()=>{ans.style.minHeight='';let h=0;NE.forEach((_,k)=>{fill(k);h=Math.max(h,ans.offsetHeight)});fullH=h;if(cur<0)idle();else{fill(cur);ans.style.minHeight=h+'px'}};
@@ -140,7 +140,7 @@ if(needs){const NE=D.OPPS, X=D.EXP, ans=$('#answer'), am=buildM($('#amM'),[30,30
   function tick(now){MT.step(now);am.set(MT.rl,MT.rr);if(MT.busy)requestAnimationFrame(tick);else loop=false}
   const place=bt=>{if(innerWidth<=860)bt.closest('li').after(ans);else if(ans.parentElement!==needs)needs.append(ans)};
   addEventListener('resize',()=>{if(cur>=0)place($$('#chips button')[cur])});
-  $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur){ $$('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));cur=-1;ans.style.minHeight='';if(ans.parentElement!==needs)needs.append(ans);idle();return}if(MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));
+  $$('#chips button').forEach((bt,k)=>bt.onclick=()=>{if(k===cur){ $$('#chips button').forEach(x=>x.setAttribute('aria-pressed','false'));cur=-1;ans.style.minHeight='';if(ans.parentElement!==needs)needs.append(ans);idle();return}if(MT.busy)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',String(x===bt)));track('selector_select',{situation:NE[k][0].replace(/&rsquo;/g,'\u2019')});
     if(cur<0){cur=k;place(bt);am.ink(...inks(k));fill(k);if(fullH)ans.style.minHeight=fullH+'px';return}
     const from=inks(cur),to=inks(k);cur=k;place(bt);
     if(RM){am.ink(...to);fill(k);return}
@@ -249,8 +249,9 @@ if(relayPin){const R=D.RELAY,n=R.length,L=$('#rL'),Rr=$('#rR'),O=$('#rO'),tA=$('
 const FORM_ENDPOINT='https://formspree.io/f/mjyrgrwp';
 
 function track(ev,data){try{if(!getConsent().an)return;(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev,page_path:location.pathname},data||{}))}catch(_){}}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#xpl');if(x)track('selector_product_click',{product:x.textContent.replace(/\s*→\s*/,'').replace(/^Explore (the )?/,'').trim(),link_url:x.getAttribute('href')})},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="/contact"]');if(!a)return;
-  const zone=a.closest('.links')?'navigation':a.closest('footer')?'footer':a.closest('.hero')?'hero':a.closest('.cta,.wfoot')?'cta band':a.closest('.prod')?'product':a.closest('.dl')?'expertise':'in page';
+  const zone=a.closest('.links')?'navigation':a.closest('footer')?'footer':a.closest('.hero')?'hero':a.closest('.cta,.wfoot')?'cta band':a.closest('.prod')?'product':a.closest('.answer')?'selector':a.closest('.dl')?'expertise':'in page';
   track('cta_click',{cta_text:a.textContent.replace(/\s*→\s*/,'').trim(),cta_location:zone,link_url:a.getAttribute('href')})},true);
 function sendForm(f,out,thanks,done){
   f.addEventListener('submit',async e=>{

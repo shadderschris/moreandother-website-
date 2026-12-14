@@ -1740,3 +1740,5 @@ main p,main li{text-wrap:pretty}
 .chero{filter:drop-shadow(0 16px 20px rgba(4,8,70,.34))}
 .nw{white-space:nowrap}
 @media (min-width:901px){header.ph.has-art>.wrap>.k,body[data-art] header.ph>.wrap>.k{max-width:none}}
+.answer .ctas .xpl{display:inline-flex;align-items:baseline;gap:8px;width:auto;max-width:100%;min-height:0;margin:0;font-size:15px;line-height:1.4;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+.answer .ctas .xpl[hidden]{display:none!important}
