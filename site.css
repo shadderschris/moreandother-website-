@@ -1740,8 +1740,6 @@ main p,main li{text-wrap:pretty}
 .chero{filter:drop-shadow(0 16px 20px rgba(4,8,70,.34))}
 .nw{white-space:nowrap}
 @media (min-width:901px){header.ph.has-art>.wrap>.k,body[data-art] header.ph>.wrap>.k{max-width:none}}
-.answer .ctas .xpl{display:inline-flex;align-items:baseline;gap:8px;width:auto;max-width:100%;min-height:0;margin:0;font-size:15px;line-height:1.4;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
-.answer .ctas .xpl[hidden]{display:none!important}
 
 .dir .sec-head{margin-bottom:clamp(36px,4.6vw,64px)}
 .dir-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.56fr) minmax(0,1fr);column-gap:clamp(24px,3.4vw,56px);grid-template-areas:"f1 . f2" "c1 amp c2"}
@@ -1807,3 +1805,8 @@ main p,main li{text-wrap:pretty}
 .agf p{margin:0;max-width:56ch}
 .agf .sl{margin:0}
 @media (max-width:900px){.agl{grid-template-columns:minmax(0,1fr);gap:26px}.agl .agn{margin-bottom:12px}}
+.answer .xpr{margin:18px 0 0}
+.answer .xpr:has(.xpl[hidden]){display:none}
+.answer .xpl{display:inline-flex;align-items:baseline;gap:8px;min-height:0;margin:0;font-size:15px;line-height:1.4;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px;max-width:100%}
+.answer .xpl[hidden]{display:none!important}
+@media (max-width:860px){.answer .ctas{margin-top:22px;padding-top:0}}

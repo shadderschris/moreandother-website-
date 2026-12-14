@@ -15,14 +15,14 @@ A name with intent
 It can grow a business in two directions, and our name stands for both.
 More
 #### Growth within the business
-More people choose you, fewer decisions come down to price and customers stay for longer.
+People choose you more often, fewer decisions come down to price and customers stay for longer.
 Seen in consideration, win rate, price premium, margin and retention
 &
 #### What becomes possible when things come together?
 Other
 #### Growth beyond it
 The credibility to offer something new, enter another market or reach people you don’t serve today, sometimes through a new use for what you already have.
-Seen in adoption, new-market revenue and incremental sales
+Measured by adoption, new-market revenue and incremental sales
 Young businesses can build a brand with both directions in mind from the start. Established ones can find out what theirs could already support.
 A strong brand earns a hearing. Whether a new proposition succeeds still depends on the product, the demand and the investment behind it, so we test ideas before you commit.
 Edith Penrose The Theory of the Growth of the Firm, 1959
@@ -34,12 +34,12 @@ Where we come in
 Pick the one closest to where you are, and we’ll show you how we’d start.
 What we’d do
 &
-Let’s talk about it
+Get in Touch
 Thinking
 ### Other Matters
-Our research and arguments, published as we go.
+Our research and ideas, published as we go.
 Read Other Matters
-Looking ahead to 2027 · Strategic argument The cooling of choice Chris Shadrick · 7 minute read Strategic argument When intelligence gets cheap, what becomes valuable? 6 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
+Looking ahead to 2027 · Point of view The cooling of choice Chris Shadrick · 7 minute read Point of view When intelligence gets cheap, what becomes valuable? 6 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
 ### The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 
@@ -53,12 +53,12 @@ How we would start: A close look at how buyers form preferences in your category
 #### We’re competing too much on price and functionality
 Combines: Brand & competitive strategy and Business & proposition innovation
 The question: If your competitors matched every feature tomorrow, what would you still have that people wanted?
-How we would start: A clear view of where your competitive advantage really lies, then a brand and proposition that give buyers reasons to prefer you beyond price and product specifications.
+How we would start: Clarity on where your competitive advantage really lies, then a brand and proposition that give buyers reasons to prefer you beyond price and product specifications.
 
 #### Our brand hasn’t kept pace with our business
 Combines: Brand & competitive strategy and Behavioural science & customer strategy
 The question: Are you still being chosen for the business you used to be?
-How we would start: We’d examine the gap between what your business has become and how the market understands it, then decide what deserves to be preserved. The result is a brand that reflects your capabilities, character and ambitions today.
+How we would start: First, the gap between what your business has become and how the market sees it, and what deserves to be kept. Then a brand that reflects your capabilities, character and ambitions today.
 
 #### Growth has stalled
 Combines: Behavioural science & customer strategy and Growth & market strategy
@@ -68,7 +68,7 @@ How we would start: An investigation into whether the constraint is demand, awar
 #### We have ambitions to become a much bigger business
 Combines: Brand & competitive strategy and Growth & market strategy
 The question: Is your brand capable of carrying the business you want to become?
-How we would start: We’d examine where future growth could come from, what new audiences would need to believe about you and whether your existing brand can support that ambition. The result is the brand and commercial strategy for the next stage of your business.
+How we would start: Where future growth could come from, what new audiences would need to believe about you and whether your current brand can carry that ambition. From there, the brand and commercial strategy for the next stage of your business.
 
 #### We’re bringing something new to market
 Combines: Business & proposition innovation and Behavioural science & customer strategy
@@ -78,12 +78,12 @@ How we would start: A study of the habits, alternatives and beliefs your new off
 #### We want to find new sources of growth
 Combines: Growth & market strategy and Business & proposition innovation
 The question: Who else might value what makes your business exceptional?
-How we would start: An investigation into where your reputation, expertise and capabilities could give you an advantage with new audiences, in different markets or through new propositions. The most promising opportunities are then developed and tested.
+How we would start: Starting with your reputation, expertise and capabilities, we’d look for where they could give you an advantage with new audiences, in different markets or through new propositions. The most promising opportunities are then developed and tested.
 
 #### Intelligence is changing our competitive advantage
 Combines: Emerging intelligence and Brand & competitive strategy
 The question: When your competitors have access to the same intelligence as you, what will make your business worth choosing?
-How we would start: We’d examine which sources of advantage are vulnerable to emerging intelligence, which could become more valuable and where new capabilities could strengthen your brand, proposition or customer experience.
+How we would start: Which of your advantages are exposed to emerging intelligence, which could grow in value, and where new capabilities could strengthen your brand, proposition or customer experience.
 
 ---
 
@@ -97,7 +97,7 @@ The worldview Choice, price and permission The hypothesis What stays scarce Rese
 Our worldview
 ### There is no final version of the commercial world
 Much of what we buy today, how we buy it and what we consider worth paying for would have been unfamiliar to previous generations. Businesses continually reshape markets by introducing new products, changing expectations and creating new forms of value.
-An established business can find an entirely new market for its capabilities. An ordinary product can command an extraordinary price. A trusted brand can give a business permission to enter a category in which it has never competed.
+An established business can find an entirely new market for its capabilities. Ordinary products can command extraordinary prices. A trusted brand can give a business permission to enter a category in which it has never competed.
 That is why brand sits at the centre of our work. Its influence extends across who will buy from a business, what they are prepared to pay and what they would trust it to do next. Understanding that potential takes us into behavioural science, competitive strategy, innovation and economics.
 How we look at a business
 ### Choice, price and permission
@@ -134,7 +134,7 @@ Respondents whose organisations attribute any EBIT impact to AI, although nearly
 - Epoch AI, “LLM inference prices have fallen rapidly but unequally across tasks”, March 2025
 - Office for National Statistics, Business Insights and Conditions Survey: “Artificial intelligence in UK businesses: 2023 to 2026”, July 2026, and “Business insights and impact on the UK economy: 8 October 2026”
 - McKinsey, “The state of AI in 2026: On the road to ROI”, August 2026, 1,719 respondents
-The evidence establishes how quickly access to intelligence is changing. The question we are investigating is what this means for the sources of competitive advantage that businesses can build and sustain.
+The evidence establishes how quickly access to intelligence is changing. Our question is what this means for the sources of competitive advantage that businesses can build and sustain.
 Interpretation
 #### What we think it means
 The falling cost of intelligence makes sophisticated analysis available to businesses that could never previously have afforded it.
@@ -144,9 +144,9 @@ We believe brand will become increasingly important in determining the value of 
 The opportunity is to use cheaper intelligence to explore more ambitious commercial possibilities.
 The test
 #### What would prove us wrong
-- If differences in commercial performance are explained primarily by scale, proprietary data and investment, with little additional contribution from the ingenuity of strategic decisions.
-- If increasingly capable AI systems make original commercial ideas easier to generate and replicate, reducing the advantage businesses gain from them.
-- If AI assistants increasingly make purchasing decisions on people’s behalf and established sources of brand preference and pricing power begin to weaken.
+- Differences in commercial performance turn out to be explained mostly by scale, proprietary data and investment, with little added by the ingenuity of strategic decisions.
+- Increasingly capable AI systems make original commercial ideas easy to generate and copy, shrinking the advantage they give.
+- Purchasing decisions move to AI assistants acting on people’s behalf, and established sources of brand preference and pricing power begin to weaken.
 We will publish what we discover, including evidence that challenges our own thinking.
 What stays scarce
 ### Where competitive advantage moves
@@ -245,7 +245,7 @@ A more valuable and lasting relationship between a business and its customers.
 Retention, purchase frequency, customer lifetime value
 Growth beyond it
 #### New sources of revenue
-New products, services and markets that make money, including new uses for what you already have.
+Products, services and markets that make money, including new uses for what you already have.
 Incremental sales, new-market revenue, diversification
 Our expertise
 ### Five areas of expertise, mixed to suit the question
@@ -450,14 +450,14 @@ Alongside your agencies
 ### Where we fit with your creative partners
 A lot of our work ends with a brief for someone else to bring to life. We find out where the brand could take the business and what customers would value, so your agency starts from a clear and ambitious question.
 - 01
-#### What we bring
-An investigation into where your brand could open new revenue, propositions or markets, and the evidence for which ones are worth pursuing.
+#### The investigation
+We find where your brand could open new revenue, propositions or markets, with the evidence for which ones are worth pursuing.
 - 02
-#### What your agency brings
-The ideas, craft and making that turn a strategy into something people notice and want.
+#### The creative craft
+Your agency brings the ideas, craft and making that turn a strategy into something people notice and want.
 - 03
-#### What you get
-One brief both sides believe in, with the commercial measures agreed before the creative work begins.
+#### One shared brief
+Both sides work from a brief they believe in, with the commercial measures agreed before the creative work begins.
 If you run an agency and a client’s question reaches beyond the brief you’ve been given, we’re glad to work with you too.
 A brief, rewritten
 ### What if buyers are choosing the company more than the product?
@@ -517,7 +517,7 @@ Chris on LinkedIn
 Selected experience from the founder of More & Other, undertaken in previous agency and leadership roles.
 Where our name comes from
 ### Two ideas, one name
-Two economists shaped how we look at a business.
+Our thinking draws on the work of two economists.
 Edith Penrose
 > “It is never resources themselves that are the ‘inputs’ in the production process, but only the services that the resources can render.”
 The Theory of the Growth of the Firm, 1959
@@ -564,7 +564,7 @@ Thinking
 An ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence.
 Published
 ### The latest pieces
-Looking ahead to 2027 · Strategic argument The cooling of choice What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour? Chris Shadrick · 7 minute read Strategic argument When intelligence gets cheap, what becomes valuable? 6 minute read Commercial observation Designed to repay loans, used to move money M-Pesa’s pilot · 5 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
+Looking ahead to 2027 · Point of view The cooling of choice What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour? Chris Shadrick · 7 minute read Point of view When intelligence gets cheap, what becomes valuable? 6 minute read Commercial observation Designed to repay loans, used to move money M-Pesa’s pilot · 5 minute read Behavioural science The option nobody chooses The decoy effect · 5 minute read
 See the questions behind these pieces
 By email
 ### Get the next one
@@ -575,7 +575,7 @@ We email when we publish something new, and that’s all.
 ## When Intelligence Gets Cheap, What Becomes Valuable? | More & Other
 URL: https://www.moreandother.com/thinking/when-intelligence-gets-cheap/
 
-Other Matters · Strategic argument
+Other Matters · Point of view
 ## When intelligence gets cheap, what becomes valuable?
 More & Other · December 2026 · 6 minute read
 In November 2021 the cheapest language model that could reach a modest score on a standard reasoning benchmark cost $60 per million tokens. Three years later a far smaller model reached the same score for six cents.
@@ -612,7 +612,7 @@ The first is that products are likely to converge. As more businesses build on t
 The second is that the route to a decision is changing. More people now ask an AI assistant to compare options or draw up a shortlist. We don’t yet know how much that will change buying behaviour, and it is one of the questions in our research. But a brand that is clearly known for something specific seems far more likely to be recommended than one described in the same general terms as its competitors.
 The third is about where the savings go. Many businesses will use AI to do existing work for less. If those savings go only into lower prices, competitors will match them and the advantage will disappear. The businesses that gain will be the ones that put some of what they save into things customers value and will pay for: better products, new services and a brand that gives people a reason to choose them.
 ### What would change our mind
-This is a hypothesis, and we try to hold it honestly. If the gap between leaders and followers turns out to be explained mostly by scale, data or spending, rather than by the quality of their decisions, we will have been wrong about where the advantage lies. If AI assistants end up making choices on people’s behalf and brand preference weakens as a result, the role of brand will change more than we expect.
+This is a hypothesis, and we try to hold it honestly. If the gap between leaders and followers turns out to be explained mostly by scale, data or spending, rather than by the quality of their decisions, we will have been wrong about where the advantage lies. And should AI assistants end up making choices on people’s behalf, weakening brand preference as a result, the role of brand will change more than we expect.
 We are watching both. Our research agenda sets out the questions we are working on, and we will publish what we find, including anything that contradicts us.
 For now, the practical question for any business is simple to ask and hard to answer. If every competitor can buy the same intelligence you can, what will you do with it that they won’t?
 Guido Appenzeller, “Welcome to LLMflation: LLM inference cost is going down fast”, a16z, 12 November 2024.
@@ -641,8 +641,8 @@ What happened next is one of the clearest examples we know of a business finding
 Sources: MicroSave, Briefing Note 159; Hughes and Lonie, 2007.
 ### A project with a narrow brief
 The idea came out of Vodafone, which owned part of Safaricom. The UK’s Department for International Development had set up a £15 million fund to share the cost of projects with private companies that could widen access to financial services. Vodafone’s proposal was awarded nearly £1 million, which the company matched.
-Nick Hughes and Susie Lonie, who led the work, described its original purpose in a 2007 paper. The platform would allow a customer to receive and repay a small loan on their handset. The thinking was that a phone could save lenders and borrowers much of the time and cost of handling cash.
-The pilot started on 11 October 2005. Faulu Kenya provided the borrowers, the Commercial Bank of Africa held the funds and a small network of agents took cash in and paid it out. Nearly 500 clients were enrolled across three locations: Nairobi’s city centre, Mathare and the town of Thika. In the words of the team, the pilot service was principally supporting microfinance transactions.
+Nick Hughes and Susie Lonie, who led the work, described its original purpose in a 2007 paper. The platform would allow a customer to receive and repay a small loan on their handset. A phone, the thinking went, could save lenders and borrowers much of the time and cost of handling cash.
+On 11 October 2005 the pilot began. Faulu Kenya provided the borrowers, the Commercial Bank of Africa held the funds and a small network of agents took cash in and paid it out. Nearly 500 clients were enrolled across three locations: Nairobi’s city centre, Mathare and the town of Thika. In the words of the team, the pilot service was principally supporting microfinance transactions.
 ### What people did with it
 The microfinance part worked, with difficulties. MicroSave, which ran focus groups during the pilot, found that it added work for group officials, who had to reconcile two sets of records and clear up mistakes. On its own terms, the pilot was a modest success at best.
 The more interesting finding was what people did once they had the service in their hands. The team recorded uses nobody had planned for:
@@ -669,8 +669,8 @@ What a pilot was for and what customers used it for are two separate findings. B
 The M-Pesa team did three things that are worth copying.
 Worth copying
 They watched behaviour as well as results. The overnight safes and the journeys from Thika would never have appeared in a report on repayment rates. They were found by people paying attention to how the service was actually used.
-They treated the brief as a starting point. The original purpose was a reasonable guess about where value lay. When the evidence pointed somewhere else, they followed it.
-They made the new proposition simple. Send Money Home described a need people already had in words they already used. The technology underneath was the same. What changed was the reason to use it.
+The brief was a starting point. Its original purpose was a reasonable guess about where value lay. When the evidence pointed somewhere else, they followed it.
+The new proposition was kept simple. Send Money Home described a need people already had in words they already used. The technology underneath was the same. What changed was the reason to use it.
 Most businesses have something like this happening already. A product bought for a reason the marketing never mentions. A service used by an audience nobody targeted. A workaround customers have invented because the obvious route doesn’t suit them. These are often the best clues to what a business could become, and they rarely arrive labelled as opportunities.
 Nick Hughes and Susie Lonie, “M-PESA: Mobile Money for the ‘Unbanked’. Turning Cellphones into 24-Hour Tellers in Kenya”, Innovations, MIT Press, 2007.
 MicroSave, Briefing Note 159, “Safaricom M-PESA pilot test”.
@@ -685,7 +685,7 @@ Get in Touch New Proposition Development
 ## The Cooling of Choice: 2027, Pricing and Brand | More & Other
 URL: https://www.moreandother.com/thinking/the-cooling-of-choice/
 
-Other Matters · Looking ahead to 2027 · Strategic argument
+Other Matters · Looking ahead to 2027 · Point of view
 ## The cooling of choice
 What happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller’s favour?
 Chris Shadrick Founder, More & Other · 10 December 2026 · 7 minute read
@@ -817,7 +817,7 @@ Let’s Talk Business
 Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
 - You write A few lines on the business and the decision in front of you.
 - We reply Personally, from the people who would do the work.
-- We talk We explore it together, share some initial thoughts and work out where we could be most useful. No commitment on your part.
+- We talk Together we explore it, share some first thoughts and work out where we could be most useful. No commitment on your part.
 Write to Chris
 Send your brief straight to me
 A brief, a deck or a few half-formed thoughts. Send whatever you have and I’ll read it and reply myself.

@@ -108,7 +108,7 @@ if(pt){const c=document.createElement('div');c.className='ptc';const sv=document
  addEventListener('pageshow',e=>{if(e.persisted){b.t=.2;b.draw()}});
 }
 
-const CAT=[[/Behavioural/i,['behaviour','brand']],[/Commercial observation/i,['growth','innovation']],[/Strategic argument/i,['brand','innovation']]];
+const CAT=[[/Behavioural/i,['behaviour','brand']],[/Commercial observation/i,['growth','innovation']],[/Point of view/i,['brand','innovation']]];
 document.querySelectorAll('svg.cb').forEach(sv=>{const g=sv.dataset.g||'crm',t=parseFloat(sv.dataset.t||0);
  const cov=sv.closest('.cov');let cols;if(sv.dataset.code){const cc=sv.dataset.code.split(',');cols=code(cc[0],cc[1]);if(sv.closest('.fa-board,.g-cob'))cols=onTable(cols)}if(cov){const ty=(cov.querySelector('.ck')||{}).textContent||'';const m=CAT.find(x=>x[0].test(ty));if(m)cols=code(m[1][0],m[1][1]);if(cols&&cov.classList.contains('g-cob'))cols=onTable(cols)}
  if(sv.dataset.to===undefined){let m=0;state(t).flat().forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]))});const hs=Math.max(.4,m*1.12);sv.setAttribute('viewBox',`${-hs} ${-hs} ${2*hs} ${2*hs}`)}
