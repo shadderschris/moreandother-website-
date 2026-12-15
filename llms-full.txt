@@ -8,7 +8,7 @@
 URL: https://www.moreandother.com/
 
 ## Strategy for the intelligence age
-More & Other is an independent strategy studio helping businesses grow through the commercial power of their brands.
+More & Other is an independent strategy studio helping businesses grow through the commercial power of their brands, A strong brand gives every kind of intelligence in a business, human and artificial, the same direction.
 Get in Touch Explore our expertise
 A name with intent
 ### What a brand is worth to a business
@@ -24,6 +24,15 @@ The reputation, relationships and capabilities you already have can win customer
 Edith Penrose The Theory of the Growth of the Firm, 1959
 Our name draws on two economists
 Why More & Other
+Human and artificial intelligence
+### Intelligence needs a direction
+Every competitor can now buy the same intelligence. What it produces depends on what it is pointed at, and in a business that is the brand.
+#### The same tools, different results
+Shared AI models pull work towards the same answers. A clear brand keeps a business’s people and its AI from sounding like everyone else’s.
+#### Thousands of decisions a day
+AI now writes, recommends and answers customers at a scale no team could review. Each time, it needs to know what the brand would do.
+#### Trust customers can feel
+Customers reward intelligence that gives them more and turn on anything that feels like a shortcut. Direction decides which one they see.
 Joseph Schumpeter The Theory of Economic Development, English edition 1934
 Where we come in
 ### What do you want to change about your business?
@@ -79,7 +88,7 @@ How we would start: Starting with what your business is known and trusted for, w
 #### Intelligence is changing our competitive advantage
 Combines: Emerging intelligence and Brand & competitive strategy
 The question: When your competitors have access to the same intelligence as you, what will make your business worth choosing?
-How we would start: Which of your advantages AI could wear away, which it could make more valuable, and where it could improve your brand, proposition or customer experience.
+How we would start: Which of your advantages AI could wear away and which it could make more valuable. Then how your brand can direct the intelligence your business now uses, so it builds trust and preference.
 
 ---
 
@@ -89,7 +98,7 @@ URL: https://www.moreandother.com/perspective/
 Our perspective
 ## Brand is what makes a business worth more than what it sells
 How businesses create value, and where competitive advantage will come from in the intelligence age.
-The worldview Choice, price and permission The hypothesis What stays scarce Research agenda
+The worldview Choice, price and permission The hypothesis Human and artificial intelligence What stays scarce Research agenda
 Our worldview
 ### There is no final version of the commercial world
 Businesses keep reshaping what people buy and what they’ll pay for it. Brand is often what lets them do it, which is why it sits at the centre of our work.
@@ -104,7 +113,7 @@ What will they pay?
 Some brands make a higher price feel reasonable, so we compare what people pay with what they say they would and look for discounts a business may not need.
 #### Permission
 What would they trust you to do next?
-A reputation earned in one place can make a new market credible, or be stretched too far. We test it with customers before anyone invests.
+A reputation earned in one place can make a new market credible, or be stretched too far. The same goes for what customers will accept from AI. We test both with customers before anyone invests.
 How much brand drives each one varies by category. We publish the evidence as we gather it in Other Matters.
 Our founding hypothesis
 ### As the cost of intelligence falls, the value of ingenuity rises
@@ -134,6 +143,15 @@ The test
 - AI makes original commercial ideas easy to generate and copy.
 - Buying moves to AI assistants acting for people, and brand preference and pricing power weaken.
 We’ll publish what we find, including evidence against us.
+Human and artificial intelligence
+### Customers can tell when intelligence has no direction
+Cheaper intelligence changes what a business can make. It also changes what customers notice about how it was made.
+Businesses tend to treat AI as a cost decision. Customers read it as a sign of how much a brand cares. Experiments point to a pattern: people welcome AI in practical work and turn against it when it imitates emotion, makes moral claims or handles high-stakes decisions without visible care.
+We think the deciding factor is direction. Where intelligence of any kind gives customers something they couldn’t have before, they welcome it. When it looks like a company cutting corners, they notice. So we look at how a business directs its intelligence in every engagement, alongside choice, price and permission.
+- 82% vs 45%: US ad executives who think young consumers feel positive about AI-made ads, against the share of Gen Z and Millennial consumers who do (IAB with Sonata Insights, “The AI ad gap widens”, January 2026)
+- 14% and 17%: lead of human-made ads over AI-made ads on short-term and long-term effectiveness, across 20 ads shown to 3,000 US viewers (Ipsos with Syracuse University, May 2026)
+- 7 experiments in which believing an emotional message came from AI lowered loyalty and word of mouth, driven by lost authenticity and moral disgust (Colleen Kirk and Julian Givi, Journal of Business Research, 2025)
+- Calling a product “AI” lowered purchase intention through emotional trust, most of all for medical and financial products (Mesut Cicek, Dogan Gursoy and Lu Lu, Journal of Hospitality Marketing & Management, 2024)
 What stays scarce
 ### Where competitive advantage moves
 We call it ingenuity: spotting commercial opportunities and finding imaginative ways to realise them. We want brand to be a source of it.
@@ -149,7 +167,7 @@ What a business already has may have uses it has never considered. M-Pesa began 
 Read the M-Pesa story →
 These ideas draw on Edith Penrose’s work on the growth of firms, Joseph Schumpeter’s on innovation and Gabriel Szulanski’s on knowledge that resists transfer.
 Research agenda
-### Six questions with commercial consequences
+### Seven questions with commercial consequences
 Where should businesses invest? What gives them pricing power? How will customers make decisions in the future?
 01
 #### How do businesses recognise and develop commercially valuable opportunities others overlook?
@@ -161,7 +179,7 @@ The psychology of price
 Pricing power is one of the clearest financial returns on brand, in business and consumer markets alike.
 Published: The option nobody chooses
 03
-#### What happens to the value of brand when machines help people make decisions?
+#### What happens to the value of brand when AI helps people make decisions?
 The future of brand
 If assistants and agents help people choose, a trusted name could count for less, or for more.
 Published: The cooling of choice
@@ -179,6 +197,10 @@ Published: Designed to repay loans, used to move money
 #### When does doing something set apart produce a competitive advantage?
 The economics of originality
 Distinctiveness costs money and takes nerve. Boards want to know when it pays.
+07
+#### Where do customers welcome AI in a brand, and where does it cost trust?
+The cost of shortcuts
+Efficiency gains are easy to measure. The trust they spend is harder to see, and slower to come back.
 Want to follow one of these? Get new findings by email
 ### Where will your next advantage come from?
 Your brand may have commercial value beyond the markets you serve and the products you sell today. We help businesses discover where that value lies and develop the strategy to realise it.
@@ -255,7 +277,8 @@ Where growth could come from, what it could be worth and how to go after it.
 - Growth opportunity assessment
 Ask about growth strategy
 #### Emerging intelligence
-How AI is changing what customers do, what competitors can do and what brands could offer.
+How AI changes what customers expect, what competitors can do cheaply and what your brand needs to direct.
+- Customer acceptance of AI
 - Customer expectations
 - Brand value
 - Competitive strategy
@@ -377,8 +400,8 @@ How we work
 The strategists developing your strategy do the investigation themselves. Their recommendations are informed by first‑hand knowledge of your business and its customers.
 #### Independent by design
 We’re free to pursue the best commercial opportunities for your business. Our recommendations aren’t tied to selling media, production or technology.
-#### More time for ingenuity
-We use AI and our own technology to investigate more extensively, experiment earlier and spend more time developing ideas worth pursuing.
+#### Sharper with every round
+Our strategists and our AI work from the same questions and the same evidence, and each makes the other sharper. We stay accountable for what we recommend.
 Working with us
 ### As involved as the decision needs us to be
 We can see a repositioning all the way to launch or give you a fresh opinion before a big decision, and we get a great deal done without taking months of your time.
