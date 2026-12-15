@@ -128,12 +128,6 @@ Interpretation
 #### What we think it means
 Cheap intelligence gives smaller companies analysis they could never afford, and puts pressure on advantages that established businesses took for granted.
 Businesses with similar data and tools still make very different decisions about where to compete. We believe brand will increasingly decide what those decisions are worth: the credibility to enter a new market, preference for an unfamiliar offer, a price competitors can’t charge.
-The test
-#### What would prove us wrong
-- Performance turns out to depend mostly on scale, proprietary data and investment, with ingenuity adding little.
-- AI makes original commercial ideas easy to generate and copy.
-- Buying moves to AI assistants acting for people, and brand preference and pricing power weaken.
-We’ll publish what we find, including evidence against us.
 What stays scarce
 ### Where competitive advantage moves
 We call it ingenuity: spotting commercial opportunities and finding imaginative ways to realise them. We want brand to be a source of it.

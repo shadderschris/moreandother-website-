@@ -24,7 +24,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [The Growth Prospectus](https://www.moreandother.com/expertise/#p-growth): Identify and evaluate future sources of revenue, and establish which deserve investment. "Where will our next revenue come from, and where should we focus?" For CEOs, strategy and commercial directors.
 
 ## Pages
-- [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what would prove us wrong
+- [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what it means for brands
 - [Expertise](https://www.moreandother.com/expertise/): the five disciplines, the four products and answers to common questions
 - [Approach](https://www.moreandother.com/approach/): who we work with, how an engagement runs and how long it takes; with answers to common questions
 - [Our Story](https://www.moreandother.com/our-story/): the name, the ideas of Edith Penrose and Joseph Schumpeter, and the founder, Chris Shadrick
