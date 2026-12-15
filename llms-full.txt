@@ -176,7 +176,7 @@ The origins of desire
 The biggest opportunities are often for things customers didn’t know they wanted.
 Published: Designed to repay loans, used to move money
 06
-#### When does doing something genuinely different produce a competitive advantage?
+#### When does doing something set apart produce a competitive advantage?
 The economics of originality
 Distinctiveness costs money and takes nerve. Boards want to know when it pays.
 Want to follow one of these? Get new findings by email
@@ -268,22 +268,24 @@ Useful when you want to know exactly what you’ll get. Bigger pieces of work co
 Brand Advantage: Brand Advantage is our proprietary brand and competitive intelligence platform, supporting the studio’s strategic investigations. The Brand Advantage Review combines it with strategist-led investigation and interpretation to identify where your brand could strengthen its competitive position. Discover Brand Advantage: https://brandadvantage.moreandother.com
 01
 #### Brand Advantage Review
+Assess your brand’s competitive position, where it is vulnerable and where it could build a greater advantage.
 Brand strategy with behavioural science
-“Why do customers choose us, and what would make them choose us more often and pay more?”
+“Where does our brand hold an advantage, and where are we exposed?”
 For
 CMOs and brand directors
 Worth doing when
 Products in the category look increasingly alike
 You leave with
-A position to commit to, chosen to build preference and support a price premium
+A clear view of your competitive position, and the moves that would strengthen it first
 How it runs
 - How distinctive you are next to competitors, from what they show in public and what customers tell us
-- Positioning options tested against real choices
-- A position to take, the proof behind it and a brief for the creative work
-One brand, measured against its main competitors. Customer research can be added where it helps.
+- The differences worth building on, the vulnerabilities to close and the evidence still missing
+- Recommendations in order of priority, with the next step for each
+Your brand against its main competitors. Customer research can be added where it helps, and a full repositioning runs as its own project.
 Ask about the Brand Advantage Review
 02
-#### Customer Decision Diagnostic
+#### The Buying Decision
+Investigate why customers choose you, go elsewhere or stay, and what you could change to improve commercial performance.
 Behavioural science with growth strategy
 “Where do customers hesitate, drop out or choose someone else, and why?”
 For
@@ -291,45 +293,47 @@ CMOs, growth and product leaders
 Worth doing when
 Conversion or retention has stalled
 You leave with
-A short list of changes to win and keep more customers, with a way to test each one
+What drives and blocks one buying decision, and the changes worth making first, each with a way to test it
 How it runs
 - Your conversion or retention data, with interviews or observation where they’re needed
 - What sways the choice and where, keeping what people do apart from what they say
 - The changes worth making first, and a plan to test each one
-One customer decision, from first consideration to repeat purchase.
-Ask about the Customer Decision Diagnostic
+One decision, such as getting on the shortlist, converting, switching or renewing.
+Ask about The Buying Decision
 03
-#### New Proposition Development
+#### Proof of Demand
+Develop a new commercial proposition and establish whether demand justifies further investment.
 Proposition innovation with brand strategy
-“What could we sell next, and would people pay for it?”
+“Is this new idea worth backing, and what needs to change before we invest?”
 For
 CEOs and innovation directors
 Worth doing when
-Core products are maturing
+A new product or segment is on the table and you want evidence before committing to it
 You leave with
-A clear decision to invest, change or stop before major spend
+A defined proposition, the evidence of demand behind it and a recommendation to proceed, refine or stop
 How it runs
-- Ideas drawn from unmet needs and things you’re already good at
-- The strongest ideas worked up, including how they would make money
-- Tested with customers, with the case for investing
-One opportunity area, from discovery to investment case.
-Ask about New Proposition Development
+- The proposition shaped around a real customer need, including how it would make money
+- Demand tested through what people do, such as signing up, pre-ordering or agreeing a pilot, alongside what they say
+- Our recommendation, with the evidence and the assumptions still open
+A single proposition, taken from idea to an investment decision.
+Ask about Proof of Demand
 04
-#### Growth Priorities Review
+#### The Growth Prospectus
+Identify and evaluate future sources of revenue, and establish which deserve investment.
 Growth strategy with proposition innovation
 “Where will our next revenue come from, and where should we focus?”
 For
 CEOs, strategy and commercial directors
 Worth doing when
-Growth in the core has slowed
+Investors expect the next phase of growth, and there are several ways to get there
 You leave with
-A ranked plan for where to put money and people, and the evidence behind it
+Opportunities in order of priority, with the commercial reasoning and risks behind each
 How it runs
-- Where demand is, and who else is going after it
-- Opportunities sized as scenarios, with the assumptions shown
-- A plan in order of priority, with what each route would cost
-Your current markets and the ones next to them.
-Ask about the Growth Priorities Review
+- Where demand is moving, and who else is going after it
+- Each opportunity weighed on its commercial potential and on what your brand and capabilities give you the right to win, with estimates clearly labelled
+- Priorities for investment, and the ideas to prove next, which is where Proof of Demand picks up
+Your current markets, the ones next to them and new uses for what you already have.
+Ask about The Growth Prospectus
 Questions
 ### Questions about our expertise
 #### What does a strategy studio like More & Other do?
@@ -626,7 +630,7 @@ Vodafone, “How M-Pesa was created”, March 2017.
 Tavneet Suri and William Jack, “The long-run poverty and gender impacts of mobile money”, Science, 8 December 2016.
 ### Is something like this happening in your market?
 Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
-Get in Touch New Proposition Development
+Get in Touch Proof of Demand
 
 ---
 
@@ -753,7 +757,7 @@ Shane Frederick, Leonard Lee and Ernest Baskin, “The Limits of Attraction”, 
 Joel Huber, John W. Payne and Christopher P. Puto, “Let’s Be Honest About the Attraction Effect”, Journal of Marketing Research, 2014.
 ### Are your options doing the work you think they are?
 Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
-Get in Touch The Customer Decision Diagnostic
+Get in Touch The Buying Decision
 
 ---
 
