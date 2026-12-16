@@ -1836,3 +1836,7 @@ header.ph.has-art:not([data-fam]):not(:has(.phseq)){padding-bottom:52px!importan
 @media (min-width:901px){.dir-g{grid-template-columns:repeat(3,minmax(0,1fr))}.dir-amp h3{max-width:24ch}}
 @media (max-width:900px){.dir-c2{border-bottom:0}}
 .prod .pbody .pdesc{font-size:17px;line-height:1.5;margin:0 0 16px;max-width:46ch;color:var(--ink);text-wrap:pretty}
+/* 404: the board with its persimmon piece missing */
+header.ph.nf .ctas{margin-top:clamp(24px,2.6vw,34px)}
+header.ph.nf .nfo{fill:none;stroke:#E8613A;stroke-width:1.6px;vector-effect:non-scaling-stroke;stroke-dasharray:5 5;stroke-linejoin:round}
+@media (max-width:700px){header.ph.nf .ctas{flex-direction:column;align-items:flex-start;gap:14px}}
