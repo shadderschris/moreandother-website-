@@ -1847,3 +1847,4 @@ main .starts li a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;al
 main .starts li a:hover,main .starts li a:focus-visible{text-decoration:none;padding-left:12px}
 .starts a:hover::after,.starts a:focus-visible::after{opacity:1}
 .starts .cn{font-size:13px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+.starts-go{margin-top:clamp(28px,3.5vw,44px)}
