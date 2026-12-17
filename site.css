@@ -1840,3 +1840,10 @@ header.ph.has-art:not([data-fam]):not(:has(.phseq)){padding-bottom:52px!importan
 header.ph.nf .ctas{margin-top:clamp(24px,2.6vw,34px)}
 header.ph.nf .nfo{fill:none;stroke:#E8613A;stroke-width:1.6px;vector-effect:non-scaling-stroke;stroke-dasharray:5 5;stroke-linejoin:round}
 @media (max-width:700px){header.ph.nf .ctas{flex-direction:column;align-items:flex-start;gap:14px}}
+/* Home: where we start */
+.starts{max-width:880px}
+main .starts li a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;padding:18px 4px 18px 0;min-height:56px;border-bottom:1px solid var(--line);font-size:clamp(18px,1.6vw,22px);font-weight:500;line-height:1.3;color:inherit;text-decoration:none!important;transition:padding .4s cubic-bezier(.2,.9,.1,1)}
+.starts a::after{content:'→';opacity:.45;transition:opacity .3s}
+main .starts li a:hover,main .starts li a:focus-visible{text-decoration:none;padding-left:12px}
+.starts a:hover::after,.starts a:focus-visible::after{opacity:1}
+.starts .cn{font-size:13px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
