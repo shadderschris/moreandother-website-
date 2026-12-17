@@ -47,7 +47,7 @@ function board(svg,ground,opt){
 }
 
 const DISC={brand:'#1D2CC4',behaviour:'#F0A7A1',innovation:'#F2B233',growth:'#CDB89A',intelligence:'#2F5D50'};
-const OPP=[['brand','behaviour'],['brand','innovation'],['brand','behaviour'],['behaviour','growth'],['brand','growth'],['innovation','behaviour'],['growth','innovation'],['intelligence','brand']];
+const OPP=[['behaviour','growth'],['brand','behaviour'],['behaviour','brand'],['brand','innovation'],['brand','behaviour'],['intelligence','brand'],['growth','innovation'],['innovation','behaviour'],['brand','growth']];
 const code=(a,b,p)=>[p||'#FFFFFF',DISC[a]||a,'#E8613A',DISC[b]||b];
 function mini(cols,t,gap){const st=state(t===undefined?1:t);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;st.flat().forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});const w=x1-x0,h=y1-y0,s=Math.max(w,h),pd=s*.06;
  return `<svg class="cmini" viewBox="${(x0-pd).toFixed(3)} ${(y0-pd).toFixed(3)} ${(w+2*pd).toFixed(3)} ${(h+2*pd).toFixed(3)}" style="aspect-ratio:${((w+2*pd)/(h+2*pd)).toFixed(3)}" aria-hidden="true">`+st.map((Q,i)=>`<polygon points="${Q.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' ')}" fill="${cols[i]}" stroke="${gap||'#EFE6D6'}" stroke-width="${(s*0.035).toFixed(3)}" stroke-linejoin="round"/>`).join('')+'</svg>'}
@@ -127,8 +127,8 @@ const am=document.querySelector('.answer .am');
 if(am){const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','amc');sv.setAttribute('viewBox','-.9 -.9 1.8 1.8');sv.setAttribute('aria-hidden','true');am.appendChild(sv);
  const b=board(sv,'white',{t:0,flat:1,cols:['#FFFFFF','#1D2CC4','#E8613A','#F2B233']});
  document.querySelectorAll('#chips button').forEach((btn,i)=>{const c=OPP[i]||['brand','behaviour'];
-  btn.insertAdjacentHTML('afterbegin','<span class="chm">'+mini(code(c[0],c[1],'#19172A'),.6+.4*i/7,'#F6F1E7')+'</span>');
-  btn.addEventListener('click',()=>{b.recolor(code(c[0],c[1]));b.to((i+1)/8,1000)})});
+  btn.insertAdjacentHTML('afterbegin','<span class="chm">'+mini(code(c[0],c[1],'#19172A'),.6+.4*i/8,'#F6F1E7')+'</span>');
+  btn.addEventListener('click',()=>{b.recolor(code(c[0],c[1]));b.to((i+1)/9,1000)})});
 }
 
 document.querySelectorAll('.dl').forEach(li=>{const c=li.style.getPropertyValue('--c').trim();const sw=li.querySelector('.dlh .sw');if(c&&sw)sw.outerHTML='<span class="dmk">'+mini([c,c,c,c],1,'#F6F1E7')+'</span>'});
