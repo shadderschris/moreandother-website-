@@ -967,3 +967,9 @@ html{overflow-x:clip}
 .cut .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
 .cut.whole .base{opacity:1}
 .cut.whole .cp{opacity:0;transition:opacity .4s ease .4s}
+
+/* fallbacks: without the script, or in browsers missing newer CSS, every photo shows whole and layouts hold */
+html:not(.cutjs) .cut .base{opacity:1;transition:none}
+html:not(.cutjs) .cut .cp,html:not(.cutjs) .cut .seam{opacity:0}
+@supports not (grid-template-rows:subgrid){.pd{grid-template-rows:auto auto 1fr}}
+@supports not (overflow:clip){html{overflow-x:hidden}}

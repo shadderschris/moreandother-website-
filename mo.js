@@ -119,6 +119,7 @@ if(sit){var bs=[].slice.call(sit.querySelectorAll('.sit-b')),r=sit.querySelector
  place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)}
 /* scroll-linked motion: photo pieces settle together, economists meet in the middle */
 if(RM){[].forEach.call(document.querySelectorAll('.cut'),function(c){c.classList.add('whole')});return}
+document.documentElement.classList.add('cutjs');
 var cuts=[].slice.call(document.querySelectorAll('.cut')),meet=document.getElementById('meet');
 function frame(){var vh=innerHeight;
  cuts.forEach(function(c){if(c._done)return;var b=c.getBoundingClientRect();if(b.top>vh+50)return;var p=(vh-b.top)/Math.min(vh*.45,b.height*.8+1);if(b.bottom<=vh||b.top<vh*.3)p=1;p=p<0?0:p>1?1:p;var g=Math.min(c._g==null?1:c._g,.06*(1-(p*p*(3-2*p))));c._g=g;c.style.setProperty('--gap',g.toFixed(4));if(g<=0.0005){c._done=1;c.style.setProperty('--gap','0');c.classList.add('whole')}});
