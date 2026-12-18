@@ -121,8 +121,60 @@ if(sit){var bs=[].slice.call(sit.querySelectorAll('.sit-b')),r=sit.querySelector
 if(RM)return;
 var cuts=[].slice.call(document.querySelectorAll('.cut')),meet=document.getElementById('meet');
 function frame(){var vh=innerHeight;
- cuts.forEach(function(c){var b=c.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)return;var d=(b.top+b.height/2-vh/2)/vh;c.style.setProperty('--gap',Math.max(0,Math.min(.03,(Math.abs(d)-.12)*.06)).toFixed(4))});
+ cuts.forEach(function(c){var b=c.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)return;var d=(b.top+b.height/2-vh/2)/vh;c.style.setProperty('--gap',Math.max(0,Math.min(.06,(Math.abs(d)-.1)*.11)).toFixed(4))});
  if(meet){var b=meet.getBoundingClientRect();if(b.bottom>0&&b.top<vh){var p=Math.max(0,Math.min(1,(b.top-vh*.35)/(vh*.5)));meet.style.setProperty('--m',(p*56).toFixed(1))}}
 }
 var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){frame();ticking=false})}},{passive:true});addEventListener('resize',frame);frame();
+})();
+
+/* round 3: scroll scenes. The four pieces fold, assemble and light up as the reader moves through a page */
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var h=Math.sqrt(3)/2,s=Math.pow(3,.25)/2,A=[0,0],B=[1,0],C=[.5,h],D=[.25,h/2],E=[.75,h/2];
+var fx=.75-Math.sqrt(s*s-(h/2)*(h/2)),F=[fx,0],G=[fx+.5,0];
+function foot(P,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,t=(P[0]-a[0])*ux+(P[1]-a[1])*uy;return [a[0]+t*ux,a[1]+t*uy]}
+var M=foot(D,E,F),N=foot(G,E,F),P=[[A,F,M,D],[D,M,E,C],[F,G,N],[G,B,E,N]];
+function rot(p,c,a){var co=Math.cos(a),si=Math.sin(a),x=p[0]-c[0],y=p[1]-c[1];return [c[0]+co*x-si*y,c[1]+si*x+co*y]}
+var PHI=-Math.atan2(0.618-0.185,0.962-0.467);
+function cen(ps){var a=0,X=0,Y=0;ps.forEach(function(Q){for(var i=0;i<Q.length;i++){var p=Q[i],q=Q[(i+1)%Q.length],c=p[0]*q[1]-q[0]*p[1];a+=c;X+=(p[0]+q[0])*c;Y+=(p[1]+q[1])*c}});return [X/(3*a),Y/(3*a)]}
+function state(t){var a=Math.PI*t,q1=P[0].map(function(p){return rot(p,D,-a)}),q4=P[3].map(function(p){return rot(p,E,a)}),G2=rot(G,E,a),q3=P[2].map(function(p){return rot(rot(p,E,a),G2,a)});
+ var ps=[q1,P[1].map(function(p){return p.slice()}),q3,q4],c=cen(ps),phi=PHI*t;return ps.map(function(Q){return Q.map(function(p){var r=rot(p,c,phi);return [r[0]-c[0],-(r[1]-c[1])]})})}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function clamp(x){return x<0?0:x>1?1:x}
+/* draw: t is the fold (1 square, 0 triangle); spread pushes pieces apart from the centre */
+function drawer(svg){svg.setAttribute('viewBox','-0.62 -0.66 1.24 1.24');var polys=$$('polygon',svg);
+ return function(t,spread){var st=state(t);spread=spread||0;polys.forEach(function(p,i){var Q=st[i],cx=0,cy=0;Q.forEach(function(q){cx+=q[0];cy+=q[1]});cx/=Q.length;cy/=Q.length;
+  var L=Math.hypot(cx,cy)||1,ox=cx/L*spread,oy=cy/L*spread,r=spread*(i%2?1.1:-.9);
+  p.setAttribute('points',Q.map(function(q){var x=q[0]-cx,y=q[1]-cy,co=Math.cos(r),si=Math.sin(r);return (cx+ox+co*x-si*y).toFixed(4)+','+(cy+oy+si*x+co*y).toFixed(4)}).join(' '))})}}
+
+var jobs=[];
+/* home: More & Other. Square for More, triangle for Other */
+$$('.scene[data-scene]').forEach(function(sc){var svg=sc.querySelector('svg.fx'),draw=drawer(svg);
+ if(RM){sc.classList.add('static');sc.removeAttribute('data-step');draw(1);return}
+ sc.setAttribute('data-step','0');
+ jobs.push(function(vh){var b=sc.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;var p=clamp(-b.top/(b.height-vh));
+  var t=1-ease(clamp((p-.3)/.4));draw(t,0);sc.setAttribute('data-step',p<.5?'0':'1')})});
+/* How We Work and Our Story: pieces start apart and come together as the list is read */
+$$('svg.fx[data-fold="map"]').forEach(function(svg){var draw=drawer(svg),wrap=svg.closest('.mp,.sty'),list=wrap&&wrap.querySelector('.mp-l,.sty-l');
+ if(!list)return;if(RM){draw(1,0);return}draw(0,.18);
+ var steps=$$('.mp-s',list),ticks=$$('.mp-t li',wrap);if(steps.length)wrap.classList.add('js');
+ jobs.push(function(vh){var b=list.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;var p=clamp((vh*.55-b.top)/(b.height-vh*.35));
+  var e=ease(p);draw(clamp(e*1.15),.18*(1-clamp(e*1.25)));
+  if(steps.length){var on=0;steps.forEach(function(s,i){if(s.getBoundingClientRect().top<vh*.55)on=i});steps.forEach(function(s,i){s.classList.toggle('on',i===on)});ticks.forEach(function(t,i){t.classList.toggle('on',i<=on)})}})});
+/* What We Do: the mark lights the piece for the service being read */
+var svM=document.getElementById('svM');
+if(svM){var arts=$$('.sv2'),links=$$('.sv2-i a');
+ jobs.push(function(vh){var on=null;arts.forEach(function(a){if(a.getBoundingClientRect().top<vh*.5)on=a.dataset.k});if(!on&&arts[0])on=arts[0].dataset.k;
+  if(svM.getAttribute('data-on')!==on){svM.setAttribute('data-on',on);links.forEach(function(l){l.classList.toggle('on',l.dataset.k===on)})}})}
+/* Defined products: the three documents fan out from a stack */
+$$('[data-fan]').forEach(function(row){if(RM)return;
+ jobs.push(function(vh){if(innerWidth<=1000){row.style.setProperty('--p',1);return}var b=row.getBoundingClientRect();var p=clamp((vh*.95-b.top)/(vh*.55));row.style.setProperty('--p',ease(p).toFixed(3))})});
+/* the brief rewrites itself once it's in view; the button switches back and forth */
+$$('.bw').forEach(function(bw){var btn=bw.querySelector('.bw-b'),done=false;
+ function set(on){bw.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');$$('.bw-o',bw).forEach(function(x){x.setAttribute('aria-hidden',on?'true':'false')});$$('.bw-n',bw).forEach(function(x){x.setAttribute('aria-hidden',on?'false':'true')})}
+ set(false);btn.addEventListener('click',function(){done=true;set(!bw.classList.contains('on'))});
+ if(!RM&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!done){done=true;setTimeout(function(){set(true)},1400);io.disconnect()}},{threshold:.6});io.observe(bw.querySelector('.bw-list'))}});
+
+function run(){var vh=innerHeight;jobs.forEach(function(j){j(vh)})}
+var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){run();tk=false})}},{passive:true});addEventListener('resize',run);run();
 })();
