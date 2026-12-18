@@ -959,3 +959,11 @@ html{overflow-x:clip}
 .st-h2 h1{font-size:var(--t-hero);line-height:.98;letter-spacing:-.035em;max-width:13em}
 .st-h2 .lede{color:var(--bone);margin-top:var(--s-4)}
 .sty-l{padding-top:var(--s-3)}.sty-l .sc:first-child{padding-top:var(--s-4)}
+/* once a photo has come together the seams disappear and it reads as one picture */
+.cut .seam{transition:opacity .6s ease .15s}
+.cut.whole .seam{opacity:0}
+.cut.whole .cp{will-change:auto}
+.cut .cp img{transform:scale(1.002)}
+.cut .base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
+.cut.whole .base{opacity:1}
+.cut.whole .cp{opacity:0;transition:opacity .4s ease .4s}

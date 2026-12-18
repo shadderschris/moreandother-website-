@@ -2,7 +2,7 @@
 
 > More & Other is an independent brand strategy studio founded to make brand a source of commercial invention. Your brand has unfinished business. Legal entity: More & Other Studio Ltd. Founder: Chris Shadrick.
 
-The studio specialises in the commercial potential of brand equity: how a brand's position affects which business customers choose, what they will pay and what else they would trust it to offer. Clients commission four kinds of work: a stronger competitive position, a more valuable customer proposition, new sources of growth, and a successful route to market. Each ends in a recommendation and a plan to act on it. The method behind the work is the Advantage Map, which runs from competitive assets and customer value, through earning power and expansion potential, to exposure and constraints and an equity investment decision. Options are judged on choice, price and permission. The method is still being developed.
+The studio specialises in the commercial potential of brand equity: how a brand's position affects which business customers choose, what they will pay and what else they would trust it to offer. Clients commission four kinds of work: a stronger competitive position, a more valuable customer proposition, new sources of growth, and a stronger route to market. Each ends in a recommendation and a plan to act on it. The method behind the work is the Advantage Map, which runs from competitive assets and customer value, through earning power and expansion potential, to exposure and constraints and an equity investment decision. Options are judged on choice, price and permission. The method is still being developed.
 
 The name: "More" means making a business more desirable and less interchangeable; "Other" means creating opportunities the product alone couldn't. The thinking draws on the economists Edward Chamberlin, Edith Penrose and Joseph Schumpeter.
 
@@ -20,7 +20,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [A stronger competitive position](https://www.moreandother.com/what-we-do/#position): brand strategy and positioning, value proposition, competitive evidence, messaging, creative direction, leadership alignment
 - [A more valuable customer proposition](https://www.moreandother.com/what-we-do/#proposition): customer investigation, revised proposition, offer, pricing and experience recommendations, validation, test programme
 - [New sources of growth](https://www.moreandother.com/what-we-do/#growth): opportunities, developed concepts, demand evidence, indicative economics, investment recommendation
-- [A successful route to market](https://www.moreandother.com/what-we-do/#market): market and audience priorities, commercial narrative, launch strategy, creative briefs, involvement through implementation
+- [A stronger route to market](https://www.moreandother.com/what-we-do/#market): market and audience priorities, commercial narrative, launch strategy, creative briefs, involvement through implementation
 
 ## Defined products
 - [Brand Advantage Review](https://www.moreandother.com/what-we-do/#review): a second opinion on the competitive strength of a brand and where it could take the business, with priorities for action

@@ -118,10 +118,10 @@ if(sit){var bs=[].slice.call(sit.querySelectorAll('.sit-b')),r=sit.querySelector
   b.addEventListener('keydown',function(e){var j=e.key==='ArrowDown'||e.key==='ArrowRight'?i+1:e.key==='ArrowUp'||e.key==='ArrowLeft'?i-1:null;if(j===null)return;e.preventDefault();var n=bs[(j+bs.length)%bs.length];n.focus();pick(n,true)})});
  place();mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place)}
 /* scroll-linked motion: photo pieces settle together, economists meet in the middle */
-if(RM)return;
+if(RM){[].forEach.call(document.querySelectorAll('.cut'),function(c){c.classList.add('whole')});return}
 var cuts=[].slice.call(document.querySelectorAll('.cut')),meet=document.getElementById('meet');
 function frame(){var vh=innerHeight;
- cuts.forEach(function(c){if(c._done)return;var b=c.getBoundingClientRect();if(b.top>vh+50)return;var p=(vh-b.top)/(vh*.6);p=p<0?0:p>1?1:p;var g=Math.min(c._g==null?1:c._g,.06*(1-(p*p*(3-2*p))));c._g=g;c.style.setProperty('--gap',g.toFixed(4));if(g<=0.0005){c._done=1;c.style.setProperty('--gap','0')}});
+ cuts.forEach(function(c){if(c._done)return;var b=c.getBoundingClientRect();if(b.top>vh+50)return;var p=(vh-b.top)/Math.min(vh*.45,b.height*.8+1);if(b.bottom<=vh||b.top<vh*.3)p=1;p=p<0?0:p>1?1:p;var g=Math.min(c._g==null?1:c._g,.06*(1-(p*p*(3-2*p))));c._g=g;c.style.setProperty('--gap',g.toFixed(4));if(g<=0.0005){c._done=1;c.style.setProperty('--gap','0');c.classList.add('whole')}});
  if(meet){var b=meet.getBoundingClientRect();if(b.bottom>0&&b.top<vh){var p=Math.max(0,Math.min(1,(b.top-vh*.35)/(vh*.5)));meet.style.setProperty('--m',(p*56).toFixed(1))}}
 }
 var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){frame();ticking=false})}},{passive:true});addEventListener('resize',frame);frame();
