@@ -9,12 +9,12 @@
     },
     {
       "source": "/expertise.html",
-      "destination": "/expertise/",
+      "destination": "/what-we-do/",
       "permanent": true
     },
     {
       "source": "/approach.html",
-      "destination": "/approach/",
+      "destination": "/how-we-work/",
       "permanent": true
     },
     {
@@ -70,6 +70,26 @@
     {
       "source": "/story/",
       "destination": "/our-story/",
+      "permanent": true
+    },
+    {
+      "source": "/expertise",
+      "destination": "/what-we-do/",
+      "permanent": true
+    },
+    {
+      "source": "/expertise/",
+      "destination": "/what-we-do/",
+      "permanent": true
+    },
+    {
+      "source": "/approach",
+      "destination": "/how-we-work/",
+      "permanent": true
+    },
+    {
+      "source": "/approach/",
+      "destination": "/how-we-work/",
       "permanent": true
     }
   ],

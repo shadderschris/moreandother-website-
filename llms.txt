@@ -1,42 +1,46 @@
 # More & Other
 
-> More & Other is an independent brand strategy studio founded to make brand a source of commercial invention. Strategy for the intelligence age. Your brand has unfinished business. Legal entity: More & Other Studio Ltd. Founder: Chris Shadrick.
+> More & Other is an independent brand strategy studio founded to make brand a source of commercial invention. Your brand has unfinished business. Legal entity: More & Other Studio Ltd. Founder: Chris Shadrick.
 
-More & Other combines five disciplines around the commercial question a business faces: brand and competitive strategy, behavioural science and customer strategy, business and proposition innovation, growth and market strategy, and emerging intelligence (how AI is changing what customers do, what competitors can do and what brands could offer). The studio is independent, so its recommendations aren't tied to selling media, production or technology. The strategists who develop the strategy do the investigation themselves.
+The studio specialises in the commercial potential of brand equity: how a brand's position affects which business customers choose, what they will pay and what else they would trust it to offer. Clients commission four kinds of work: a stronger competitive position, a more valuable customer proposition, new sources of growth, and a successful route to market. Each ends in a recommendation and a plan to act on it. The method behind the work is the Advantage Map, which runs from competitive assets and customer value, through earning power and expansion potential, to exposure and constraints and an equity investment decision. Options are judged on choice, price and permission. The method is still being developed.
 
-The name: "More" stands for greater returns from the core business (customers who prefer a brand pay more, stay longer and forgive more); "Other" stands for new sources of revenue (what a trusted brand could carry that the business doesn't sell yet, checked for real demand before money is spent); "&" stands for the idea that what a business builds can be worth more than the products and markets that created it. It draws on the economists Edith Penrose and Joseph Schumpeter.
+The name: "More" means making a business more desirable and less interchangeable; "Other" means creating opportunities the product alone couldn't. The thinking draws on the economists Edward Chamberlin, Edith Penrose and Joseph Schumpeter.
 
 Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.txt)
 
 ## Key facts
 - Name: More & Other (also written More and Other)
 - Website: https://www.moreandother.com/
-- Type: independent brand strategy studio (brand, behavioural, innovation and growth strategy)
-- Founder: Chris Shadrick, fifteen years across brand, business, human behaviour and technology; guest lecturer on strategy at the Universities of Bath and Exeter; MBA, Birkbeck, University of London. Previous work for businesses including Unilever, Google, Hyundai, BP and Virgin Atlantic. LinkedIn: https://www.linkedin.com/in/chrisshadrick
-- Works with: founder-led and privately backed businesses, established organisations facing change, and marketing leaders who need to prove what the brand is worth
-- Engagements: from a day or two to a concentrated week, a few weeks, or until launch
+- Type: independent brand strategy studio
+- Founder: Chris Shadrick, fifteen years in brand strategy, seven in leadership roles; guest lecturer on strategy at the Universities of Bath and Exeter; MBA, Birkbeck, University of London. In previous agency roles, work for businesses including Unilever, Google, Hyundai, BP and Virgin Atlantic. LinkedIn: https://www.linkedin.com/in/chrisshadrick
+- Outside the core offer (delivered with specialist partners): identity design, advertising production, media buying, technology implementation
 - Contact: https://www.moreandother.com/contact/
 
-## Products
-- [Brand Premium Audit](https://www.moreandother.com/expertise/#p-brand): What customers will pay extra for, and how long that edge holds against competitors. "Where does our brand hold an advantage, and where are we exposed?" For CMOs and brand directors.
-- [Buying Decision Study](https://www.moreandother.com/expertise/#p-behaviour): Why people choose you, and what would change their mind. "Where do customers hesitate, drop out or choose someone else, and why?" For CMOs, growth and product leaders.
-- [Proposition Test](https://www.moreandother.com/expertise/#p-innovation): A new offer, tested for real demand before you invest. "Is this new idea worth backing, and what needs to change before we invest?" For CEOs and innovation directors.
-- [Growth Case](https://www.moreandother.com/expertise/#p-growth): Your growth options ranked, with the evidence and numbers a board needs to decide. "Where will our next revenue come from, and where should we focus?" For CEOs, strategy and commercial directors.
+## Commissions
+- [A stronger competitive position](https://www.moreandother.com/what-we-do/#position): brand strategy and positioning, value proposition, competitive evidence, messaging, creative direction, leadership alignment
+- [A more valuable customer proposition](https://www.moreandother.com/what-we-do/#proposition): customer investigation, revised proposition, offer, pricing and experience recommendations, validation, test programme
+- [New sources of growth](https://www.moreandother.com/what-we-do/#growth): opportunities, developed concepts, demand evidence, indicative economics, investment recommendation
+- [A successful route to market](https://www.moreandother.com/what-we-do/#market): market and audience priorities, commercial narrative, launch strategy, creative briefs, involvement through implementation
+
+## Defined products
+- [Brand Advantage Review](https://www.moreandother.com/what-we-do/#review): a second opinion on the competitive strength of a brand and where it could take the business, with priorities for action
+- [Positioning Futures](https://www.moreandother.com/what-we-do/#futures): alternative positions assessed for the commercial future each creates, ending in a recommendation
+- [Proof of Demand](https://www.moreandother.com/what-we-do/#demand): a new proposition developed and tested with customers, with a recommendation on whether and how to take it to market
 
 ## Pages
-- [Perspective](https://www.moreandother.com/perspective/): our belief and the hypothesis that as the cost of intelligence falls, the value of ingenuity rises, with sourced evidence and what it means for brands
-- [Expertise](https://www.moreandother.com/expertise/): the five disciplines, the four products and answers to common questions
-- [Approach](https://www.moreandother.com/approach/): who we work with, how an engagement runs and how long it takes; with answers to common questions
-- [Our Story](https://www.moreandother.com/our-story/): the name, the ideas of Edith Penrose and Joseph Schumpeter, and the founder, Chris Shadrick
-- [Other Matters](https://www.moreandother.com/thinking/): an ongoing inquiry into business, brands, human behaviour and the changing nature of intelligence
+- [What We Do](https://www.moreandother.com/what-we-do/): the four commissions, the defined products and how work is scoped
+- [How We Work](https://www.moreandother.com/how-we-work/): the Advantage Map, the choice, price and permission criteria, and an illustrative sample report
+- [Perspective](https://www.moreandother.com/perspective/): why brand makes a business worth more than what it sells, the name, the founding hypothesis with sourced evidence, and the research agenda
+- [Our Story](https://www.moreandother.com/our-story/): why the studio exists, how it is built, and its founder
+- [Other Matters](https://www.moreandother.com/thinking/): research and ideas on brand, price and how people choose
 - [Contact](https://www.moreandother.com/contact/)
 
 ## Articles
-- [The cooling of choice: what 2027 could mean for pricing and brand](https://www.moreandother.com/thinking/the-cooling-of-choice/): AI agents, financial pressure, closer scrutiny and GLP-1 medicines could weaken the advantages businesses draw from the moment of purchase
+- [The cooling of choice](https://www.moreandother.com/thinking/the-cooling-of-choice/): what happens to pricing power, margin and brand preference when the conditions around a purchase stop working in the seller's favour
 - [When intelligence gets cheap, what becomes valuable?](https://www.moreandother.com/thinking/when-intelligence-gets-cheap/): model prices fell around a thousandfold in three years; what that means for brands and what stays scarce
-- [M-Pesa: designed to repay loans, used to move money](https://www.moreandother.com/thinking/m-pesa/): how a Kenyan pilot built to repay microfinance loans became a way to send money, and what it shows about new propositions
-- [The option nobody chooses](https://www.moreandother.com/thinking/the-option-nobody-chooses/): the decoy effect, what the research shows, where it stops working and what it means for pricing and brands
+- [Designed to repay loans, used to move money](https://www.moreandother.com/thinking/m-pesa/): how a Kenyan pilot built to repay microfinance loans became a way to send money
+- [The option nobody chooses](https://www.moreandother.com/thinking/the-option-nobody-chooses/): the decoy effect, what the research shows and where it stops working
 
 ## Optional
-- [Brand Advantage](https://brandadvantage.moreandother.com): a separate More & Other site about brand advantage
+- [Brand Advantage](https://brandadvantage.moreandother.com): the studio's brand and competitive intelligence platform, in beta
 - [Privacy](https://www.moreandother.com/privacy/), [Accessibility](https://www.moreandother.com/accessibility/)
