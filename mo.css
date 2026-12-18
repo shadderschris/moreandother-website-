@@ -1013,3 +1013,5 @@ html.mojs .curve.drawn path{stroke-dashoffset:0}html.mojs .curve.drawn text{opac
 .scarce li:nth-child(1){--c:var(--saf)}.scarce li:nth-child(2){--c:var(--per)}.scarce li:nth-child(3){--c:var(--ros)}
 .scarce h3{font-size:clamp(1.3rem,1rem + .9vw,1.7rem);line-height:1.2;font-weight:400}
 html:not(.mojs) .bw-o,html:not(.mojs) .bw-n{grid-area:auto;grid-column:2;opacity:1;transform:none}html:not(.mojs) .bw-n{color:var(--ink)}html:not(.mojs) .bw-b{display:none}
+/* Windows high contrast: keep buttons, fields and the colour pieces recognisable */
+@media (forced-colors:active){.btn,button,.bw-b{border:2px solid ButtonText!important}.ct2 input,.ct2 textarea,.ct2 select,input,textarea,select{border:1px solid CanvasText!important}.cpr .dot,.ec-mono{forced-color-adjust:none}.cut img{forced-color-adjust:none}}
