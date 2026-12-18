@@ -1012,3 +1012,4 @@ html.mojs .curve.drawn path{stroke-dashoffset:0}html.mojs .curve.drawn text{opac
 .scarce li{border-top:4px solid var(--c,var(--ink))!important;padding-top:var(--s-3)}
 .scarce li:nth-child(1){--c:var(--saf)}.scarce li:nth-child(2){--c:var(--per)}.scarce li:nth-child(3){--c:var(--ros)}
 .scarce h3{font-size:clamp(1.3rem,1rem + .9vw,1.7rem);line-height:1.2;font-weight:400}
+html:not(.mojs) .bw-o,html:not(.mojs) .bw-n{grid-area:auto;grid-column:2;opacity:1;transform:none}html:not(.mojs) .bw-n{color:var(--ink)}html:not(.mojs) .bw-b{display:none}
