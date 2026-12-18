@@ -893,3 +893,5 @@ main .fc-k,.rd .fc .fc-k{font-size:12.5px}
 @media (max-width:860px){.sty{grid-template-columns:1fr}.sty-a{display:none}.sty-l{padding-block:var(--s-4)}.ecq{flex-direction:column;gap:16px}}
 .pd-x{margin:14px 0 0}.mp-m{margin-bottom:var(--s-4)}
 .sty-st{width:100%}
+.hero .lede{font-size:clamp(1.02rem,.86rem + .55vw,1.3rem);max-width:none;text-wrap:pretty}
+@media (min-width:861px) and (max-width:1100px){.hero .c-8{grid-column:span 9}.hero .c-4{grid-column:span 3}}
