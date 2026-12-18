@@ -190,3 +190,7 @@ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimati
  if(RM||!('IntersectionObserver' in window)){[].forEach.call(cs,function(c){c.classList.add('drawn')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target)}})},{threshold:.35});
  [].forEach.call(cs,function(c){io.observe(c)})})();
+/* old links from the previous Expertise and Approach pages land on the matching section */
+(function(){var A={brand:'position',behaviour:'proposition',innovation:'growth',intelligence:'position','p-brand':'review','p-behaviour':'proposition','p-innovation':'demand','p-growth':'futures',questions:'h-faq',working:'together',process:'map',agencies:'together','brief-rewritten':'h-brief'};
+ var h=location.hash.slice(1);if(!h||document.getElementById(h)||!A[h])return;var t=document.getElementById(A[h]);if(!t)return;
+ history.replaceState(null,'','#'+A[h]);setTimeout(function(){t.scrollIntoView()},0)})();
