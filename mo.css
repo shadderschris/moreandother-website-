@@ -955,3 +955,7 @@ html{overflow-x:clip}
 @media (max-width:900px){.ct2-g{grid-template-columns:1fr}.ct2-f{padding-top:0}.ct2-m{width:84px}}
 @media (max-width:560px){.ct2-f{grid-template-columns:1fr}}
 .art-h .wrap{max-width:calc(42rem + 2*var(--gut))}.art-h h1{max-width:none}
+.st-h2{padding-block:clamp(56px,8vw,128px) clamp(56px,7vw,112px)}
+.st-h2 h1{font-size:var(--t-hero);line-height:.98;letter-spacing:-.035em;max-width:13em}
+.st-h2 .lede{color:var(--bone);margin-top:var(--s-4)}
+.sty-l{padding-top:var(--s-3)}.sty-l .sc:first-child{padding-top:var(--s-4)}
