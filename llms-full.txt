@@ -424,11 +424,17 @@ Mercedes-AMG Petronas F1
 Created a digital home for global fandom, connecting the team’s digital ecosystem, cultivating fan communities and making Mercedes a destination for Formula 1 culture beyond race day.
 87% increase in fan engagement
 Good ideas come from many places
-The thinkers we start from. Our own research, client work and experiments should add to them over time.
-Competitive strategyMichael Porter
-Buying behaviourByron Sharp, Jenni Romaniuk
-Judgement and decisionsDaniel Kahneman, Richard Thaler
-Knowledge that is hard to pass onMichael Polanyi, Gabriel Szulanski
+Competitive strategy
+Michael Porter
+Buying behaviour
+Byron Sharp
+Jenni Romaniuk
+Judgement and decisions
+Daniel Kahneman
+Richard Thaler
+Knowledge that is hard to pass on
+Michael Polanyi
+Gabriel Szulanski
 We want to spend our time on work that changes the fortunes of brands
 There’s enormous satisfaction in seeing something you helped discover become a commercially successful part of a business.
 Get in Touch
@@ -541,7 +547,11 @@ Link
 Ehrenberg-Bass Institute for Marketing Science, work on mental availability.
 Forrester figures are analyst forecasts. Kantar, Epsilon and Adobe figures are survey answers. The Cornell and Milkman studies observe actual purchases.
 Related work
-A more valuable customer proposition. The offer isn’t earning enough preference, conversion or pricing power.
+A more valuable customer proposition
+The offer isn’t earning enough preference, conversion or pricing power.
+How we help
+Read next
+When intelligence gets cheap, what becomes valuable?
 The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 More from Other Matters
@@ -597,7 +607,11 @@ McKinsey, “The state of AI”, August 2026.
 Paul A. David, “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox”, American Economic Review, 1990.
 MicroSave, Briefing Note 159, “Safaricom M-PESA pilot test”.
 Related work
-A stronger competitive position. Your business is hard to tell apart from competitors, you’re entering a new market, or you need to decide what to become known for.
+A stronger competitive position
+Your business is hard to tell apart from competitors, you’re entering a new market, or you need to decide what to become known for.
+How we help
+Read next
+The cooling of choice
 The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 More from Other Matters
@@ -652,7 +666,11 @@ MicroSave, Briefing Note 159, “Safaricom M-PESA pilot test”.
 Vodafone, “How M-Pesa was created”, March 2017.
 Tavneet Suri and William Jack, “The long-run poverty and gender impacts of mobile money”, Science, 8 December 2016.
 Related work
-New sources of growth. Leadership needs the next commercial opportunity, and the core business won’t supply it alone.
+New sources of growth
+Leadership needs the next commercial opportunity, and the core business won’t supply it alone.
+How we help
+Read next
+The cooling of choice
 The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 More from Other Matters
@@ -699,7 +717,11 @@ Dan Ariely, Predictably Irrational, HarperCollins, 2008.
 Shane Frederick, Leonard Lee and Ernest Baskin, “The Limits of Attraction”, Journal of Marketing Research, 2014.
 Joel Huber, John W. Payne and Christopher P. Puto, “Let’s Be Honest About the Attraction Effect”, Journal of Marketing Research, 2014.
 Related work
-A more valuable customer proposition. The offer isn’t earning enough preference, conversion or pricing power.
+A more valuable customer proposition
+The offer isn’t earning enough preference, conversion or pricing power.
+How we help
+Read next
+The cooling of choice
 The people you want involved when there’s a lot at stake and the answer isn’t obvious
 Get in Touch
 More from Other Matters
@@ -708,19 +730,14 @@ More from Other Matters
 
 Let’s Talk Business
 Tell us what the business is trying to achieve and the decision in front of you. A couple of lines is plenty.
-You writeA few lines on the business and the decision in front of you.
-We replyPersonally, from the people who would do the work.
-We talkTogether we explore it, share some first thoughts and work out where we could be most useful. No commitment on your part.
+We reply personally, from the people who would do the work. Then we talk it through, with no commitment on your part.
+Or email
+chris@moreandother.com
 Your name
 Email
 Company
 Closest toNot sure yetA stronger competitive positionA more valuable customer propositionNew sources of growthA successful route to marketBrand Advantage ReviewPositioning FuturesProof of Demand
 What’s on your mind
-We’ll use these details only to reply to you. Your message is delivered to us by Formspree, our form provider. See our
-privacy policy.
 Send enquiry
-You can also email
-chris@moreandother.com with a brief, a deck or a few half-formed thoughts.
-To see how we think first
-Read
-The cooling of choice in Other Matters, our look at what 2027 could mean for pricing and brand.
+We’ll use these details only to reply to you. Your message reaches us through Formspree, our form provider. See our
+privacy policy.

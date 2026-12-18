@@ -178,3 +178,7 @@ $$('.bw').forEach(function(bw){var btn=bw.querySelector('.bw-b'),done=false;
 function run(){var vh=innerHeight;jobs.forEach(function(j){j(vh)})}
 var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){run();tk=false})}},{passive:true});addEventListener('resize',run);run();
 })();
+/* the header never wraps: drop the Brand Advantage link, then switch to the menu, if the row runs out of room */
+(function(){var hd=document.getElementById('hd');if(!hd)return;var w=hd.querySelector('.wrap');
+ function fit(){hd.classList.remove('tight','tighter');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tighter')}
+ fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
