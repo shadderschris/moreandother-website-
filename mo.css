@@ -976,17 +976,20 @@ html:not(.cutjs) .cut .cp,html:not(.cutjs) .cut .seam{opacity:0}
 html:not(.mojs) .scene{height:auto}html:not(.mojs) .scene-s{position:static;height:auto;padding-block:var(--s-6)}
 html:not(.mojs) .scene .mo-s{grid-area:auto;opacity:1!important;transform:none!important;margin-bottom:var(--s-4)}
 html:not(.mojs) .scene .w{color:inherit!important}
-/* Perspective: where our name comes from */
-.nm2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--col-gap);align-items:start;margin-top:var(--s-5);padding-block:var(--s-5);border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
-.nm2-w{font-size:clamp(3rem,2rem + 4vw,5.5rem);line-height:1;letter-spacing:-.02em;margin:0}
-.nm2-d{font-size:1.2rem;line-height:1.45;margin-top:var(--s-3);max-width:24ch}
-.nm2-a{font-size:clamp(3rem,2rem + 4vw,5.5rem);line-height:1;color:var(--cob);margin:0}
+/* Perspective: where our name comes from. The two economists close in on the ampersand as you scroll */
+.nm3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(16px,2.4vw,40px);margin-top:var(--s-5);padding-block:var(--s-5);border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);overflow:hidden}
+.nm3 .e{display:flex;align-items:center;gap:clamp(16px,2vw,32px);transform:translateX(calc(var(--m,0)*var(--dir)*1px));transition:transform .1s linear}
+.nm3-l{--dir:-1;justify-content:flex-end;text-align:right}
+.nm3-r{--dir:1;justify-content:flex-start;text-align:left}
+.nm3 figure{margin:0;flex:none;text-align:center}
+.nm3 img{display:block;width:clamp(88px,9vw,128px);height:auto;aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
+.nm3 figcaption{font-size:.8rem;color:var(--ink-2);margin-top:8px;white-space:nowrap}
+.nm3-w{font-size:clamp(3rem,1.8rem + 3.6vw,5.25rem);line-height:1;letter-spacing:-.02em;margin:0}
+.nm3-d{font-size:1.1rem;line-height:1.45;margin:12px 0 0;max-width:25ch;text-wrap:balance}
+.nm3-l .nm3-d{margin-left:auto}
+.nm3-a{font-size:clamp(3rem,1.8rem + 3.6vw,5.25rem);line-height:1;color:var(--cob);margin:0;align-self:start}
 .nm2-r{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-3) var(--col-gap);margin-top:var(--s-5);align-items:baseline}
 .nm2-r h3{margin:0}.nm2-r p{margin:0;max-width:52ch;color:var(--ink-2)}
-@media (max-width:760px){.nm2{grid-template-columns:1fr;gap:var(--s-3)}.nm2-a{font-size:2.5rem}.nm2-r{grid-template-columns:1fr}}
-.nm2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;gap:0}
-.nm2-i{padding-right:var(--col-gap)}.nm2-i+.nm2-i{padding-left:calc(var(--col-gap) + 1.2em);padding-right:0;border-left:1px solid var(--rule-2)}
-.nm2-d{max-width:30ch}
-.nm2-a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:.15em 0;font-size:clamp(2.4rem,1.6rem + 2.4vw,3.8rem)}
-@media (max-width:760px){.nm2{grid-template-columns:1fr}.nm2-a{position:static;transform:none;padding:0}.nm2-i,.nm2-i+.nm2-i{padding:0;border:0}}
-@media (max-width:760px){.nm2-a{order:1}.nm2-i+.nm2-i{order:2}}
+@media (max-width:860px){.nm3{grid-template-columns:1fr;gap:var(--s-3)}.nm3 .e{transform:none}.nm3-l,.nm3-r{justify-content:flex-start;text-align:left}.nm3-l .nm3-d{margin-left:0}.nm3-r figure{order:-1}.nm3-a{font-size:2.6rem}.nm2-r{grid-template-columns:1fr}}
+@media (max-width:860px){.nm3 figure{width:88px}.nm3 figcaption{white-space:normal}}
+.nm3{align-items:start}.nm3 .e{align-items:flex-start}
