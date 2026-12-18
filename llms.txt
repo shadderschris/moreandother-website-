@@ -29,7 +29,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 
 ## Pages
 - [What We Do](https://www.moreandother.com/what-we-do/): the four commissions, the defined products and how work is scoped
-- [How We Work](https://www.moreandother.com/how-we-work/): the Advantage Map, the choice, price and permission criteria, and an illustrative sample report
+- [How We Work](https://www.moreandother.com/how-we-work/): the Advantage Map and the choice, price and permission criteria
 - [Perspective](https://www.moreandother.com/perspective/): why brand makes a business worth more than what it sells, the name, the founding hypothesis with sourced evidence, and the research agenda
 - [Our Story](https://www.moreandother.com/our-story/): why the studio exists, how it is built, and its founder
 - [Other Matters](https://www.moreandother.com/thinking/): research and ideas on brand, price and how people choose

@@ -895,3 +895,20 @@ main .fc-k,.rd .fc .fc-k{font-size:12.5px}
 .sty-st{width:100%}
 .hero .lede{font-size:clamp(1.02rem,.86rem + .55vw,1.3rem);max-width:none;text-wrap:pretty}
 @media (min-width:861px) and (max-width:1100px){.hero .c-8{grid-column:span 9}.hero .c-4{grid-column:span 3}}
+
+/* Defined products v2: three covers on one shared grid, so names, questions and lists line up */
+.pd-row{grid-template-rows:auto auto auto;row-gap:0}
+.pd{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-height:0;padding:0;gap:0;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.pd-c{position:relative;background:var(--pc);padding:clamp(24px,2.4vw,36px);min-height:clamp(220px,22vw,300px);display:flex;align-items:flex-end;overflow:hidden}
+.pd-review{--pc:var(--saf)}.pd-futures{--pc:var(--ros)}.pd-demand{--pc:var(--per)}
+.pd-g{position:absolute;right:-18%;top:-22%;width:78%;aspect-ratio:1;opacity:.9}
+.pd-g svg{width:100%;height:100%}
+.pd-g polygon.o{fill:rgba(25,23,42,.08)}
+.pd-g polygon:not(.o){fill:var(--ink)!important;opacity:.14}
+.pd h3{position:relative;font-size:clamp(1.7rem,1.1rem + 1.6vw,2.5rem);line-height:1.02;color:var(--ink);max-width:8em}
+.pd-q{margin:0;padding:clamp(22px,2.2vw,32px) clamp(24px,2.4vw,36px) 0;color:var(--cob);font-size:1.12rem;line-height:1.4;font-weight:500}
+.pd-l{list-style:none;padding:var(--s-3) clamp(24px,2.4vw,36px) clamp(26px,2.6vw,38px);margin:0;font-size:.98rem}
+.pd-l li{padding:9px 0;border-top:1px solid var(--rule)}
+.pd-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:var(--s-5);padding:var(--s-4) 0 0;border-top:1px solid rgba(239,230,214,.35)}
+.pd-act p{margin:0;font-size:var(--t-lede);line-height:1.4;color:var(--paper);max-width:30em}
+@media (max-width:1000px){.pd-row{grid-template-rows:none}.pd{grid-row:auto;grid-template-rows:auto}}
