@@ -973,3 +973,6 @@ html:not(.cutjs) .cut .base{opacity:1;transition:none}
 html:not(.cutjs) .cut .cp,html:not(.cutjs) .cut .seam{opacity:0}
 @supports not (grid-template-rows:subgrid){.pd{grid-template-rows:auto auto 1fr}}
 @supports not (overflow:clip){html{overflow-x:hidden}}
+html:not(.mojs) .scene{height:auto}html:not(.mojs) .scene-s{position:static;height:auto;padding-block:var(--s-6)}
+html:not(.mojs) .scene .mo-s{grid-area:auto;opacity:1!important;transform:none!important;margin-bottom:var(--s-4)}
+html:not(.mojs) .scene .w{color:inherit!important}
