@@ -992,3 +992,23 @@ html:not(.mojs) .scene .w{color:inherit!important}
 
 @media (max-width:760px){.nm3{grid-template-columns:1fr;row-gap:var(--s-2)}.nm3-l,.nm3-r{text-align:left}.nm3-l .nm3-d{margin-left:0}.nm3-a{font-size:2.6rem}.nm2-r{grid-template-columns:1fr}.econ3 .e{transform:none}.ec-pt{width:96px;height:96px}}
 .ec-mono{filter:none}
+/* Perspective design pass */
+.pp-hg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--col-gap);align-items:center}
+.pp-hi{margin:0}.pp-hi .cut{--cutbg:var(--cob)}
+.cpr{list-style:none;margin:var(--s-5) 0 0;padding:0;border-top:2px solid var(--ink)}
+.cpr li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr) minmax(0,4fr);gap:var(--col-gap);align-items:baseline;padding-block:var(--s-4);border-bottom:1px solid var(--rule-2)}
+.cpr .t{margin:0;font-weight:500;display:flex;align-items:center;gap:10px}
+.cpr .dot{width:14px;height:14px;flex:none;background:var(--c)}
+.cpr-choice{--c:var(--saf)}.cpr-price{--c:var(--per)}.cpr-permission{--c:var(--ros)}
+.cpr h3{margin:0;font-size:clamp(1.6rem,1.1rem + 1.6vw,2.5rem);line-height:1.12;letter-spacing:-.015em;font-weight:400}
+.cpr li>p:last-child{margin:0;color:var(--ink-2)}
+.pp-ph{margin-top:var(--s-5)}
+.stats .v{font-size:clamp(2.4rem,1.6rem + 2.6vw,4rem)}
+html.mojs .curve path{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+html.mojs .curve path+path{transition-delay:.25s}
+html.mojs .curve text{opacity:0;transition:opacity .6s ease 1.4s}
+html.mojs .curve.drawn path{stroke-dashoffset:0}html.mojs .curve.drawn text{opacity:1}
+@media (max-width:860px){.pp-hg{grid-template-columns:1fr}.pp-hi{max-width:420px}.cpr li{grid-template-columns:1fr;gap:var(--s-2)}}
+.scarce li{border-top:4px solid var(--c,var(--ink))!important;padding-top:var(--s-3)}
+.scarce li:nth-child(1){--c:var(--saf)}.scarce li:nth-child(2){--c:var(--per)}.scarce li:nth-child(3){--c:var(--ros)}
+.scarce h3{font-size:clamp(1.3rem,1rem + .9vw,1.7rem);line-height:1.2;font-weight:400}

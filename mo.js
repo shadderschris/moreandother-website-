@@ -184,3 +184,9 @@ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimati
 (function(){var hd=document.getElementById('hd');if(!hd)return;var w=hd.querySelector('.wrap');
  function fit(){hd.classList.remove('tight','tighter');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tighter')}
  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+/* Perspective: the hypothesis chart draws itself once it is on screen */
+(function(){var cs=document.querySelectorAll('.curve');if(!cs.length)return;
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(RM||!('IntersectionObserver' in window)){[].forEach.call(cs,function(c){c.classList.add('drawn')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target)}})},{threshold:.35});
+ [].forEach.call(cs,function(c){io.observe(c)})})();
