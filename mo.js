@@ -84,7 +84,7 @@ function sendForm(f,out,thanks){
   var bad=$$('[required]',f).find(function(x){return !x.value.trim()||(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim()))});
   var work=f.querySelector('[data-work]'),personal=work&&!bad&&PERSONAL.test(work.value.trim().split('@').pop().toLowerCase());
   if(personal){out.classList.add('err');out.textContent='Please enter your work email address.';work.setAttribute('aria-invalid','true');work.focus();return}
-  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, work email and company.':'Please fill in your name, email and message.');bad.focus();return}
+  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, email and company.':'Please fill in your name, email and message.');bad.focus();return}
   if(work)work.removeAttribute('aria-invalid');
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
   fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;

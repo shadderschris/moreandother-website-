@@ -286,7 +286,7 @@ if(S){(function(){
   var req=[['rq-name','Please add your name.'],['rq-email','Please check your email address.'],['rq-company','Please add the company or brand.'],['rq-url','Please add a website, for example company.com.']];
   var first=null;
   req.forEach(function(x){var el=$('#'+x[0]),v=el.value.trim(),ok=!!v;
-   if(ok&&x[0]==='rq-email')ok=validEmail(v);
+   if(ok&&x[0]==='rq-email'){ok=validEmail(v);if(ok&&/^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|gmx|yandex|btinternet|sky|virginmedia|talktalk)\.[a-z.]+$/.test(v.split('@').pop().toLowerCase())){err(el,'Please use your work email address.');if(!first)first=el;return}}
    if(ok&&x[0]==='rq-url'){var u=normUrl(v);ok=!!u;if(ok)el.value=u}
    err(el,ok?'':x[1]);if(!ok&&!first)first=el});
   var cat=$('input[name=catalyst]:checked',f),amb=picked();
