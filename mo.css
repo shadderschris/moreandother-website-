@@ -1086,3 +1086,4 @@ html:not(.mojs) .bw-o,html:not(.mojs) .bw-n{grid-area:auto;grid-column:2;opacity
 .pfm .bt{font-size:var(--t-small);font-weight:500;color:var(--ink-2);margin-left:.4em}
 .pfm p{margin:0 0 var(--s-2);max-width:36em}
 @media (max-width:860px){.pfm{grid-template-columns:1fr}}
+@media (max-width:700px){.ld-x{display:none}}
