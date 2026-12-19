@@ -30,11 +30,18 @@ if(A){(function(){
  var SCOPES={one:'One brand or business',portfolio:'Multi-brand portfolio',unit:'Business unit or product line',market:'Specific market or geography',newbiz:'New business or proposition'};
  var GOALS={choice:'Win customers and grow share',price:'Protect margin and pricing',newmkt:'Enter a new market or launch a proposition',position:'Reposition or compete differently'};
  var CUR=['USD','GBP','EUR','ILS','Other'];
+ // Research context, chosen to match the commercial model. B2B gets B2B evidence; consumer, subscription and mixed get consumer evidence.
  var SRC={
-  b2b:{fig:'81%',txt:'of the purchases studied went to vendors that almost everyone in the buying group knew at the start.',who:'LinkedIn and Bain & Company, The Principles of Buyability (2026)',url:'https://www.linkedin.com/business/marketing/blog/research-and-insights/the-principles-of-buyability-why-strong-deals-stall-and-what-separates-the-vendors-who-get-chosen',lim:'A description of how buying groups behaved. It isn’t an effect size and says nothing about your win rate.'},
-  consumer:{fig:'47% vs 19%',txt:'of brands gained value share in Kantar’s higher and lower Future Power groups, across a validation set of 350 brands.',who:'Kantar, Blueprint for Brand Growth (2024), pp. 36–37',url:'https://www.kantar.com/nl/Campaigns/Blueprint-for-Brand-Growth-en/-/media/5d3d995e3dea4b218cb714a6eda8b23b.ashx#page=19',lim:'Context for how preference relates to growth. It isn’t a target or an expected lift.'},
-  price:{fig:'+14% price',txt:'at a UK skincare brand. Revenue rose 7%; a model of the same brand with weaker pricing power suggested 2%.',who:'Google and Kantar, The Effectiveness Equation (2025)',url:'https://business.google.com/uk/think/measurement/pricing-power-marketing-brand-growth/',lim:'One example of pricing power at work. It isn’t a benchmark or a return you should expect.'},
-  perm:{fig:'2,134',txt:'effect sizes in a meta-analysis that found parent brand equity and extension fit both raise the odds of an extension succeeding.',who:'Peng, Bijmolt, Völckner and Zhao, Journal of Marketing (2023)',url:'https://doi.org/10.1177/00222429231164654',lim:'No probability of success is assumed for your business.'}
+  b2b:{
+   choice:{fig:'81%',txt:'of the purchases studied went to vendors that almost everyone in the buying group knew at the start.',who:'LinkedIn and Bain & Company, The Principles of Buyability (2026)',url:'https://www.linkedin.com/business/marketing/blog/research-and-insights/the-principles-of-buyability-why-strong-deals-stall-and-what-separates-the-vendors-who-get-chosen',lim:'A description of how buying groups behaved. It isn’t an effect size and says nothing about your win rate.'},
+   price:{fig:'14%',txt:'of B2B customers saw a real difference between suppliers and valued it enough to pay for it, in a CEB survey of around 9,000 buyers.',who:'CEB and Google, From Promotion to Emotion (2013)',url:'https://betaisthenewnormal.com/wp-content/uploads/2018/09/CEB_Google_promotion-emotion-whitepaper-full_beta_2018.pdf',lim:'Survey data gathered in 2009. It shows how rarely B2B suppliers earn a premium, not what your business could charge.'},
+   perm:{fig:'93 B2B brands',txt:'in the Fortune 500 were studied. Those with more extensions into substitute products made higher profits a year later. Unrelated extensions helped up to about four, then profit fell.',who:'Liu, Foscht, Eisingerich and Tsai, Industrial Marketing Management (2018)',url:'https://eprints.whiterose.ac.uk/125943/',lim:'A pattern across large US companies. It doesn’t show how far your brand can stretch.'}
+  },
+  consumer:{
+   choice:{fig:'47% vs 19%',txt:'of brands gained value share in Kantar’s higher and lower Future Power groups, across a validation set of 350 brands.',who:'Kantar, Blueprint for Brand Growth (2024), pp. 36–37',url:'https://www.kantar.com/nl/Campaigns/Blueprint-for-Brand-Growth-en/-/media/5d3d995e3dea4b218cb714a6eda8b23b.ashx#page=19',lim:'Context for how preference relates to growth. It isn’t a target or an expected lift.'},
+   price:{fig:'+14% price',txt:'at a UK skincare brand. Revenue rose 7%; a model of the same brand with weaker pricing power suggested 2%.',who:'Google and Kantar, The Effectiveness Equation (2025)',url:'https://business.google.com/uk/think/measurement/pricing-power-marketing-brand-growth/',lim:'One example of pricing power at work. It isn’t a benchmark or a return you should expect.'},
+   perm:{fig:'2,134',txt:'effect sizes in a meta-analysis that found parent brand equity and extension fit both raise the odds of an extension succeeding.',who:'Peng, Bijmolt, Völckner and Zhao, Journal of Marketing (2023)',url:'https://doi.org/10.1177/00222429231164654',lim:'No probability of success is assumed for your business.'}
+  }
  };
  var NEXT={
   choice:{p:'Brand Advantage Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers value, which are vulnerable and which are underused, and what to change in the offer, the position or the experience.'},
@@ -76,13 +83,13 @@ if(A){(function(){
  }
  function bars(x,y,la,lb,isPct){var m=isPct?100:Math.max(x,y)||1;function one(val,l,cls){var w=Math.max(0,Math.min(100,val/m*100));return '<div class="bar '+cls+'"><div class="bl"><span>'+esc(l)+'</span><b>'+(isPct?fmt(val)+'%':(radio('pbasis')==='index'?fmt(val,2):money(val)))+'</b></div><div class="tr"><span style="width:'+w.toFixed(1)+'%"></span></div></div>'}
   return '<div class="bars" role="img" aria-label="'+esc(la+' '+(isPct?fmt(x)+'%':fmt(x))+', '+lb+' '+(isPct?fmt(y)+'%':fmt(y)))+'">'+one(x,la,'b1')+one(y,lb,'b2')+'</div>'}
- function evid(s){return '<aside class="ev"><p class="h">Context from published research</p><p class="fig">'+esc(s.fig)+'</p><p>'+esc(s.txt)+'</p><p><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.who)+'<span class="vh"> (opens in a new tab)</span></a></p><p class="lim">'+esc(s.lim)+'</p></aside>'}
+ function evid(s){var g=raw('model')==='b2b'?'B2B research':'consumer research';return '<aside class="ev"><p class="h">Context from published '+g+'</p><p class="fig">'+esc(s.fig)+'</p><p>'+esc(s.txt)+'</p><p><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.who)+'<span class="vh"> (opens in a new tab)</span></a></p><p class="lim">'+esc(s.lim)+'</p></aside>'}
  function lens(cls,name,metric,unit,chart,body,src){return '<section class="lr '+cls+'"><div><p class="lr-n"><span class="dot" aria-hidden="true"></span>'+name+'</p>'+metric+(unit?'<p class="lr-u">'+unit+'</p>':'')+chart+'</div><div class="lr-b">'+body+'</div>'+evid(src)+'</section>'}
  function three(sign,pos,neg,zero){return sign>0?pos:sign<0?neg:zero}
 
  function render(){
   setModelLabels();setPriceBasis();
-  var r=compute(),m=MODELS[raw('model')]||MODELS.b2b,model=raw('model'),goal=raw('goal')||'choice',idx=radio('pbasis')==='index';
+  var r=compute(),m=MODELS[raw('model')]||MODELS.b2b,model=raw('model'),grp=model==='b2b'?'b2b':'consumer',goal=raw('goal')||'choice',idx=radio('pbasis')==='index';
   var name=raw('name'),scopeLbl=SCOPES[raw('scope')]||'',note=raw('scopeNote');
   var title=(name||'Your business')+(note?', '+note:'');
   var modeLbl=mode==='example'?'<span class="ill">Illustrative example, fictional figures</span>':mode==='mixed'?'<span class="ill">Illustrative example with some figures changed</span>':'Your figures';
@@ -115,9 +122,9 @@ if(A){(function(){
    '<h2 class="rp-t" id="rp-t" tabindex="-1">'+esc(title)+': commercial assessment</h2>'+
    '<p class="rp-s">'+r.count+' of 3 lenses have comparable figures. Each difference is an observed comparison from your inputs. None of them is a valuation of your brand, and they are never added together.</p>'+
    '<div class="rp-3"><div><h3>You supplied</h3><p>'+supTxt+'</p></div><div><h3>We calculated</h3><p>'+calcTxt+'</p></div><div><h3>Still needs evidence</h3><p>'+needTxt+'</p></div></div>'+
-   lens('l-choice','Choice',cv,r.c?'Percentage-point difference in conversion':'',r.c?bars(r.a,r.b,m.la,m.lb,true):'',cbody,model==='b2b'?SRC.b2b:SRC.consumer)+
-   lens('l-price','Price',pv,r.pr?'Relative difference in realised price':'',r.pr?bars(r.p,r.q,idx?'Your index':'Your realised price',idx?'Comparator index':'Comparable alternative',false):'',pbody,SRC.price)+
-   lens('l-perm','Permission',ev,r.pe?'Percentage-point difference in positive response':'',r.pe?bars(r.e,r.g,'With your brand','Without your brand',true):'',ebody,SRC.perm)+
+   lens('l-choice','Choice',cv,r.c?'Percentage-point difference in conversion':'',r.c?bars(r.a,r.b,m.la,m.lb,true):'',cbody,SRC[grp].choice)+
+   lens('l-price','Price',pv,r.pr?'Relative difference in realised price':'',r.pr?bars(r.p,r.q,idx?'Your index':'Your realised price',idx?'Comparator index':'Comparable alternative',false):'',pbody,SRC[grp].price)+
+   lens('l-perm','Permission',ev,r.pe?'Percentage-point difference in positive response':'',r.pe?bars(r.e,r.g,'With your brand','Without your brand',true):'',ebody,SRC[grp].perm)+
    '<div class="scn">'+scen+'</div>'+
    '<div class="nx"><p class="k">Where we would start</p><h3><a href="'+nx.href+'">'+nx.p+'</a></h3><p>'+nx.d+broad+'</p><p class="small">A starting point based on the priority you chose. We agree the brief together, and nobody has to buy a product first. If you have a live brief with a lot riding on it, talk to us about the full commission.</p>'+
    '<div class="acts"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my assessment</button><button class="tb" type="button" id="cp">Copy assessment</button><button class="tb" type="button" id="pr">Print or save as PDF</button></div><p class="st" id="cp-st" role="status"></p></div>'+

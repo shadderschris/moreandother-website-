@@ -203,3 +203,10 @@
  .exs{display:none!important}
 }
 @media (forced-colors:active){.bar .tr span{background:CanvasText}.ast-h h2 .dot,.lr-n .dot{border:1px solid CanvasText}}
+
+/* sample competitive map */
+.cmap{margin:var(--s-3) 0 var(--s-2)}
+.cmap svg{width:100%;height:auto;overflow:visible;font-family:var(--f)}
+.cmap .cm-a{font-size:10px;fill:var(--ink-2)}
+.cmap .cm-o{font-size:10px;font-weight:600;fill:var(--ink)}
+.cmap .cm-l{font-size:8px;font-weight:600;fill:#fff}
