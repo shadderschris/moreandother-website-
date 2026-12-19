@@ -1316,3 +1316,16 @@ p,li,dd,td,figcaption,blockquote{text-wrap:pretty}
 .stmt-t{font-size:clamp(1.35rem,1rem + 1.2vw,2rem)}
 .pp-h2 h1,.st-h2 h1{font-size:clamp(1.55rem,1rem + 2.2vw,3rem)}
 .sc2-i h3{max-width:11em}.sc2-c h3{max-width:13em}
+/* Home: Find your advantage module on saffron, and the More & Other scene starts without a wall of white */
+.g-saf{background:var(--saf);color:var(--ink)}
+.fya-s{padding-block:var(--s-5)}
+.fya-s .fya{border-top:0;padding-top:0;grid-template-columns:96px minmax(0,6fr) minmax(0,5fr);align-items:center}
+.fya-s .fya .m{width:96px;height:96px}
+.fya-s .fya h2{font-size:var(--t-1);line-height:1.02;max-width:11em}
+.fya-s .fya-b p{color:var(--ink);font-size:var(--t-lede);line-height:1.45}
+.fya-s .btn{background:var(--ink);color:var(--bone)}
+.fya-s .btn:hover{background:var(--cob);color:var(--bone)}
+.scene-s{align-items:flex-start;padding-top:clamp(40px,6vh,72px)}
+@media (max-width:860px){.fya-s .fya{grid-template-columns:64px minmax(0,1fr);align-items:start}.fya-s .fya .m{width:64px;height:64px}}
+.fya-s .m polygon[style*="--saf"]{fill:var(--bone)!important}
+.fya-s .fya h2{max-width:12em}
