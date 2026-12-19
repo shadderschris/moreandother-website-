@@ -34,7 +34,7 @@ if(A){(function(){
  var SRC={
   b2b:{
    choice:{fig:'81%',txt:'of the purchases studied went to vendors that almost everyone in the buying group knew at the start.',who:'LinkedIn and Bain & Company, The Principles of Buyability (2026)',url:'https://www.linkedin.com/business/marketing/blog/research-and-insights/the-principles-of-buyability-why-strong-deals-stall-and-what-separates-the-vendors-who-get-chosen',lim:'A description of how buying groups behaved. It isn’t an effect size and says nothing about your win rate.'},
-   price:{fig:'14%',txt:'of B2B customers saw a real difference between suppliers and valued it enough to pay for it, in a CEB survey of around 9,000 buyers.',who:'CEB and Google, From Promotion to Emotion (2013)',url:'https://betaisthenewnormal.com/wp-content/uploads/2018/09/CEB_Google_promotion-emotion-whitepaper-full_beta_2018.pdf',lim:'Survey data gathered in 2009. It shows how rarely B2B suppliers earn a premium, not what your business could charge.'},
+   price:{fig:'+14%',txt:'in the dollar value of a B2B opportunity, on average, for every ten-point rise in how buyers rate a supplier on the factors that decide a purchase. Based on 6,107 interviews with B2B decision-makers.',who:'dentsu B2B and B2B International, The Superpowers Index (2025)',url:'https://insight.dentsu.com/2025-superpowers-index/',lim:'A correlation from regression modelling over two years, controlling for company size, country and category. It shows buyers commit more to suppliers they rate highly. It doesn’t tell you what your business could charge.'},
    perm:{fig:'93 B2B brands',txt:'in the Fortune 500 were studied. Those with more extensions into substitute products made higher profits a year later. Unrelated extensions helped up to about four, then profit fell.',who:'Liu, Foscht, Eisingerich and Tsai, Industrial Marketing Management (2018)',url:'https://eprints.whiterose.ac.uk/125943/',lim:'A pattern across large US companies. It doesn’t show how far your brand can stretch.'}
   },
   consumer:{
@@ -201,25 +201,34 @@ var S=$('#snap');
 if(S){(function(){
  track('snapshot_viewed',{entry_route:entry()});
  var tg=$('#smp-tg'),smp=$('#smp');
- tg.addEventListener('click',function(){var open=smp.hidden;smp.hidden=!open;tg.setAttribute('aria-expanded',String(open));tg.textContent=open?'Close the sample':'Open the sample Snapshot';if(open){track('snapshot_sample_opened',{entry_route:entry()});smp.querySelector('.doc').focus({preventScroll:false})}});
+ tg.addEventListener('click',function(){var open=smp.hidden;smp.hidden=!open;tg.setAttribute('aria-expanded',String(open));tg.textContent=open?'Close the sample':'View sample Snapshot';if(open){track('snapshot_sample_opened',{entry_route:entry()});smp.querySelector('.doc').focus({preventScroll:false})}});
+ var so=$('#smp-open');if(so)so.addEventListener('click',function(e){e.preventDefault();if(smp.hidden)tg.click();$('#sample').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
  var f=$('#rq-form'),started=false;
  f.addEventListener('focusin',function(){if(!started){started=true;track('snapshot_request_started',{entry_route:entry()})}});
  function err(el,msg){var w=el.closest('.fd'),er=$('.er',w);if(msg){w.setAttribute('data-bad','');el.setAttribute('aria-invalid','true');er.textContent=msg}else{w.removeAttribute('data-bad');el.removeAttribute('aria-invalid');er.textContent=''}}
+ function errSet(fs,msg){var er=$('.er',fs);if(msg){fs.setAttribute('data-bad','');er.textContent=msg}else{fs.removeAttribute('data-bad');er.textContent=''}}
+ function picked(){return [].map.call(f.querySelectorAll('input[name=ambition_choice]:checked'),function(x){return x.value})}
+ function capAmb(){var n=picked().length;[].forEach.call(f.querySelectorAll('input[name=ambition_choice]'),function(x){var off=n>=2&&!x.checked;x.disabled=off;x.closest('.op').toggleAttribute('data-off',off)});$('#h-rq-amb').textContent=n>=2?'Two chosen. Untick one to change your choice.':'Choose up to two.'}
+ f.addEventListener('change',function(e){var t=e.target;if(t.name==='ambition_choice'){capAmb();if(picked().length)errSet($('#rq-amb'),'')}if(t.name==='catalyst')errSet($('#rq-cat'),'');var o=$('#rq-out');if(o.classList.contains('err')&&!f.querySelector('[data-bad]')){o.classList.remove('err');o.textContent=''}});
  function normUrl(v){v=v.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);if(!/\.[a-z]{2,}$/i.test(u.hostname))return null;return u.href}catch(e){return null}}
  function refId(){var d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var buf=new Uint8Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256);return x}}).getRandomValues(buf);for(var i=0;i<4;i++)s+=a[buf[i]%a.length];
   return 'BAS-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+s}
  f.addEventListener('submit',function(e){e.preventDefault();var out=$('#rq-out');out.classList.remove('err');out.textContent='';
-  var req=[['rq-name','Please add your name.'],['rq-email','Please check your email address.'],['rq-company','Please add the company or brand.'],['rq-url','Please add a website, for example company.com.'],['rq-trigger','Please choose what’s happening in the business.']];
+  var req=[['rq-name','Please add your name.'],['rq-email','Please check your email address.'],['rq-company','Please add the company or brand.'],['rq-url','Please add a website, for example company.com.']];
   var first=null;
   req.forEach(function(x){var el=$('#'+x[0]),v=el.value.trim(),ok=!!v;
    if(ok&&x[0]==='rq-email')ok=validEmail(v);
    if(ok&&x[0]==='rq-url'){var u=normUrl(v);ok=!!u;if(ok)el.value=u}
    err(el,ok?'':x[1]);if(!ok&&!first)first=el});
+  var cat=$('input[name=catalyst]:checked',f),amb=picked();
+  errSet($('#rq-cat'),cat?'':'Please choose what’s driving the need for change.');if(!cat&&!first)first=$('#rq-cat input');
+  errSet($('#rq-amb'),amb.length?'':'Please choose at least one thing you’d like your brand to achieve.');if(!amb.length&&!first)first=$('#rq-amb input');
   if(first){first.focus();out.classList.add('err');out.textContent='Please check the highlighted fields.';return}
   if($('[name=_gotcha]',f).value)return;
-  var ref=refId(),fd=new FormData(f);fd.append('request_id',ref);fd.append('topic','Brand Advantage Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
+  var ref=refId(),fd=new FormData(f);fd.delete('ambition_choice');fd.append('ambition',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Brand Advantage Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
   var btn=$('button[type=submit]',f);btn.disabled=true;out.textContent='Sending…';
-  post(fd).then(function(){track('snapshot_requested',{entry_route:entry(),trigger:$('#rq-trigger').value});
+  post(fd).then(function(){track('snapshot_requested',{entry_route:entry(),catalyst:cat.value,ambition:amb.join('; ')});
+   var sum=$('#rq-sum');sum.textContent='';[['Driving change',cat.value],['Brand to achieve',amb.join('; ')],['Focus',$('#rq-focus').value.trim()],['Biggest competitive threat',$('#rq-threat').value.trim()],['Decision',$('#rq-dec').value.trim()]].forEach(function(r){if(!r[1])return;var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);sum.appendChild(d)});
    var c=$('#rq-done');$('#rq-ref').textContent=ref;$('#rq-who').textContent=$('#rq-name').value.trim().split(/\s+/)[0];$('#rq-em').textContent=$('#rq-email').value.trim();
    f.hidden=true;c.hidden=false;$('h3',c).focus()})
   .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your request didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Brand%20Advantage%20Snapshot%20request">'+FALLBACK_EMAIL+'</a> with your company, website and the challenge.'})});
