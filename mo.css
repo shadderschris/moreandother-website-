@@ -1073,3 +1073,4 @@ html:not(.mojs) .bw-o,html:not(.mojs) .bw-n{grid-area:auto;grid-column:2;opacity
 .ft-ba .pf:hover{opacity:1}
 @media (max-width:700px){.ft-ba{flex-direction:column;align-items:flex-start;gap:4px}.ft-ba .pf{margin-left:0;margin-top:6px}}
 .mba .mba-h::before{content:"";display:inline-block;width:12px;height:12px;background:var(--saf);margin-right:10px;vertical-align:.08em}
+@media (max-width:700px){.ld-x{display:none}}
