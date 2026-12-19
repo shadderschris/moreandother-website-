@@ -1191,7 +1191,9 @@ html.mojs .curve-s.drawn path{stroke-dashoffset:var(--d,0)}html.mojs .curve-s.dr
 .cur-s h3{margin:0}.cur-s p{margin:0 0 var(--s-3);max-width:36em}
 @media (max-width:860px){.cur,.cur-s{grid-template-columns:1fr}}
 /* Our Story */
-.st-h2 h1{max-width:20em}
+.st-h2{padding-block:clamp(40px,6vw,96px) clamp(48px,6vw,88px)}
+.st-h2 h1{font-size:clamp(2.2rem,1.2rem + 3vw,3.7rem);line-height:1.04;letter-spacing:-.03em;max-width:21em}
+.st-h2 .lede{margin-top:var(--s-3)}
 .st-h2 .lede{max-width:36em}
 .st-h2 .st-why{margin-top:var(--s-3);font-weight:500}
 .sq footer{margin-top:10px}
@@ -1235,3 +1237,62 @@ html.mojs .curve-s.drawn path{stroke-dashoffset:var(--d,0)}html.mojs .curve-s.dr
 .ct-fy-l .n{font-size:var(--t-small);color:var(--ink-2);margin-top:10px}
 @media (max-width:900px){.ct2-w{padding-top:0}.ct-fy-l{grid-template-columns:1fr}.ct-fy-l li+li{margin-top:var(--s-3);border-top:1px solid var(--rule-2)}}
 .om-q{font-weight:500;color:var(--paper)!important;max-width:30em}
+/* home: three economists, even columns (replaces .ec3h) */
+.ec4h{border-top:1px solid var(--rule-2);padding-top:var(--s-4)}
+.ec4h-h{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s-3);margin-bottom:var(--s-4)}
+.ec4h-h p{margin:0;font-size:1.12rem;font-weight:500}
+.ec4h-h .tl{font-weight:600;white-space:nowrap}
+.ec4h ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:var(--col-gap)}
+.ec4h li{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}
+.ec4h img{width:120px;height:120px;object-fit:cover;filter:grayscale(1) contrast(1.05);margin:0 0 var(--s-3)}
+.ec4h b{display:block;font-weight:600;font-size:1.05rem;margin:0 0 6px}
+.ec4h p{margin:0 0 12px;font-size:1.02rem;line-height:1.45;max-width:22em}
+.ec4h i{display:block;font-style:normal;font-size:.86rem;line-height:1.4;color:var(--ink-2);align-self:end}
+@media (max-width:860px){.ec4h ul{grid-template-columns:1fr;grid-template-rows:none;row-gap:var(--s-4)}.ec4h li{grid-template-rows:none;grid-row:auto;grid-template-columns:96px minmax(0,1fr);column-gap:18px}
+ .ec4h img{width:96px;height:96px;grid-row:1/span 3;margin:0}.ec4h-h{flex-direction:column;gap:8px}}
+/* no widows: balanced headings, considered paragraph rag */
+h1,h2,h3,h4,.lede,.sit-q,.stmt-t,.pd-q,summary{text-wrap:balance}
+p,li,dd,td,figcaption,blockquote{text-wrap:pretty}
+/* Our Story: chapter titles sit below the page headline in scale */
+.sc h2{font-size:var(--t-2);line-height:1.06;max-width:14em}
+.sc .big{font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem)}
+
+/* How We Work: the three powers as one ledger */
+.cp3-l{display:block;border-bottom:1px solid rgba(239,230,214,.22);margin-top:var(--s-4)}
+.cp3-l li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:0 var(--col-gap);align-items:baseline;border-top:1px solid rgba(239,230,214,.22);padding:var(--s-4) 0}
+.cp3-l .w{display:flex;align-items:baseline;gap:.4em;margin:0;color:var(--saf)}
+.cp3-l .w::before{content:"";width:.32em;height:.32em;background:currentColor;flex:none;transform:translateY(-.08em)}
+.cp3-l .cp3-p .w{color:var(--per)}.cp3-l .cp3-m .w{color:var(--ros)}
+.cp3-l .cp3-b h3{margin:0 0 10px}
+.cp3-l .cp3-b p{margin:0}
+.cp3-l .ev{font-size:var(--t-small);line-height:1.5;padding-left:var(--s-3);border-left:2px solid var(--saf)}
+.cp3-l .cp3-p .ev{border-left-color:var(--per)}.cp3-l .cp3-m .ev{border-left-color:var(--ros)}
+.cp3-rr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap);margin-top:var(--s-5)}
+.cp3-rr .cp3-r{display:block;margin:0;padding-top:var(--s-3);border-top:1px solid rgba(239,230,214,.22)}
+.cp3-rr .cp3-r h3{margin:0 0 12px}
+@media (max-width:860px){.cp3-l li{grid-template-columns:1fr;gap:var(--s-2)}.cp3-l .ev{margin-top:var(--s-2)}.cp3-rr{grid-template-columns:1fr;gap:var(--s-4)}}
+.cp3-l li,.cp3-l .cp3-p,.cp3-l .cp3-m{border-top:1px solid rgba(239,230,214,.22)}
+.cp3-l li{grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr)}
+.cp3-l .cp3-b p{max-width:34em}
+@media (max-width:860px){.cp3-l li{grid-template-columns:1fr}}
+
+/* Perspective: what stays scarce, two abilities then the M-Pesa feature */
+.sc2{margin-top:var(--s-5)}
+.sc2-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--col-gap)}
+.sc2-i h3{font-size:var(--t-2);line-height:1.06;letter-spacing:-.025em;font-weight:500;margin:0 0 var(--s-3);max-width:12em}
+.sc2-i h3::before{content:"";display:block;width:28px;height:28px;margin-bottom:var(--s-3);background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%)}
+.sc2-a{--c:var(--saf)}.sc2-b{--c:var(--per)}.sc2-c{--c:var(--ros)}
+.sc2-b h3::before{clip-path:polygon(0 0,100% 100%,0 100%)}
+.sc2-c h3::before{clip-path:none}
+.sc2-i p{max-width:32em;margin:0}
+.sc2-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--col-gap);align-items:center;margin-top:var(--s-6,96px);padding-top:var(--s-5);border-top:1px solid var(--rule-2)}
+.sc2-ph{margin:0;aspect-ratio:4/3;overflow:hidden;background:#f1dcb6}
+.sc2-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.sc2-c .tl{margin-top:var(--s-3);display:inline-block}
+@media (max-width:860px){.sc2-pair,.sc2-f{grid-template-columns:1fr}.sc2-pair{gap:var(--s-5)}.sc2-f{gap:var(--s-4)}}
+.sc2-i h3{max-width:9em}
+.sc2-pair{grid-template-rows:auto auto}
+.sc2-pair .sc2-i{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.sc2-c h3{max-width:11em}
+.sc2 + .muted{margin-top:var(--s-5)!important}
+@media (max-width:860px){.sc2-pair{grid-template-rows:none}.sc2-pair .sc2-i{display:block}}
