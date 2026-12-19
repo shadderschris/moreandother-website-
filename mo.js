@@ -71,6 +71,7 @@ if(fold){
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');
  if(/^\/contact\//.test(href)){var zone=a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':a.closest('.hero,.ph')?'header':a.closest('.close')?'closing':a.closest('.svc,.prods')?'service':'in page';
   track('cta_click',{cta_text:a.textContent.trim(),cta_location:zone,link_url:href})}
+ else if(/^\/brand-advantage\//.test(href)){var fm=href.match(/[?&]from=([\w-]+)/);track('tool_link_click',{tool:/snapshot/.test(href)?'snapshot':/assessment/.test(href)?'assessment':'hub',placement:fm?fm[1]:(a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':'in page'),link_text:a.textContent.trim()})}
  else if(a.dataset.route||/^\/what-we-do\/#/.test(href)){track('route_click',{route:a.dataset.route||href.split('#')[1],link_text:a.textContent.trim(),link_url:href})}
 },true);
 
@@ -106,6 +107,7 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
  var c=getConsent();if(c.none)show(false);else activate();
 })();
 })();
+(function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]from=([\w-]{1,40})/),i=document.createElement('input');i.type='hidden';i.name='origin';i.value=m?m[1]:'direct';f.appendChild(i)})();
 (function(){var m=location.search.match(/[?&]topic=([\w-]+)/),sel=document.querySelector('#form select[name=topic]');if(m&&sel){var o=sel.querySelector('option[data-k="'+m[1]+'"]');if(o)sel.value=o.value}})();
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
