@@ -248,7 +248,7 @@ if(A){(function(){
  A.addEventListener('change',function(e){if(e.target.matches('#af input[type=radio]')){if(mode==='example')setMode('mixed');render()}});
  $('#build').addEventListener('click',function(){render();$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#rp-t').focus({preventScroll:true});
   var r=A._r;track('assessment_built',props(r));if(!built){built=true;track('assessment_result_viewed',props(r))}});
- if('IntersectionObserver' in window){var seen=false,io=new IntersectionObserver(function(es){if(!seen&&es[0].isIntersecting){seen=true;track('assessment_result_viewed',props(A._r));io.disconnect()}},{threshold:.15});io.observe($('#report'))}
+ if('IntersectionObserver' in window){var seen=false,io=new IntersectionObserver(function(es){if(!seen&&es[0].isIntersecting){seen=true;if(!built){built=true;track('assessment_result_viewed',props(A._r))}io.disconnect()}},{threshold:.15});io.observe($('#report'))}
 
  var dq=$('#dq-form');
  $('#dq-share').addEventListener('change',syncShare);

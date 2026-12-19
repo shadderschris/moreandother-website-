@@ -24,7 +24,7 @@ if(mb&&mn){mb.addEventListener('click',function(){menu(true)});mc.addEventListen
 $$('.sit-b').forEach(function(b){b.addEventListener('click',function(){
  var open=b.getAttribute('aria-expanded')==='true',a=document.getElementById(b.getAttribute('aria-controls'));
  b.setAttribute('aria-expanded',open?'false':'true');a.hidden=open;
- if(!open)track('situation_open',{situation:b.textContent.trim(),commission:b.dataset.k})})});
+ })});
 
 /* commissions highlight their piece of the mark */
 var cm=$('#comM');
@@ -68,11 +68,19 @@ if(fold){
 }
 
 /* analytics events */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');
- if(/^\/contact\//.test(href)){var zone=a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':a.closest('.hero,.ph')?'header':a.closest('.close')?'closing':a.closest('.svc,.prods')?'service':'in page';
-  track('cta_click',{cta_text:a.textContent.trim(),cta_location:zone,link_url:href})}
- else if(/^\/find-your-advantage\//.test(href)){var fm=href.match(/[?&]from=([\w-]+)/);track('tool_link_click',{tool:/snapshot/.test(href)?'snapshot':/assessment/.test(href)?'assessment':'hub',placement:fm?fm[1]:(a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':'in page'),link_text:a.textContent.trim()})}
- else if(a.dataset.route||/^\/what-we-do\/#/.test(href)){track('route_click',{route:a.dataset.route||href.split('#')[1],link_text:a.textContent.trim(),link_url:href})}
+function zoneOf(a){return a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':a.closest('.cc')?'cookie banner':a.closest('.hero,.ph')?'header':a.closest('.close')?'closing':a.closest('.sit')?'situations':a.closest('.pds,.pd')?'products':a.closest('.svc,.prods,.sv2')?'service':'in page'}
+function linkText(a){return (a.textContent||'').replace(/\s+/g,' ').trim().slice(0,80)}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href'),zone=zoneOf(a),u;
+ try{u=new URL(href,location.href)}catch(_){return}
+ if(u.protocol==='mailto:'){track('email_click',{link_location:zone});return}
+ if(u.protocol==='tel:'){track('phone_click',{link_location:zone});return}
+ if(/^brandadvantage\./.test(u.hostname)){track('platform_click',{link_location:zone,link_text:linkText(a)});return}
+ if(u.hostname!==location.hostname&&!/(^|\.)moreandother\.com$/.test(u.hostname)){track('outbound_click',{link_domain:u.hostname,link_location:zone});return}
+ var path=u.pathname,tp=u.searchParams.get('topic')||'';
+ if(/^\/contact\/?$/.test(path)){track('cta_click',{cta_text:linkText(a),cta_location:zone,topic:tp,link_url:path+u.search});return}
+ if(/^\/find-your-advantage\//.test(path)){var fm=u.searchParams.get('from');track('tool_link_click',{tool:/snapshot/.test(path)?'snapshot':/assessment/.test(path)?'assessment':'hub',placement:fm||zone,link_text:linkText(a)});return}
+ var pm=(u.hash||'').match(/^#(review|futures|demand)$/);if(pm&&(path===location.pathname||/^\/what-we-do\/?$/.test(path))){track('product_click',{product:pm[1],link_location:zone});return}
+ if(a.dataset.route||(/^\/what-we-do\/?$/.test(path)&&u.hash)){track('route_click',{route:a.dataset.route||u.hash.slice(1),link_text:linkText(a),link_url:path+u.hash})}
 },true);
 
 /* forms */
@@ -88,7 +96,7 @@ function sendForm(f,out,thanks){
   if(work)work.removeAttribute('aria-invalid');
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
   fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;
-   var tp=f.querySelector('[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
+   var tp=f.querySelector('[name=topic]');var og=f.querySelector('[name=origin]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:'',lead_origin:og?og.value:''});
    f.reset();$$('input,textarea,button,select',f).forEach(function(x){x.disabled=true});out.textContent=thanks})
   .catch(function(){btn.disabled=false;out.classList.add('err');out.textContent='Sorry, that didn’t send. Please try again in a moment.'})});
 }
