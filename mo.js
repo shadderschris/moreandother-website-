@@ -103,7 +103,8 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
   dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s)}
  function dropGA(){document.cookie.split(';').map(function(x){return x.split('=')[0].trim()}).filter(function(n){return /^(_ga|_gid|_gat|_lfa)/.test(n)}).forEach(function(n){
   var h=location.hostname,d=h.replace(/^www\./,'');[h,'.'+d,d,''].forEach(function(dom){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dom?'; domain='+dom:'')})})}
- function activate(){var c=getConsent();if(c.an)loadGTM();else if(gtmOn){dropGA();location.reload()}else dropGA()}
+ function dropStore(){try{Object.keys(localStorage).forEach(function(k){if(/^(apolloAnonId|liveIntentData|_lfa|_lfa_expiry)$|_(eventQueue|canTrack)$/.test(k))localStorage.removeItem(k)})}catch(e){}}
+ function activate(){var c=getConsent();if(c.an)loadGTM();else{dropGA();dropStore();if(gtmOn)location.reload()}}
  function set(a){try{localStorage.setItem('mo-consent',JSON.stringify({v:1,pref:false,an:!!a,t:Date.now()}))}catch(e){}cc.hidden=true;activate()}
  function show(detail){var c=getConsent();an.checked=!!c.an;cc.hidden=false;opts.hidden=!detail;save.hidden=!detail;choose.hidden=!!detail;choose.setAttribute('aria-expanded',detail?'true':'false');if(detail)an.focus({preventScroll:true})}
  cc.addEventListener('click',function(e){var b=e.target.closest('[data-cc]');if(!b)return;var k=b.dataset.cc;if(k==='all')set(1);else if(k==='none')set(0);else if(k==='choose')show(true);else if(k==='save')set(an.checked)});
