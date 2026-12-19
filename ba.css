@@ -296,3 +296,26 @@
 @media (max-width:860px){.evs{grid-template-columns:1fr}}
 @media (max-width:640px){.sgs{grid-template-columns:1fr;gap:14px}.tiers{grid-template-columns:1fr}.lrs .lr{grid-template-columns:1fr}}
 @media (max-width:600px){.em .seg{flex-direction:column;gap:12px}}
+/* recommendation block */
+.nx{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s-4) clamp(28px,4vw,56px);align-items:start}
+.nx-m h3{margin-bottom:var(--s-2)}
+.nx-m p{margin:0 0 var(--s-2)}
+.nx-a{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:var(--s-4)}
+.nx-a .btn{min-height:52px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.nx .btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--bone);text-decoration:none}
+.nx .btn.ghost:hover{background:var(--bone);color:var(--ink)}
+.nx-s{border-left:1.5px solid rgba(239,230,214,.45);padding-left:clamp(20px,2.4vw,32px);margin-top:calc(var(--s-2) + 4px)}
+.nx-s p{margin:0 0 12px;font-size:.98rem;color:rgba(239,230,214,.88)}
+.nx-s .k{margin-bottom:10px}
+.nx-s .nx-p{font-size:clamp(1.25rem,1.05rem + .6vw,1.6rem);font-weight:500;letter-spacing:-.015em;line-height:1.15;color:var(--bone)}
+.nx-s .nx-p a{color:inherit;text-decoration:none;border-bottom:1.5px solid currentColor}
+.nx-f{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;border-top:1px solid rgba(239,230,214,.3);padding-top:var(--s-3);margin-top:0}
+.nx-f .tb{font-size:.95rem;font-weight:500;min-height:40px}
+.nx-f .st{margin:0;flex:1 1 100%}
+@media (max-width:900px){.nx{grid-template-columns:1fr}.nx-s{border-left:0;padding-left:0;border-top:1px solid rgba(239,230,214,.3);padding-top:var(--s-3);margin-top:0}}
+@media (max-width:560px){.nx-a .btn{width:100%}}
+@media print{.nx-a,.nx-f{display:none!important}.nx{display:block}.nx-s{border-left:0;padding:0;margin-top:12px}.nx-s p,.nx-s .nx-p{color:var(--ink)}}
+.nx-a{grid-column:1/-1;margin-top:0}
+.nx-m p:last-child{margin-bottom:0}
+.nx-s{margin-top:0}
+@media (max-width:560px){.nx-a .btn{padding:12px 16px;line-height:1.3}}
