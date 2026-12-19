@@ -20,12 +20,13 @@ if($('#hub')){track('brand_advantage_viewed',{entry_route:entry()})}
 /* =================== assessment =================== */
 var A=$('#assess');
 if(A){(function(){
- var EX={name:'Example technology brand',scope:'one',scopeNote:'',model:'b2b',goal:'choice',ca:'40',cb:'20',pbasis:'money',pa:'120000',pb:'100000',ea:'48',eb:'32',etype:'stated',n:'500',v:'120000',s:'10',u:'',cur:'USD'};
+ var EX={name:'Example technology brand',scope:'one',scopeNote:'',model:'b2b',goal:'choice',ca:'40',cb:'20',pbasis:'money',pa:'120000',pb:'100000',ea:'48',eb:'32',etype:'stated',n:'500',v:'120000',u:'',pv:'',pd:'',cur:'USD','m-choice':'actual','m-price':'actual','m-perm':'actual',shift:10};
+ var TEXT=['name','scope','scopeNote','model','goal','ca','cb','pa','pb','ea','eb','n','v','u','pv','pd','cur'],RADIOS=['pbasis','etype','m-choice','m-price','m-perm'];
  var MODELS={
-  b2b:{a:'Win rate where the buying group knew you before first contact',b:'Win rate where it didn’t',d:'Compare deals where buyers already knew your brand with deals where they didn’t, from the same period and for the same offer.',la:'Knew you beforehand',lb:'Didn’t know you'},
-  b2c:{a:'Purchase rate among people who already preferred your brand',b:'Purchase rate among people with no prior preference',d:'Compare matched customers who preferred your brand before they shopped with those who didn’t, in the same period and for the same offer.',la:'Preferred you beforehand',lb:'No prior preference'},
-  sub:{a:'Paid conversion where people knew you before the trial',b:'Paid conversion where they didn’t',d:'Compare conversion to a paid plan for matched customers with and without prior familiarity, on the same plan and in the same period.',la:'Knew you before the trial',lb:'Didn’t know you'},
-  mixed:{a:'Purchase or win rate with prior brand preference',b:'Purchase or win rate without it',d:'Pick one buying measure you can compare across the business or segment, then split it by whether people preferred your brand beforehand.',la:'Prior preference',lb:'No prior preference'}
+  b2b:{a:'Win rate where the buying group knew you before first contact',b:'Win rate where it didn’t',d:'Compare deals where buyers already knew your brand with deals where they didn’t, from the same period and for the same offer.',la:'Knew you beforehand',lb:'Didn’t know you',metric:'win rate',opp:'buying opportunities',rates:'win rates',val:'average contract values',perval:'average contract value',perf:'sales performance'},
+  b2c:{a:'Purchase rate among people who already preferred your brand',b:'Purchase rate among people with no prior preference',d:'Compare matched customers who preferred your brand before they shopped with those who didn’t, in the same period and for the same offer.',la:'Preferred you beforehand',lb:'No prior preference',metric:'purchase rate',opp:'purchase opportunities',rates:'purchase rates',val:'revenue per sale',perval:'revenue per sale',perf:'what people buy'},
+  sub:{a:'Paid conversion where people knew you before the trial',b:'Paid conversion where they didn’t',d:'Compare conversion to a paid plan for matched customers with and without prior familiarity, on the same plan and in the same period.',la:'Knew you before the trial',lb:'Didn’t know you',metric:'paid conversion rate',opp:'trial or sign-up opportunities',rates:'conversion rates',val:'revenue per customer',perval:'revenue per customer',perf:'paid conversion'},
+  mixed:{a:'Purchase or win rate with prior brand preference',b:'Purchase or win rate without it',d:'Pick one buying measure you can compare across the business or segment, then split it by whether people preferred your brand beforehand.',la:'Prior preference',lb:'No prior preference',metric:'purchase or win rate',opp:'buying opportunities',rates:'purchase and win rates',val:'revenue per win',perval:'revenue per win',perf:'commercial performance'}
  };
  var SCOPES={one:'One brand or business',portfolio:'Multi-brand portfolio',unit:'Business unit or product line',market:'Specific market or geography',newbiz:'New business or proposition'};
  var GOALS={choice:'Win customers and grow share',price:'Protect margin and pricing',newmkt:'Enter a new market or launch a proposition',position:'Reposition or compete differently'};
@@ -44,141 +45,208 @@ if(A){(function(){
   }
  };
  var NEXT={
-  choice:{p:'Competitive Strength Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers value, which are vulnerable and which are underused, and what to change in the offer, the position or the experience.'},
-  price:{p:'Competitive Strength Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers pay for, which are being given away in discounts and which are underused.'},
-  position:{p:'Positioning Futures',href:'/what-we-do/#pd-futures',d:'We would develop competing positions, set out the commercial consequences of each and agree the one to take to market.'},
-  newmkt:{p:'Proof of Demand',href:'/what-we-do/#pd-demand',d:'If you already have an idea, we would test it with real customers and give you a recommendation to back it, change it or stop. If the opportunity is still open, we would start with growth and innovation strategy.'}
+  choice:{p:'Competitive Strength Review',href:'/what-we-do/#review',d:'establishes which of your advantages customers value, which are vulnerable and which are underused.'},
+  price:{p:'Competitive Strength Review',href:'/what-we-do/#review',d:'establishes which of your advantages customers pay for, which are given away in discounts and which are underused.'},
+  position:{p:'Positioning Futures',href:'/what-we-do/#futures',d:'develops competing positions, sets out the commercial consequences of each and agrees the one to take to market.'},
+  newmkt:{p:'Proof of Demand',href:'/what-we-do/#demand',d:'tests your idea with real customers and gives you a recommendation to back it, change it or stop.'}
  };
- var mode='example',choiceStore={},lastModel=EX.model,started=false,built=false,exampleTouched=false;
+ var mode='own',stash=null,choiceStore={},lastModel='b2b',started=false,built=false,shift=10;
  var F=function(id){return $('#f-'+id)};
  function raw(id){var el=F(id);return el?el.value.trim():''}
  function setVal(id,v){var el=F(id);if(el)el.value=v}
  function radio(name){var r=$('input[name="'+name+'"]:checked',A);return r?r.value:''}
  function setRadio(name,v){$$('input[name="'+name+'"]',A).forEach(function(r){r.checked=r.value===v})}
- // parse a number typed with thousands separators, a % or a currency sign; blank means unknown
- function parse(id){var s=raw(id).replace(/[\s,£$€₪%]/g,'');if(s==='')return {blank:true};var n=Number(s);if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)||!isFinite(n))return {bad:'Enter a number, for example 40.'};return {n:n}}
+ function parse(id,signedOk){var s=raw(id).replace(/[\s,£$€₪%]/g,'').replace(/^−/,'-');if(s==='')return {blank:true};var n=Number(s);if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)||!isFinite(n))return {bad:true};return {n:n}}
  function fmt(n,d){return new Intl.NumberFormat('en-GB',{maximumFractionDigits:d==null?1:d}).format(n)}
  function signed(n,d){var r=Number(n.toFixed(d==null?1:d));return (r>0?'+':r<0?'−':'')+fmt(Math.abs(r),d)}
  function money(n){var c=raw('cur');if(c==='Other'||CUR.indexOf(c)<0)return fmt(n,0);return new Intl.NumberFormat('en-GB',{style:'currency',currency:c,currencyDisplay:'narrowSymbol',maximumFractionDigits:0}).format(n)}
+ function smoney(n){return (n>0?'+':n<0?'−':'')+money(Math.abs(n))}
+ function words(n){return ['No','One','Two','Three'][n]}
+ function and(l){return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1]}
 
  function fieldError(id,msg){var el=F(id);if(!el)return;var w=el.closest('.fd'),er=$('.er',w);if(msg){w.setAttribute('data-bad','');el.setAttribute('aria-invalid','true');er.textContent=msg}else{w.removeAttribute('data-bad');el.removeAttribute('aria-invalid');er.textContent=''}}
- function pct(id){var p=parse(id);if(p.bad){fieldError(id,'Enter a percentage between 0 and 100.');return null}if(p.blank){fieldError(id,'');return null}if(p.n<0||p.n>100){fieldError(id,'Enter a percentage between 0 and 100.');return null}fieldError(id,'');return p.n}
- function amt(id,positive){var p=parse(id);if(p.bad){fieldError(id,'Enter an amount, for example 120000.');return null}if(p.blank){fieldError(id,'');return null}if(p.n<0){fieldError(id,'This can’t be negative.');return null}if(positive&&p.n===0){fieldError(id,'The comparator must be more than zero.');return null}fieldError(id,'');return p.n}
+ function pct(id,off){if(off){fieldError(id,'');return null}var p=parse(id);if(p.bad){fieldError(id,'Enter a percentage between 0 and 100.');return null}if(p.blank){fieldError(id,'');return null}if(p.n<0||p.n>100){fieldError(id,'Enter a percentage between 0 and 100.');return null}fieldError(id,'');return p.n}
+ function amt(id,positive,off,signedOk){if(off){fieldError(id,'');return null}var p=parse(id);if(p.bad){fieldError(id,signedOk?'Enter an amount, for example 5000 or −5000.':'Enter an amount, for example 120000.');return null}if(p.blank){fieldError(id,'');return null}if(p.n<0&&!signedOk){fieldError(id,'This can’t be negative.');return null}if(positive&&p.n===0){fieldError(id,'The comparator must be more than zero.');return null}fieldError(id,'');return p.n}
 
  function setModelLabels(){var m=MODELS[raw('model')]||MODELS.b2b;$('#lb-ca').textContent=m.a;$('#lb-cb').textContent=m.b;$('#choice-d').textContent=m.d;
-  $('#scope-n').textContent=raw('scope')==='portfolio'?'For a portfolio, pick one comparable brand or segment, or a weighted measure you have built on purpose. Averaging unlike markets hides more than it shows.':'Use figures from the same business, market and period. Any measure can be left blank.'}
- function setPriceBasis(){var idx=radio('pbasis')==='index';$('#lb-pa').textContent=idx?'Your weighted net-price index':'Your realised net price or contract value';$('#lb-pb').textContent=idx?'Comparator index':'Comparable alternative, same basis';$('#price-h').textContent=idx?'Use like-for-like weighted indices with documented weighting. Currency doesn’t apply to an index.':'After discounts, in the same currency and on the same unit or contract basis.'}
+  $('#scope-n').textContent=raw('scope')==='portfolio'?'For a portfolio, pick one comparable brand or segment, or a weighted measure you have built on purpose. Averaging unlike markets hides more than it shows.':'Use figures from the same business, market and period.'}
+ function setPriceBasis(){var idx=radio('pbasis')==='index';$('#lb-pa').textContent=idx?'Your weighted net-price index':'Your realised net price or contract value';$('#lb-pb').textContent=idx?'Comparator index':'Comparable alternative, same basis';$('#price-h').textContent=idx?'Use like-for-like weighted indices with documented weighting. Currency doesn’t apply to an index.':'After discounts, in the same currency and on the same unit or contract basis.';
+  $('#pscn-in').hidden=idx;$('#pscn-ix').hidden=!idx}
+ function setModes(){['choice','price','perm'].forEach(function(k){var none=radio('m-'+k)==='none';$('#in-'+k).hidden=none;$('#nm-'+k).hidden=!none})}
 
  function compute(){
-  var a=pct('ca'),b=pct('cb'),p=amt('pa'),q=amt('pb',true),e=pct('ea'),g=pct('eb'),n=amt('n'),v=amt('v'),s=pct('s'),u=pct('u');
-  if(s!==null&&u!==null&&s>u){fieldError('s','The shift cannot exceed the current unfamiliar share.');s=null}
-  var c=a!==null&&b!==null,pr=p!==null&&q!==null,pe=e!==null&&g!==null;
-  var r={a:a,b:b,p:p,q:q,e:e,g:g,n:n,v:v,s:s,u:u,c:c,pr:pr,pe:pe};
-  r.cgap=c?a-b:null;r.pgap=pr?(p/q-1)*100:null;r.egap=pe?e-g:null;
-  r.scen=c&&n!==null&&v!==null&&s!==null;
-  if(r.scen){r.wins=n*(s/100)*(r.cgap/100);r.rev=r.wins*v}
-  r.count=[c,pr,pe].filter(Boolean).length;
-  r.econAny=['n','v','s','u'].some(function(id){return raw(id)!==''});
+  var mc=radio('m-choice'),mp=radio('m-price'),me=radio('m-perm');
+  var a=pct('ca',mc==='none'),b=pct('cb',mc==='none'),p=amt('pa',false,mp==='none'),q=amt('pb',true,mp==='none'),e=pct('ea',me==='none'),g=pct('eb',me==='none');
+  var n=amt('n'),v=amt('v'),u=pct('u'),idx=radio('pbasis')==='index',pv=amt('pv',false,idx),pd=amt('pd',false,idx,true);
+  var r={a:a,b:b,p:p,q:q,e:e,g:g,n:n,v:v,u:u,pv:pv,pd:pd,mc:mc,mp:mp,me:me};
+  r.c=mc!=='none'&&a!==null&&b!==null;r.pr=mp!=='none'&&p!==null&&q!==null;r.pe=me!=='none'&&e!==null&&g!==null;
+  r.cgap=r.c?a-b:null;r.pgap=r.pr?(p/q-1)*100:null;r.egap=r.pe?e-g:null;
+  r.max=u!==null?Math.min(20,u):20;r.capped=u!==null&&u<20;
+  if(shift>r.max)shift=r.max;r.s=shift;
+  r.scen=r.c&&n!==null&&v!==null;
+  if(r.scen){r.wins=n*(r.s/100)*(r.cgap/100);r.rev=r.wins*v;r.tiers=[5,10,15].map(function(t){var w=n*(t/100)*(r.cgap/100);return {t:t,over:t>r.max,w:w,rev:w*v}})}
+  r.pscen=!idx&&pv!==null&&pd!==null;if(r.pscen)r.prev=pv*pd;
+  r.count=[r.c,r.pr,r.pe].filter(Boolean).length;
+  r.est=[[r.c,mc],[r.pr,mp],[r.pe,me]].filter(function(x){return x[0]&&x[1]==='est'}).length;
   return r;
  }
  function bars(x,y,la,lb,isPct){var m=isPct?100:Math.max(x,y)||1;function one(val,l,cls){var w=Math.max(0,Math.min(100,val/m*100));return '<div class="bar '+cls+'"><div class="bl"><span>'+esc(l)+'</span><b>'+(isPct?fmt(val)+'%':(radio('pbasis')==='index'?fmt(val,2):money(val)))+'</b></div><div class="tr"><span style="width:'+w.toFixed(1)+'%"></span></div></div>'}
   return '<div class="bars" role="img" aria-label="'+esc(la+' '+(isPct?fmt(x)+'%':fmt(x))+', '+lb+' '+(isPct?fmt(y)+'%':fmt(y)))+'">'+one(x,la,'b1')+one(y,lb,'b2')+'</div>'}
- function evid(s){var g=raw('model')==='b2b'?'B2B research':'consumer research';return '<aside class="ev"><p class="h">Context from published '+g+'</p><p class="fig">'+esc(s.fig)+'</p><p>'+esc(s.txt)+'</p><p><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.who)+'<span class="vh"> (opens in a new tab)</span></a></p><p class="lim">'+esc(s.lim)+'</p></aside>'}
- function lens(cls,name,metric,unit,chart,body,src){return '<section class="lr '+cls+'"><div><p class="lr-n"><span class="dot" aria-hidden="true"></span>'+name+'</p>'+metric+(unit?'<p class="lr-u">'+unit+'</p>':'')+chart+'</div><div class="lr-b">'+body+'</div>'+evid(src)+'</section>'}
  function three(sign,pos,neg,zero){return sign>0?pos:sign<0?neg:zero}
+ function quality(m){return m==='est'?'Indicative, based on your estimate':'Reported figures'}
+
+ // the scenario sentence and figures, shared by the summary and the scenario section
+ function scenText(r){var m=MODELS[raw('model')]||MODELS.b2b,w=r.wins;
+  return {big:smoney(r.rev),lab:r.rev<0?'Illustrative change in annual revenue':'Illustrative additional annual revenue',
+   line:'If '+fmt(r.s)+'% of your annual '+m.opp+' moved into the group already familiar with your brand, assuming current '+m.rates+' and '+m.val+' held.',
+   wins:(w===0?'No change in expected wins':fmt(Math.abs(w))+(w<0?' fewer':' more')+' expected '+(Math.abs(w)===1?'win':'wins')+' a year'),
+   work:fmt(r.n,0)+' opportunities × '+fmt(r.s)+'% moving × '+signed(r.cgap)+' pp gap = '+fmt(Math.abs(w))+(w<0?' fewer':' more')+' wins, × '+money(r.v)+' per win = '+smoney(r.rev)+'.'}}
+
+ function reading(r,goal){var m=MODELS[raw('model')]||MODELS.b2b,out=[],first='';
+  if(!r.count)return '<p>You haven’t measured Choice, Price or Permission yet, which is common. Each reading below sets out the decision it could inform and the simplest way to get the&nbsp;evidence.</p>';
+  if(r.c){first=three(r.cgap,'Your figures suggest that familiarity with your brand has a potentially significant relationship with '+m.perf+'.','Your figures suggest that people who knew your brand beforehand chose it less often, which is worth understanding before you invest in being better known.','Your figures show no difference in '+m.metric+' between people who knew your brand and people who didn’t.')}
+  var pp=r.pr&&r.pgap>0.05,ep=r.pe&&r.egap>0,also=r.c&&r.cgap>0;
+  var tail=pp&&ep?'customers may place greater value on your offer and be more receptive to new propositions carrying your name.':pp?'customers may place greater value on your offer.':ep?'people may be more receptive to new propositions carrying your name.':'';
+  var lead=first;
+  if(tail)lead+=(lead?' There is also an indication that ':'Your figures indicate that ')+tail;
+  var negs=[];if(r.pr&&r.pgap<-0.05)negs.push('you realise a lower price than the comparable alternative');if(r.pe&&r.egap<0)negs.push('your brand made the new proposition less appealing');
+  if(negs.length)lead+=(lead?' On the other side, ':'Your figures show that ')+and(negs)+'.';
+  var flat=[];if(r.pr&&Math.abs(r.pgap)<=0.05)flat.push('realised prices are level');if(r.pe&&r.egap===0)flat.push('adding your brand made no difference to the new proposition');
+  if(flat.length)lead+=' '+and(flat).replace(/^./,function(c){return c.toUpperCase()})+'.';
+  out.push('<p>'+lead.trim()+'</p>');
+  var G={choice:['grow market share','understanding what makes your brand more likely to be chosen and how that advantage could be extended to more buyers','c','Choice'],
+   price:['protect margin','understanding where customers see value in your offer and why discounts are being given','pr','Price'],
+   newmkt:['enter a new market or launch a proposition','testing whether customers will act on your brand in that new space, beyond saying they like it','pe','Permission'],
+   position:['reposition the business','establishing which position customers would value and your competitors couldn’t easily claim',null,null]}[goal];
+  var gs='Given your ambition to '+G[0]+', we would prioritise '+G[1]+'.';
+  if(G[2]&&!r[G[2]])gs+=' The '+G[3]+' figures that would show this aren’t measured yet, so that is where we would start.';
+  out.push('<p>'+gs+'</p>');return out.join('')}
+
+ function lensBody(k,r){var m=MODELS[raw('model')]||MODELS.b2b,b2b=raw('model')==='b2b',idx=radio('pbasis')==='index',est,mm;
+  function blk(s,w,n){return '<h4>What your figures suggest</h4><p>'+s+'</p><h4>Why it matters commercially</h4><p>'+w+'</p><h4>What to establish next</h4><p>'+n+'</p>'}
+  function nm(dec,how){return '<h4>The decision it could inform</h4><p>'+dec+'</p><h4>How to get the evidence</h4><p>'+how+'</p>'}
+  if(k==='choice'){if(!r.c)return nm('Whether to invest in being known to more buyers, and which buyers matter most.',b2b?'Split last year’s won and lost deals by whether the buying group knew you before first contact. Shortlist inclusion is often the clearer first measure in B2B.':'Match people who preferred your brand before they shopped with people who didn’t, and compare what each group bought.');
+   est=r.mc==='est'?'Based on your estimate, ':'';
+   return blk(est+m.la.toLowerCase()+': '+fmt(r.a)+'%. '+m.lb+': '+fmt(r.b)+'%. '+three(r.cgap,'Being known appears to go with being chosen.','People who knew you beforehand chose you less often.','Being known made no difference to the rate.')+' The two groups may differ in deal size, sector or channel, so the gap shows a relationship. It doesn’t prove the brand caused it.',
+    three(r.cgap,'Brand familiarity may relate to buyer preference, conversion and how efficiently you win new business.','If familiarity is working against you, something in the promise or the experience may be putting people off.','If familiarity adds nothing, the brand may not be distinctive enough to influence the choice.'),
+    'Which buyer groups are you losing? Compare deal size, channel, sector and product mix, then establish what is stopping buyers from preferring you.')}
+  if(k==='price'){if(!r.pr)return nm('Whether you can hold or raise price without losing customers.','Compare realised net prices for equivalent offers, using transaction prices instead of list prices, and record why each discount was given.');
+   est=r.mp==='est'?'Based on your estimate, ':'';var pa=idx?fmt(r.p,2):money(r.p),pb=idx?fmt(r.q,2):money(r.q);
+   return blk(est+three(Math.round(r.pgap*10),'you realise '+fmt(r.pgap)+'% more than the comparable alternative after discounts ('+pa+' against '+pb+').','you realise '+fmt(Math.abs(r.pgap))+'% less than the comparable alternative after discounts ('+pa+' against '+pb+').','your realised price matches the comparable alternative ('+pa+').')+' Differences in features, terms and service can explain some or all of the gap.'+(idx?' Both indices need the same documented weighting.':''),
+    'Realised price differences may indicate an ability to defend margin, though differences in offer and terms can explain them.',
+    'What would let you defend or improve price without losing demand? Compare like-for-like offers and record the reason for every discount.')}
+  if(!r.pe)return nm('Which new product, service or market your brand could credibly carry.','Test the same concept with and without your brand on equivalent buyers, and ask for a sign-up or deposit instead of a rating.');
+  est=r.me==='est'?'Based on your estimate, ':'';var commit=radio('etype')==='commit';
+  return blk(est+fmt(r.e)+'% responded positively to the new proposition with your brand on it, against '+fmt(r.g)+'% without. '+(commit?'You measured actual commitment, which is the stronger evidence.':'You measured stated interest, which usually runs ahead of what people do.'),
+   three(r.egap,'A brand may lend credibility to an unfamiliar offer, or open an opportunity beyond what you sell today.','The idea may pull against what people expect from you, which is worth knowing before launch.','The brand isn’t helping this idea yet. A different offer, or a different brand architecture, might.'),
+   commit?'Check the result holds with a larger, more representative group before you invest.':'Which adjacent products, services or markets deserve investment? Ask for a real action, such as a sign-up or deposit, before scaling.')}
+
+ function recommend(r,goal){var pos=[],neg=[];
+  [['Choice',r.c,r.cgap],['Price',r.pr,r.pgap],['Permission',r.pe,r.egap]].forEach(function(x){if(x[1]){if(x[2]>0.05)pos.push(x[0]);else if(x[2]<-0.05)neg.push(x[0])}});
+  var h,b;
+  if(goal==='choice'&&r.c&&r.cgap>0){h='Make your brand part of your growth strategy';b='Your figures suggest there is commercial value in becoming better known among prospective buyers. We’d start by establishing what your brand contributes to buying decisions, where your competitive advantage lies and which changes could have the greatest impact on sales performance.'}
+  else if(goal==='choice'){h='Find out what your brand contributes to winning business';b='Your figures don’t yet show that being known helps you win. Before committing investment, we’d establish how buyers choose in your category, where your brand helps or holds you back, and what would change the outcome.'}
+  else if(goal==='price'&&r.pr&&r.pgap>0.05){h='Protect the value customers already pay for';b='Your figures suggest customers may pay more for your offer than for the alternative. We’d start by establishing what they are paying for, which advantages are given away in discounts and how to defend them.'}
+  else if(goal==='price'){h='Establish what customers would pay more for';b='Your figures don’t yet show a price advantage. We’d start by finding out where customers see value, why discounts are given and what would let you hold price.'}
+  else if(goal==='newmkt'&&r.pe&&r.egap>0){h='Test how far your brand can take you';b='Your figures suggest your brand makes a new proposition more appealing. Before committing investment, we’d test whether customers will act on that interest, and shape the proposition they would buy.'}
+  else if(goal==='newmkt'){h='Test how far your brand can take you';b='Your figures don’t yet show whether your brand helps a new proposition. We’d test real demand, with sign-ups or orders, before you commit investment.'}
+  else {h='Decide what your business should be known for';b='We’d develop competing positions, set out the commercial consequences of each and agree the one to take to market. '+(r.count?'Your figures give us a starting point for what the brand already earns.':'Measuring Choice, Price and Permission first would show what the brand already earns.')}
+  if(pos.length&&neg.length)b+=' Your signals point in different directions: '+and(pos)+' '+(pos.length>1?'look':'looks')+' stronger, '+and(neg)+' weaker. That trade-off is worth understanding before you choose where to invest.';
+  return {h:h,b:b}}
+
+ function status(r){var miss=[];if(!r.c)miss.push('Choice');if(!r.pr)miss.push('Price');if(!r.pe)miss.push('Permission');
+  if(!r.count)return 'Nothing measured yet. Each reading below shows what to collect first.';
+  var src=r.est===0?'reported figures':r.est===r.count?'your estimates':'reported figures and estimates';
+  return words(r.count)+' '+(r.count>1?'dimensions':'dimension')+' calculated from '+src+'; comparable groups and your brand’s independent contribution still to be established.'+(miss.length?' Not yet measured: '+and(miss)+'.':'')}
 
  function render(){
-  setModelLabels();setPriceBasis();
+  setModelLabels();setPriceBasis();setModes();
   var r=compute(),m=MODELS[raw('model')]||MODELS.b2b,model=raw('model'),grp=model==='b2b'?'b2b':'consumer',goal=raw('goal')||'choice',idx=radio('pbasis')==='index';
-  var name=raw('name'),scopeLbl=SCOPES[raw('scope')]||'',note=raw('scopeNote');
-  var title=(name||'Your business')+(note?', '+note:'');
-  var modeLbl=mode==='example'?'<span class="ill">Illustrative example, fictional figures</span>':mode==='mixed'?'<span class="ill">Illustrative example with some figures changed</span>':'Your figures';
-  var cbody,pbody,ebody,etype=radio('etype');
-  // Choice
-  if(r.c){var cs=r.cgap;cbody='<p>'+three(cs,'In your figures, people who knew the brand beforehand convert more often. Before giving the brand the credit, check whether the two groups differ in size, sector or the channel they came through.','The group that knew the brand beforehand converts less often. Look at whether the promise, the experience or the kind of customer explains the gap.','Both groups convert at the same rate. Check the sample size, and whether the brand is distinctive enough to influence choice at all.')+'</p><h4>Watch for</h4><p>Familiar buyers can differ in other ways, such as larger accounts, warmer referrals or better distribution. The gap is an observation, and it doesn’t prove the brand caused it.</p><h4>What to do next</h4><p>Match the groups on deal size, sector and source, then compare again. If the gap holds, you know what being known is worth at the point of choice.</p>'}
-  else cbody='<p>'+(model==='b2b'?'Pull won and lost deals from your CRM and split them by whether the buying group knew you before first contact. Shortlist inclusion is often the better first measure in B2B, because that is where familiarity tends to show.':'Use panel or survey data to match people who preferred your brand before they shopped with people who didn’t, then compare what each group bought. Purchase preference is the better first measure for most consumer businesses.')+'</p><h4>Why it matters</h4><p>Choice is where a brand earns preference and conversion. Without a with-and-without comparison, any figure for it is a guess.</p>';
-  // Price
-  if(r.pr){var ps=r.pgap;pbody='<p>'+three(Math.round(ps*10),'Your offer sells for more than the comparator after discounts. Separate what the brand earns from differences in features, terms, service and cost before calling it a premium.','Your offer sells for less than the comparator. Find out whether the discount is a deliberate choice, a sign that the offer looks weaker, or the price of winning the business.','Realised prices are level. A useful next question is whether customers would stay if a competitor cut its price.')+'</p><h4>Watch for</h4><p>This is a difference in realised price. It isn’t a pure brand premium or a margin, and it can’t tell you how demand would respond to a price change.'+(idx?' Check that both indices use the same documented weighting.':'')+'</p><h4>What to do next</h4><p>Record the reason for each discount and compare equivalent offers with service and fulfilment held constant.</p>'}
-  else pbody='<p>Compare realised net prices for equivalent offers, using transaction prices instead of list prices, and record why each discount was given. If there is no fair comparator, a price-sensitivity study is the better first step.</p><h4>Why it matters</h4><p>Price is where a brand captures the value it creates. Discounts that nobody needed to give are usually the first place to look.</p>';
-  // Permission
-  if(r.pe){var es=r.egap;ebody='<p>'+three(es,'The brand makes the new offer more appealing in this test. Before backing it, find out whether people will commit with a sign-up, a deposit or an order.','The brand makes the offer less appealing here. The idea may pull against what people expect from you, which is worth knowing before launch.','Adding the brand made no difference. A different offer, or a different brand architecture, might create more demand.')+' '+(etype==='commit'?'You measured actual commitment, which is the stronger evidence.':'You measured stated interest, which usually runs ahead of what people do.')+'</p><h4>Watch for</h4><p>A concept test isn’t a sales forecast. Both versions need the same audience, measure and sample design, ideally randomised.</p><h4>What to do next</h4><p>'+(etype==='commit'?'Check the result holds with a larger or more representative group before you invest.':'Repeat the test with a meaningful action attached, such as a sign-up or a deposit.')+'</p>'}
-  else ebody='<p>Test the same concept with and without your brand on equivalent buyers. Where you can, ask for a commitment such as a sign-up or a deposit instead of a rating.</p><h4>Why it matters</h4><p>Permission is what customers would trust the business to offer next. It decides how far the brand can carry you into a new market or proposition.</p>';
-  var cv=r.c?'<p class="lr-v">'+signed(r.cgap)+' pp</p>':'<p class="lr-v nd">No comparable figures</p>';
-  var pv=r.pr?'<p class="lr-v">'+signed(r.pgap)+'%</p>':'<p class="lr-v nd">No comparable figures</p>';
-  var ev=r.pe?'<p class="lr-v">'+signed(r.egap)+' pp</p>':'<p class="lr-v nd">No comparable figures</p>';
-  var supplied=[],calc=[],need=[];
-  [['Choice',r.c],['Price',r.pr],['Permission',r.pe]].forEach(function(x){(x[1]?supplied:need).push(x[0])});
-  function and(l){return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1]}
-  var supTxt=supplied.length?'Figures for '+and(supplied)+(r.scen?', plus the economics':''):(r.scen?'The economics':'No figures yet');
-  var calcTxt=supplied.length?(supplied.length>1?'Differences for ':'A difference for ')+and(supplied)+(r.scen?', and a revenue scenario':''):'Nothing yet';
-  if(!r.scen&&r.econAny)need.push('the rest of the economics');
-  var needTxt=need.length?and(need).replace(/^./,function(c){return c.toUpperCase()}):'Nothing in this assessment';
-  // scenario
-  var scen;
-  if(r.scen){var w=r.wins,neg=w<0;scen='<div><h3>If more of your opportunities came from people who know you</h3><p class="big">'+(neg?'−':r.rev>0?'+':'')+money(Math.abs(r.rev))+'</p><p>'+(w===0?'No change in expected wins':fmt(Math.abs(w))+(neg?' fewer':' more')+' expected '+(Math.abs(w)===1?'win':'wins')+' a year')+(neg?', so gross revenue would fall':'')+'.</p></div><div><p>This assumes '+fmt(r.s)+'% of your '+fmt(r.n,0)+' yearly opportunities move into the group that already knows you, and that both conversion rates stay where they are.</p><p class="wk">'+fmt(r.n,0)+' opportunities × '+fmt(r.s)+'% moving × '+signed(r.cgap)+' pp gap = '+fmt(Math.abs(w))+(w<0?' fewer':' more')+' wins, × '+money(r.v)+' per win = '+(r.rev<0?'−':'')+money(Math.abs(r.rev))+'.</p><p class="wk">Gross revenue before costs. You chose the shift, so treat this as a sensitivity. It doesn’t forecast what brand investment would achieve.</p></div>'}
-  else scen='<div><h3>If more of your opportunities came from people who know you</h3><p>'+(r.c?'Add yearly opportunities, net revenue per win and the shift you want to test to see the revenue sensitivity.':'This needs both Choice figures, plus yearly opportunities, net revenue per win and the shift you want to test.')+'</p></div><div><p class="wk">No uplift is ever assumed. The calculation only uses figures you enter.</p></div>';
-  var nx=NEXT[goal]||NEXT.choice,broad=(raw('scope')==='portfolio'&&(goal==='choice'||goal==='price'))?' Across a whole portfolio, a full brand and competitive strategy may fit better.':'';
-  var html='<p class="rp-k">'+modeLbl+'<span>'+esc(scopeLbl)+' · '+esc({b2b:'B2B',b2c:'Consumer',sub:'Subscription',mixed:'Mixed portfolio'}[model]||'')+'</span></p>'+
-   '<h2 class="rp-t" id="rp-t" tabindex="-1">'+esc(title)+': commercial assessment</h2>'+
-   '<p class="rp-s">'+r.count+' of 3 lenses have comparable figures. Each difference is an observed comparison from your inputs. None of them is a valuation of your brand, and they are never added together.</p>'+
-   '<div class="rp-3"><div><h3>You supplied</h3><p>'+supTxt+'</p></div><div><h3>We calculated</h3><p>'+calcTxt+'</p></div><div><h3>Still needs evidence</h3><p>'+needTxt+'</p></div></div>'+
-   lens('l-choice','Choice',cv,r.c?'Percentage-point difference in conversion':'',r.c?bars(r.a,r.b,m.la,m.lb,true):'',cbody,SRC[grp].choice)+
-   lens('l-price','Price',pv,r.pr?'Relative difference in realised price':'',r.pr?bars(r.p,r.q,idx?'Your index':'Your realised price',idx?'Comparator index':'Comparable alternative',false):'',pbody,SRC[grp].price)+
-   lens('l-perm','Permission',ev,r.pe?'Percentage-point difference in positive response':'',r.pe?bars(r.e,r.g,'With your brand','Without your brand',true):'',ebody,SRC[grp].perm)+
-   '<div class="scn">'+scen+'</div>'+
-   '<div class="nx"><p class="k">Where we would start</p><h3><a href="'+nx.href+'">'+nx.p+'</a></h3><p>'+nx.d+broad+'</p><p class="small">A starting point based on the priority you chose. We agree the brief together, and nobody has to buy a product first. If you have a live brief with a lot riding on it, talk to us about the full commission.</p>'+
-   '<div class="acts"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my assessment</button><button class="tb" type="button" id="cp">Copy assessment</button><button class="tb" type="button" id="pr">Print or save as PDF</button></div><p class="st" id="cp-st" role="status"></p></div>'+
-   '<p class="rp-f">Calculated in your browser from what you entered, with no live market data and no independent check. It is an initial indication, not advice on a company we have researched. For a reading of your competitive position from the studio, <a class="tl" href="/free-tools/opportunity-snapshot/?from=assessment">request an Opportunity Snapshot</a>.</p>';
-  var out=$('#report-body');var dqWasOpen=$('#dq')&&!$('#dq').hidden;
-  out.innerHTML=html;
-  // summary text for copy and enquiry
-  A._r=r;A._sum=summary(r,title,scopeLbl,goal,nx,false);
-  $('#cp').addEventListener('click',function(){copyText(summary(r,title,scopeLbl,goal,nx,true),$('#cp-st'));track('assessment_copied',props(r))});
+  var name=raw('name')||(mode==='own'?'Your business':'Example technology brand'),modelLbl={b2b:'B2B',b2c:'Consumer',sub:'Subscription',mixed:'Mixed portfolio'}[model]||'';
+  var dataLbl=mode==='example'?'Example figures':mode==='mixed'?'Example figures, partly changed':(r.est?'Your figures, including estimates':'Your figures');
+  var H='<p class="rp-k">'+(mode!=='own'?'<span class="ill">Illustrative example, fictional figures</span>':'<span>Brand Value Assessment</span>')+'<span>'+esc(SCOPES[raw('scope')]||'')+'</span></p>'+
+   '<h2 class="rp-t" id="rp-t" tabindex="-1">Your brand’s commercial potential</h2><p class="rp-m">'+esc(name+(raw('scopeNote')?', '+raw('scopeNote'):''))+' · '+modelLbl+' · '+dataLbl+'</p>';
+  // 1. headline
+  var S;
+  if(r.scen){S=scenText(r);H+='<div class="hl"><p class="big" id="hl-big">'+S.big+'</p><p class="hl-l" id="hl-l">'+S.lab+'</p><p id="hl-t">'+S.line+'</p></div>'}
+  else if(r.count){var pick=({choice:'c',price:'pr',newmkt:'pe'}[goal]),k=r[pick]?pick:(r.c?'c':r.pr?'pr':'pe'),L=k==='c'?['Choice',signed(r.cgap)+' pp','Observed difference in '+m.metric]:k==='pr'?['Price',signed(r.pgap)+'%','Observed difference in realised price']:['Permission',signed(r.egap)+' pp','Difference in proposition appeal'];
+   H+='<div class="hl"><p class="big">'+L[1]+'</p><p class="hl-l">'+L[2]+'</p><p>Your strongest measured signal, in '+L[0]+'. Add the economics to see what a Choice difference could mean in revenue.</p></div>'}
+  else H+='<div class="hl hl-n"><p class="big">Not yet measured</p><p>Start with the decision, then the evidence. The readings below set out what to collect for each part of the Advantage Map, and a <a class="tl" href="/free-tools/opportunity-snapshot/?from=assessment">free Opportunity Snapshot</a> can give you an outside view while you&nbsp;do.</p></div>';
+  function sig(cls,nm,ok,val,lab,md){return '<div class="sg '+cls+'"><p class="sg-n"><span class="dot" aria-hidden="true"></span>'+nm+'</p>'+(ok?'<p class="sg-v">'+val+'</p><p class="sg-l">'+lab+(md==='est'?'<br><span class="sg-e">Indicative, your estimate</span>':'')+'</p>':'<p class="sg-v nd">Not yet measured</p>')+'</div>'}
+  H+='<div class="sgs">'+sig('l-choice','Choice',r.c,r.c&&signed(r.cgap)+' pp','Observed '+m.metric+' difference',r.mc)+sig('l-price','Price',r.pr,r.pr&&signed(r.pgap)+'%','Realised price difference',r.mp)+sig('l-perm','Permission',r.pe,r.pe&&signed(r.egap)+' pp','Difference in proposition appeal',r.me)+'</div>';
+  H+='<div class="rd"><h3>Our initial reading</h3>'+reading(r,goal)+'<p class="rd-c">'+(r.scen?'Illustrative scenario based on supplied figures. ':'')+'The observed differences do not establish causation or forecast the return from brand investment.</p><p class="rd-s"><b>Evidence</b> '+status(r)+'</p></div>';
+  // 2. scenarios
+  var sc='';
+  if(r.scen){S=S||scenText(r);
+   sc+='<div class="scb"><h3>The commercial potential of being known</h3><p>Based on '+fmt(r.n,0)+' annual '+m.opp+', a '+money(r.v)+' '+m.perval+' and the observed '+fmt(Math.abs(r.cgap))+' percentage-point '+(r.cgap<0?'deficit':'difference')+' in '+m.metric+'.</p>'+
+    '<div class="sl"><label for="sc-s">Share of opportunities moving into the familiar group: <b id="sc-o">'+fmt(r.s)+'%</b></label><input type="range" id="sc-s" min="0" max="'+r.max+'" step="1" value="'+r.s+'" list="sc-ticks"><datalist id="sc-ticks">'+[0,5,10,15,20].filter(function(t){return t<=r.max}).map(function(t){return '<option value="'+t+'"></option>'}).join('')+'</datalist><p class="sl-r"><span id="sc-w">'+S.wins+'</span> · <b id="sc-r">'+S.big+'</b></p></div>'+
+    '<div class="tiers">'+r.tiers.map(function(t){return '<div'+(t.over?' class="over"':'')+'><p class="t-s">'+t.t+'% shift</p>'+(t.over?'<p class="t-w">Above your unfamiliar share</p>':'<p class="t-w">'+fmt(t.w)+' expected '+(Math.abs(t.w)===1?'win':'wins')+'</p><p class="t-r">'+smoney(t.rev)+'</p>')+'</div>'}).join('')+'</div>'+
+    '<p class="wk" id="sc-k">'+S.work+'</p><p class="wk">Assumes opportunity volume, '+m.rates+', mix and '+m.val+' stay as they are. Gross revenue before costs, not profit or brand return. '+(r.capped?'The shift is capped at the '+fmt(r.u)+'% of opportunities that don’t know you today.':'You haven’t said what share of opportunities don’t know you today, so this assumes there are enough of them to move.')+' It doesn’t forecast what brand investment would achieve.</p></div>'}
+  else if(r.c)sc+='<div class="scb"><h3>The commercial potential of being known</h3><p>Add your yearly '+m.opp+' and net revenue per win under the economics to see what this Choice difference could mean in revenue.</p></div>';
+  if(r.pscen)sc+='<div class="scb"><h3>If your realised price changed</h3><p class="big">'+smoney(r.prev)+'</p><p class="wk">'+fmt(r.pv,0)+' units or contracts × '+smoney(r.pd)+' per unit = '+smoney(r.prev)+' a year. Assumes volume holds. It doesn’t estimate how demand would respond, or how much of any premium comes from the brand.</p></div>';
+  if(sc)H+='<div class="scn2"><p class="sec-k">Scenarios</p>'+sc+(r.scen&&r.pscen?'<p class="wk">The two scenarios can overlap, so we never add them together.</p>':'')+'</div>';
+  // 3. lens readings
+  function lens(cls,k,nmv,ok,val,unit,chart,md){return '<section class="lr '+cls+'"><div><p class="lr-n"><span class="dot" aria-hidden="true"></span>'+nmv+'</p>'+(ok?'<p class="lr-v">'+val+'</p><p class="lr-u">'+unit+'<br><span class="q">'+quality(md)+'</span></p>'+chart:'<p class="lr-v nd">Not yet measured</p>')+'</div><div class="lr-b">'+lensBody(k,r)+'</div></section>'}
+  H+='<div class="lrs"><p class="sec-k">The three readings</p>'+
+   lens('l-choice','choice','Choice',r.c,r.c&&signed(r.cgap)+' pp','Percentage-point difference in '+m.metric,r.c?bars(r.a,r.b,m.la,m.lb,true):'',r.mc)+
+   lens('l-price','price','Price',r.pr,r.pr&&signed(r.pgap)+'%','Relative difference in realised price',r.pr?bars(r.p,r.q,idx?'Your index':'Your realised price',idx?'Comparator index':'Comparable alternative',false):'',r.mp)+
+   lens('l-perm','perm','Permission',r.pe,r.pe&&signed(r.egap)+' pp','Difference in positive response, '+(radio('etype')==='commit'?'commitment':'stated interest'),r.pe?bars(r.e,r.g,'With your brand','Without your brand',true):'',r.me)+'</div>';
+  // 4. research
+  function ev(sx,nmv){return '<div class="ev"><p class="h">'+nmv+'</p><p class="fig">'+esc(sx.fig)+'</p><p>'+esc(sx.txt)+'</p><p><a href="'+sx.url+'" target="_blank" rel="noopener">'+esc(sx.who)+'<span class="vh"> (opens in a new tab)</span></a></p><p class="lim">'+esc(sx.lim)+'</p></div>'}
+  H+='<div class="res"><h3>The research behind the Advantage Map</h3><p>Published '+(grp==='b2b'?'B2B':'consumer')+' research that gives each part of the framework its context. It isn’t evidence about your&nbsp;business.</p><div class="evs">'+ev(SRC[grp].choice,'Choice')+ev(SRC[grp].price,'Price')+ev(SRC[grp].perm,'Permission')+'</div>'+
+   '<details class="how"><summary>How each measure is calculated</summary><p><b>Choice</b> is your '+m.metric+' with prior familiarity minus the rate without it, in percentage points.</p><p><b>Price</b> is your realised price divided by the comparable price, minus one, as a percentage. Indices are treated the same way, on the same basis.</p><p><b>Permission</b> is the positive response with your brand minus the response without it, in percentage points, labelled as stated interest or commitment.</p><p><b>The Choice scenario</b> multiplies yearly opportunities by the share that moves, then by the win-rate difference, to give expected wins, and multiplies those by net revenue per win. Fractional wins are kept until the end. The three readings are never added together, because they can&nbsp;overlap.</p></details></div>';
+  // 5. recommendation
+  var rc=recommend(r,goal),nx=NEXT[goal]||NEXT.choice,broad=(raw('scope')==='portfolio'&&(goal==='choice'||goal==='price'))?' Across a whole portfolio, a full brand and competitive strategy may fit better.':'';
+  H+='<div class="nx"><p class="k">Our recommendation for your business</p><h3>'+rc.h+'</h3><p>'+rc.b+'</p><p>We can explore these results with you and establish where a more substantial piece of strategy could make a commercial&nbsp;difference.</p>'+
+   '<div class="acts"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my results</button><a class="tb" href="/free-tools/opportunity-snapshot/?from=assessment">Request a personalised Opportunity Snapshot</a></div>'+
+   '<p class="small">Where we’d start: <a href="'+nx.href+'">'+nx.p+'</a>, which '+nx.d+broad+' We agree the brief together, and nobody has to buy a product first.</p>'+
+   '<div class="acts tbs"><button class="tb" type="button" id="cp">Copy my results</button><button class="tb" type="button" id="pr">Print or save as PDF</button></div><p class="st" id="cp-st" role="status"></p></div>'+
+   '<p class="rp-f">Calculated in your browser from what you entered, with no live market data and no independent check. It is an initial indication, not advice on a company we have researched.</p>';
+  var out=$('#report-body'),dqWasOpen=$('#dq')&&!$('#dq').hidden;out.innerHTML=H;
+  A._r=r;
+  $('#cp').addEventListener('click',function(){copyText(summary(A._r,true),$('#cp-st'));track('assessment_copied',props(A._r))});
   $('#pr').addEventListener('click',function(){window.print()});
-  $('#dq-open').addEventListener('click',function(){var d=$('#dq');d.hidden=false;this.setAttribute('aria-expanded','true');syncShare();d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#dq-name').focus({preventScroll:true});track('assessment_enquiry_started',props(r))});
+  $('#dq-open').addEventListener('click',function(){var d=$('#dq');d.hidden=false;this.setAttribute('aria-expanded','true');syncShare();d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#dq-name').focus({preventScroll:true});track('assessment_enquiry_started',props(A._r))});
   if(dqWasOpen)$('#dq-open').setAttribute('aria-expanded','true');
+  var sl=$('#sc-s');if(sl)sl.addEventListener('input',function(){shift=Number(sl.value);var r2=compute();A._r=r2;var t=scenText(r2);$('#sc-o').textContent=fmt(r2.s)+'%';$('#sc-w').textContent=t.wins;$('#sc-r').textContent=t.big;$('#sc-k').textContent=t.work;$('#hl-big').textContent=t.big;$('#hl-l').textContent=t.lab;$('#hl-t').textContent=t.line;syncShare()});
   syncShare();
-  var bt=$('#build-st');if(bt)bt.textContent=r.count+' of 3 lenses have figures.';
+  var bt=$('#build-st');if(bt)bt.textContent=r.count+' of 3 measured. A result works with any number, including none.';
  }
- function summary(r,title,scopeLbl,goal,nx,withFigures){
-  var L=['More & Other: commercial value assessment',title,(mode==='own'?'Your figures':'Illustrative example'+(mode==='mixed'?' with some figures changed':'')),'Scope: '+scopeLbl,'Priority: '+GOALS[goal],r.count+' of 3 lenses have comparable figures'];
-  if(withFigures){L.push('Choice: '+(r.c?signed(r.cgap)+' pp ('+fmt(r.a)+'% vs '+fmt(r.b)+'%)':'no comparable figures'));
-   L.push('Price: '+(r.pr?signed(r.pgap)+'%':'no comparable figures'));
-   L.push('Permission: '+(r.pe?signed(r.egap)+' pp ('+fmt(r.e)+'% vs '+fmt(r.g)+'%)':'no comparable figures'));
-   if(r.scen)L.push('Choice sensitivity: '+signed(r.wins)+' expected wins, '+(r.rev<0?'−':'')+money(Math.abs(r.rev))+' gross revenue (a scenario, not a forecast)')}
-  L.push('Suggested starting point: '+nx.p);L.push('Observed comparisons from the inputs above. Not a brand valuation, a forecast or proof of cause.');
+ function summary(r,withFigures){var goal=raw('goal')||'choice',m=MODELS[raw('model')]||MODELS.b2b,rc=recommend(r,goal),nx=NEXT[goal]||NEXT.choice;
+  var L=['More & Other: Brand Value Assessment',(raw('name')||'Your business')+(raw('scopeNote')?', '+raw('scopeNote'):''),(mode==='own'?'Your figures':'Illustrative example'+(mode==='mixed'?' with some figures changed':'')),'Scope: '+SCOPES[raw('scope')],'Commercial model: '+({b2b:'B2B',b2c:'Consumer',sub:'Subscription',mixed:'Mixed portfolio'}[raw('model')]),'Priority: '+GOALS[goal],'Evidence: '+status(r)];
+  if(withFigures){L.push('Choice: '+(r.c?signed(r.cgap)+' pp ('+fmt(r.a)+'% vs '+fmt(r.b)+'%), '+quality(r.mc).toLowerCase():'not yet measured'));
+   L.push('Price: '+(r.pr?signed(r.pgap)+'%, '+quality(r.mp).toLowerCase():'not yet measured'));
+   L.push('Permission: '+(r.pe?signed(r.egap)+' pp ('+fmt(r.e)+'% vs '+fmt(r.g)+'%), '+(radio('etype')==='commit'?'commitment':'stated interest')+', '+quality(r.me).toLowerCase():'not yet measured'));
+   if(r.scen)L.push('Choice scenario: '+fmt(r.s)+'% shift, '+signed(r.wins)+' expected wins, '+smoney(r.rev)+' gross revenue a year (illustrative, not a forecast)');
+   if(r.pscen)L.push('Price scenario: '+smoney(r.prev)+' a year if volume holds (illustrative)')}
+  L.push('Our recommendation: '+rc.h);L.push('Where we’d start: '+nx.p);L.push('Observed comparisons from the inputs above. Not a brand valuation, a forecast or proof of cause.');
   return L.join('\n')}
- function props(r){return {model:raw('model'),scope:raw('scope'),priority:raw('goal'),valid_lenses:r.count,data_mode:mode==='own'?'own':mode==='mixed'?'mixed':'example',entry_route:entry()}}
-
+ function props(r){return {model:raw('model'),scope:raw('scope'),priority:raw('goal'),valid_lenses:r.count,estimates:r.est,data_mode:mode,entry_route:entry()}}
  function syncShare(){var box=$('#dq-share'),lab=box&&box.closest('.ck');if(!box)return;var demo=mode!=='own';
   box.disabled=demo;if(demo)box.checked=false;lab.setAttribute('aria-disabled',demo?'true':'false');
-  $('#dq-share-n').textContent=demo?'Example figures are never sent. Use your own figures to share results.':'Off unless you tick it. We would receive the differences and the scenario, not the figures you typed.';
-  var r=A._r;if(!r)return;var goal=raw('goal')||'choice',nx=NEXT[goal]||NEXT.choice;
-  $('#dq-sum').textContent=summary(r,(raw('name')||'Your business')+(raw('scopeNote')?', '+raw('scopeNote'):''),SCOPES[raw('scope')],goal,nx,box.checked)}
+  $('#dq-share-n').textContent=demo?'Example figures are never sent. Use your own figures to share results.':'Off unless you tick it. We would receive the differences, scenarios and context, not the figures you typed.';
+  if(A._r)$('#dq-sum').textContent=summary(A._r,box.checked)}
 
- function setMode(m){mode=m;var s=$('#exs');s.setAttribute('data-mode',m);
-  $('#exs-t').innerHTML=m==='example'?'<span class="lg">Illustrative example: a fictional enterprise technology business. Every figure below is invented.</span><span class="sm">Illustrative example. Every figure is invented.</span>':m==='mixed'?'<span class="lg">You’ve changed some example figures. The result stays labelled illustrative until you clear the example.</span><span class="sm">Example figures, partly changed by you.</span>':'<span class="lg">Your own assessment. Leave anything blank that you don’t have.</span><span class="sm">Your own figures.</span>';
-  $('#exs-own').hidden=m==='own';$('#exs-ex').hidden=m==='example'}
- function fill(v){Object.keys(v).forEach(function(k){if(k==='pbasis'||k==='etype')setRadio(k,v[k]);else setVal(k,v[k])});choiceStore={};lastModel=raw('model')}
- function clearAll(){['name','scopeNote','ca','cb','pa','pb','ea','eb','n','v','s','u'].forEach(function(id){setVal(id,'')});setRadio('pbasis','money');setRadio('etype','stated');choiceStore={};lastModel=raw('model')}
+ function snapshot(){var o={shift:shift};TEXT.forEach(function(k){o[k]=raw(k)});RADIOS.forEach(function(k){o[k]=radio(k)});return o}
+ function fill(v){TEXT.forEach(function(k){if(k in v)setVal(k,v[k])});RADIOS.forEach(function(k){if(k in v)setRadio(k,v[k])});if('shift' in v)shift=v.shift;choiceStore={};lastModel=raw('model')}
+ function setMode(m){mode=m;var s=$('#exs');s.hidden=m==='own';s.setAttribute('data-mode',m);
+  $('#exs-t').innerHTML=m==='example'?'<span class="lg">Example: a fictional enterprise technology business. Every figure is invented.</span><span class="sm">Example. Every figure is invented.</span>':'<span class="lg">You’ve changed some example figures. The result stays labelled as an example.</span><span class="sm">Example, partly changed.</span>'}
+ function showExample(){if(mode==='own')stash=snapshot();fill(EX);setMode('example');render();track('example_viewed',{entry_route:entry()})}
+ function backToOwn(){fill(stash||{});setMode('own');render();track('own_data_started',{entry_route:entry()})}
 
- $('#exs-own').addEventListener('click',function(){clearAll();setMode('own');render();track('own_data_started',{entry_route:entry()});F('name').focus()});
- $('#exs-ex').addEventListener('click',function(){fill(EX);setMode('example');render();track('example_viewed',{entry_route:entry(),restored:true})});
- // model change keeps separate Choice figures for each model and never reinterprets old ones
+ $('#go-ex').addEventListener('click',function(){showExample();$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#rp-t').focus({preventScroll:true})});
+ $('#go-own').addEventListener('click',function(e){e.preventDefault();if(mode!=='own')backToOwn();$('#af').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});F('name').focus({preventScroll:true})});
+ $('#exs-back').addEventListener('click',function(){backToOwn();F('name').focus()});
  F('model').addEventListener('change',function(){choiceStore[lastModel]={ca:raw('ca'),cb:raw('cb')};var nm=raw('model'),st=choiceStore[nm]||{ca:'',cb:''};setVal('ca',st.ca);setVal('cb',st.cb);
   $('#model-n').textContent=(st.ca||st.cb)?'We’ve brought back the Choice figures you entered for this model.':'Choice figures are kept separately for each commercial model, so this one starts blank.';lastModel=nm});
- $('#ec-tg').addEventListener('click',function(){var w=$('#ecw'),open=w.hidden;w.hidden=!open;this.setAttribute('aria-expanded',String(open));this.textContent=open?'Hide the economics':'Add the economics';if(open)F('n').focus()});
- A.addEventListener('input',function(e){if(!e.target.matches('input,select,textarea'))return;
+ A.addEventListener('input',function(e){if(!e.target.matches('#af input,#af select,#af textarea'))return;
   if(!started){started=true;track('assessment_start',{entry_route:entry(),data_mode:mode})}
-  if(mode==='example'&&e.target.id!=='dq-share'&&!e.target.closest('#dq')){setMode('mixed')}
-  if(!e.target.closest('#dq'))render()});
- A.addEventListener('change',function(e){if(e.target.name==='pbasis'||e.target.name==='etype'){if(mode==='example')setMode('mixed');render()}});
- $('#build').addEventListener('click',function(){render();var t=$('#rp-t');$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true});
+  if(mode==='example')setMode('mixed');render()});
+ A.addEventListener('change',function(e){if(e.target.matches('#af input[type=radio]')){if(mode==='example')setMode('mixed');render()}});
+ $('#build').addEventListener('click',function(){render();$('#report').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('#rp-t').focus({preventScroll:true});
   var r=A._r;track('assessment_built',props(r));if(!built){built=true;track('assessment_result_viewed',props(r))}});
- // report viewed when it scrolls into sight
  if('IntersectionObserver' in window){var seen=false,io=new IntersectionObserver(function(es){if(!seen&&es[0].isIntersecting){seen=true;track('assessment_result_viewed',props(A._r));io.disconnect()}},{threshold:.15});io.observe($('#report'))}
 
- // enquiry
  var dq=$('#dq-form');
  $('#dq-share').addEventListener('change',syncShare);
  dq.addEventListener('submit',function(e){e.preventDefault();var out=$('#dq-out');out.classList.remove('err');
@@ -187,13 +255,13 @@ if(A){(function(){
   if(!nm.value.trim())bad=[nm,'Please add your name.'];else if(!validEmail(em.value.trim()))bad=[em,'Please check your email address.'];
   if(bad){var w=bad[0].closest('.fd');w.setAttribute('data-bad','');bad[0].setAttribute('aria-invalid','true');$('.er',w).textContent=bad[1];bad[0].focus();return}
   if($('[name=_gotcha]',dq).value)return;
-  syncShare();var fd=new FormData(dq);fd.append('assessment',$('#dq-sum').textContent);fd.append('topic','Commercial value assessment');fd.append('origin','assessment / '+entry());fd.append('_subject','Assessment enquiry from moreandother.com');
+  syncShare();var fd=new FormData(dq);fd.append('assessment',$('#dq-sum').textContent);fd.append('topic','Brand Value Assessment');fd.append('origin','assessment / '+entry());fd.append('_subject','Assessment enquiry from moreandother.com');
   var btn=$('button[type=submit]',dq);btn.disabled=true;out.textContent='Sending…';
   post(fd).then(function(){track('assessment_enquiry_submitted',Object.assign(props(A._r),{shared_results:$('#dq-share').checked}));
    $$('input,textarea,button',dq).forEach(function(x){x.disabled=true});out.textContent='Thank you. Your message is with us, and we’ll reply personally.'})
-  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, that didn’t send. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'">'+FALLBACK_EMAIL+'</a> and paste your assessment in. Use Copy assessment above to grab it.'})});
+  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, that didn’t send. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'">'+FALLBACK_EMAIL+'</a> and paste your results in. Use Copy my results above to grab them.'})});
 
- fill(EX);setMode('example');render();track('example_viewed',{entry_route:entry(),restored:false});
+ if(/[?&]example=1/.test(location.search))showExample();else{setMode('own');render()}
 })()}
 
 /* =================== Snapshot =================== */
