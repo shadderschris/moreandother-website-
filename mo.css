@@ -1329,3 +1329,8 @@ p,li,dd,td,figcaption,blockquote{text-wrap:pretty}
 @media (max-width:860px){.fya-s .fya{grid-template-columns:64px minmax(0,1fr);align-items:start}.fya-s .fya .m{width:64px;height:64px}}
 .fya-s .m polygon[style*="--saf"]{fill:var(--bone)!important}
 .fya-s .fya h2{max-width:12em}
+/* Small phones: banner text and legal tables stay inside the screen */
+.cctx{min-width:0;flex-basis:min(420px,100%)}
+@media (max-width:700px){.legal table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.legal th,.legal td{min-width:8.5em}}
+main h1,main h2,main h3,main p,main li,main blockquote{overflow-wrap:break-word}
+@media (max-width:420px){.pull p,.lq b{hyphens:auto;-webkit-hyphens:auto}.pull p{font-size:clamp(1.35rem,6.4vw,1.7rem)}}
