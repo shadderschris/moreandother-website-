@@ -1,4 +1,4 @@
-/* Brand Advantage: commercial value assessment and Snapshot request.
+/* Free tools: Brand Value Assessment and Opportunity Snapshot request.
    Arithmetic is deterministic and runs in the browser. Nothing entered here is stored or sent
    unless the visitor submits one of the forms, and analytics never receive figures. */
 (function(){'use strict';
@@ -44,8 +44,8 @@ if(A){(function(){
   }
  };
  var NEXT={
-  choice:{p:'Brand Advantage Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers value, which are vulnerable and which are underused, and what to change in the offer, the position or the experience.'},
-  price:{p:'Brand Advantage Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers pay for, which are being given away in discounts and which are underused.'},
+  choice:{p:'Competitive Strength Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers value, which are vulnerable and which are underused, and what to change in the offer, the position or the experience.'},
+  price:{p:'Competitive Strength Review',href:'/what-we-do/#pd-review',d:'We would establish which of your advantages customers pay for, which are being given away in discounts and which are underused.'},
   position:{p:'Positioning Futures',href:'/what-we-do/#pd-futures',d:'We would develop competing positions, set out the commercial consequences of each and agree the one to take to market.'},
   newmkt:{p:'Proof of Demand',href:'/what-we-do/#pd-demand',d:'If you already have an idea, we would test it with real customers and give you a recommendation to back it, change it or stop. If the opportunity is still open, we would start with growth and innovation strategy.'}
  };
@@ -128,7 +128,7 @@ if(A){(function(){
    '<div class="scn">'+scen+'</div>'+
    '<div class="nx"><p class="k">Where we would start</p><h3><a href="'+nx.href+'">'+nx.p+'</a></h3><p>'+nx.d+broad+'</p><p class="small">A starting point based on the priority you chose. We agree the brief together, and nobody has to buy a product first. If you have a live brief with a lot riding on it, talk to us about the full commission.</p>'+
    '<div class="acts"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my assessment</button><button class="tb" type="button" id="cp">Copy assessment</button><button class="tb" type="button" id="pr">Print or save as PDF</button></div><p class="st" id="cp-st" role="status"></p></div>'+
-   '<p class="rp-f">Calculated in your browser from what you entered, with no live market data and no independent check. It is an initial indication, not advice on a company we have researched. For a reading of your competitive position from the studio, <a class="tl" href="/brand-advantage/snapshot/?from=assessment">request a Brand Advantage Snapshot</a>.</p>';
+   '<p class="rp-f">Calculated in your browser from what you entered, with no live market data and no independent check. It is an initial indication, not advice on a company we have researched. For a reading of your competitive position from the studio, <a class="tl" href="/free-tools/opportunity-snapshot/?from=assessment">request an Opportunity Snapshot</a>.</p>';
   var out=$('#report-body');var dqWasOpen=$('#dq')&&!$('#dq').hidden;
   out.innerHTML=html;
   // summary text for copy and enquiry
@@ -212,7 +212,7 @@ if(S){(function(){
  f.addEventListener('change',function(e){var t=e.target;if(t.name==='ambition_choice'){capAmb();if(picked().length)errSet($('#rq-amb'),'')}if(t.name==='catalyst')errSet($('#rq-cat'),'');var o=$('#rq-out');if(o.classList.contains('err')&&!f.querySelector('[data-bad]')){o.classList.remove('err');o.textContent=''}});
  function normUrl(v){v=v.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);if(!/\.[a-z]{2,}$/i.test(u.hostname))return null;return u.href}catch(e){return null}}
  function refId(){var d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var buf=new Uint8Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256);return x}}).getRandomValues(buf);for(var i=0;i<4;i++)s+=a[buf[i]%a.length];
-  return 'BAS-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+s}
+  return 'OPS-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+s}
  f.addEventListener('submit',function(e){e.preventDefault();var out=$('#rq-out');out.classList.remove('err');out.textContent='';
   var req=[['rq-name','Please add your name.'],['rq-email','Please check your email address.'],['rq-company','Please add the company or brand.'],['rq-url','Please add a website, for example company.com.']];
   var first=null;
@@ -225,7 +225,7 @@ if(S){(function(){
   errSet($('#rq-amb'),amb.length?'':'Please choose at least one thing you’d like your brand to achieve.');if(!amb.length&&!first)first=$('#rq-amb input');
   if(first){first.focus();out.classList.add('err');out.textContent='Please check the highlighted fields.';return}
   if($('[name=_gotcha]',f).value)return;
-  var ref=refId(),fd=new FormData(f);fd.delete('ambition_choice');fd.append('ambition',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Brand Advantage Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
+  var ref=refId(),fd=new FormData(f);fd.delete('ambition_choice');fd.append('ambition',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Opportunity Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
   var btn=$('button[type=submit]',f);btn.disabled=true;out.textContent='Sending…';
   post(fd).then(function(){track('snapshot_requested',{entry_route:entry(),catalyst:cat.value,ambition:amb.join('; ')});
    var sum=$('#rq-sum');sum.textContent='';[['Driving change',cat.value],['Brand to achieve',amb.join('; ')],['Focus',$('#rq-focus').value.trim()],['Biggest competitive threat',$('#rq-threat').value.trim()],['Decision',$('#rq-dec').value.trim()]].forEach(function(r){if(!r[1])return;var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);sum.appendChild(d)});

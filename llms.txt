@@ -23,13 +23,13 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [A stronger route to market](https://www.moreandother.com/what-we-do/#market): market and audience priorities, commercial narrative, launch strategy, creative briefs, involvement through implementation
 
 ## Defined products
-- [Brand Advantage Review](https://www.moreandother.com/what-we-do/#review): answers "Where does our brand give us an advantage, and where are we becoming interchangeable?" with a competitive assessment, a map of strengths and vulnerabilities, opportunities to strengthen preference and pricing power, and recommendations on where to invest
+- [Competitive Strength Review](https://www.moreandother.com/what-we-do/#review): answers "Where does our brand give us an advantage, and where are we becoming interchangeable?" with a competitive assessment, a map of strengths and vulnerabilities, opportunities to strengthen preference and pricing power, and recommendations on where to invest
 - [Positioning Futures](https://www.moreandother.com/what-we-do/#futures): answers "What should our business become known for, and what commercial opportunities could that create?" with distinct positioning options, an assessment of the commercial possibilities each creates, a recommended positioning and value proposition, and implications for product, pricing and go-to-market
 - [Proof of Demand](https://www.moreandother.com/what-we-do/#demand): answers "Will customers buy into our idea, and does it warrant investment?" with a developed proposition, demand tested through customer behaviour where possible, an assessment of commercial potential, and an investment recommendation with a route to launch
 
 ## Free starting points
-- [Explore your brand's commercial value](https://www.moreandother.com/brand-advantage/assessment/): a free, instant assessment that reads a business's own figures through Choice, Price and Permission, with an optional revenue scenario. Calculated in the browser; no email required
-- [Brand Advantage Snapshot](https://www.moreandother.com/brand-advantage/snapshot/): a free two-page perspective written by the studio from public sources, identifying one commercial opportunity worth pursuing
+- [Brand Value Assessment](https://www.moreandother.com/free-tools/brand-value-assessment/): a free, instant assessment that reads a business's own figures through Choice, Price and Permission, with an optional revenue scenario. Calculated in the browser; no email required
+- [Opportunity Snapshot](https://www.moreandother.com/free-tools/opportunity-snapshot/): a free two-page perspective written by the studio from public sources, identifying one commercial opportunity worth pursuing
 
 ## Pages
 - [What We Do](https://www.moreandother.com/what-we-do/): the four commissions, the defined products and how work is scoped

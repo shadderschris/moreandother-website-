@@ -71,7 +71,7 @@ if(fold){
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');
  if(/^\/contact\//.test(href)){var zone=a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':a.closest('.hero,.ph')?'header':a.closest('.close')?'closing':a.closest('.svc,.prods')?'service':'in page';
   track('cta_click',{cta_text:a.textContent.trim(),cta_location:zone,link_url:href})}
- else if(/^\/brand-advantage\//.test(href)){var fm=href.match(/[?&]from=([\w-]+)/);track('tool_link_click',{tool:/snapshot/.test(href)?'snapshot':/assessment/.test(href)?'assessment':'hub',placement:fm?fm[1]:(a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':'in page'),link_text:a.textContent.trim()})}
+ else if(/^\/free-tools\//.test(href)){var fm=href.match(/[?&]from=([\w-]+)/);track('tool_link_click',{tool:/snapshot/.test(href)?'snapshot':/assessment/.test(href)?'assessment':'hub',placement:fm?fm[1]:(a.closest('.hd,.mnav')?'navigation':a.closest('.ft')?'footer':'in page'),link_text:a.textContent.trim()})}
  else if(a.dataset.route||/^\/what-we-do\/#/.test(href)){track('route_click',{route:a.dataset.route||href.split('#')[1],link_text:a.textContent.trim(),link_url:href})}
 },true);
 
@@ -182,7 +182,7 @@ $$('.bw').forEach(function(bw){var btn=bw.querySelector('.bw-b'),done=false;
 function run(){var vh=innerHeight;jobs.forEach(function(j){j(vh)})}
 var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){run();tk=false})}},{passive:true});addEventListener('resize',run);run();
 })();
-/* the header never wraps: drop the Brand Advantage link, then switch to the menu, if the row runs out of room */
+/* the header never wraps: drop the free tools link, then switch to the menu, if the row runs out of room */
 (function(){var hd=document.getElementById('hd');if(!hd)return;var w=hd.querySelector('.wrap');
  function fit(){hd.classList.remove('tight','tighter');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tighter')}
  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
