@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.moreandother.com/free-tools/brand-value-assessment/#webpage", "url": "https://www.moreandother.com/free-tools/brand-value-assessment/", "name": "Brand Value Assessment: How Much More Could Your Brand Contribute? | More & Other", "description": "Use our Advantage Map and your own commercial data to explore how your brand could influence customer choice, pricing power and future growth opportunities. Free, immediate, no email.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://www.moreandother.com/#website"}, "publisher": {"@id": "https://www.moreandother.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.moreandother.com/"}, {"@type": "ListItem", "position": 2, "name": "Free Tools", "item": "https://www.moreandother.com/free-tools/"}, {"@type": "ListItem", "position": 3, "name": "Brand Value Assessment", "item": "https://www.moreandother.com/free-tools/brand-value-assessment/"}]}]}</script>
 <link rel="preload" href="/fonts/Epilogue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/mo.css?v=21">
-<link rel="stylesheet" href="/ba.css?v=5">
+<link rel="stylesheet" href="/ba.css?v=6">
 </head><body class="ba-p">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd hd--cob" id="hd"><div class="wrap">
@@ -84,8 +84,8 @@
 <section class="rep g-cob" id="report" aria-labelledby="rp-t"><div class="wrap"><div class="doc">
  <div id="report-body" aria-live="polite"></div>
  <div class="dq" id="dq" hidden>
-  <h3>Discuss my results</h3>
-  <p>Tell us who you are and we’ll reply personally. You don’t need to complete anything else, and nothing is sent until you press&nbsp;send.</p>
+  <h3 id="dq-h">Discuss my results</h3>
+  <p id="dq-i">Tell us who you are and we’ll reply personally. You don’t need to complete anything else, and nothing is sent until you press&nbsp;send.</p>
   <form id="dq-form" novalidate>
    <div class="fg">
     <div class="fd"><label for="dq-name">Your name</label><input id="dq-name" name="name" type="text" autocomplete="name" aria-describedby="e-dq-name"><span class="er" id="e-dq-name"></span></div>
@@ -100,6 +100,11 @@
    <div class="fsub"><button class="btn" type="submit">Send</button><p class="small">We’ll use these details only to reply to you. See our <a href="/privacy/">privacy policy</a>.</p></div>
    <p class="out" id="dq-out" role="status"></p>
   </form>
+  <div class="cf" id="dq-done" hidden>
+   <h3 tabindex="-1">Thank you, <span id="dq-who"></span>. We’ve received your&nbsp;message.</h3>
+   <p>Your reference is <span class="ref" id="dq-ref"></span>. We’ll read it and be in touch at <span id="dq-em"></span>. <span id="dq-shared"></span></p>
+   <p class="cf-n">We don’t send an automatic email, so keep this reference in case you need to contact&nbsp;us.</p>
+  </div>
  </div>
 </div></div></section>
 </div>
@@ -120,6 +125,6 @@
   <div class="ccb"><button type="button" class="pri" data-cc="all">Accept all</button><button type="button" data-cc="none">Reject all</button><button type="button" data-cc="choose" id="ccChoose" aria-expanded="false" aria-controls="ccopts">Choose</button><button type="button" data-cc="save" id="ccSave" hidden>Save my choices</button></div>
  </div>
 </div>
-<script src="/ba.js?v=5" defer></script>
+<script src="/ba.js?v=6" defer></script>
 <script src="/mo.js?v=21" defer></script>
 </body></html>

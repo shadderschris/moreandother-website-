@@ -12,6 +12,8 @@ function entry(){var m=location.search.match(/[?&]from=([\w-]{1,40})/);return m?
 function copyText(t,out){function fallback(){out.textContent='Copying isn’t available in this browser. Select the text of the report and copy it instead.'}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){out.textContent='Copied to your clipboard.'},fallback)}else fallback()}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
+function refId(pre){var d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var buf=new Uint8Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256);return x}}).getRandomValues(buf);for(var i=0;i<4;i++)s+=a[buf[i]%a.length];
+  return pre+'-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+s}
 function post(fd){return fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('send');return r})}
 
 /* =================== hub =================== */
@@ -256,11 +258,11 @@ if(A){(function(){
   if(!nm.value.trim())bad=[nm,'Please add your name.'];else if(!validEmail(em.value.trim()))bad=[em,'Please check your email address.'];
   if(bad){var w=bad[0].closest('.fd');w.setAttribute('data-bad','');bad[0].setAttribute('aria-invalid','true');$('.er',w).textContent=bad[1];bad[0].focus();return}
   if($('[name=_gotcha]',dq).value)return;
-  syncShare();var fd=new FormData(dq);fd.append('assessment',$('#dq-sum').textContent);fd.append('topic','Brand Value Assessment');fd.append('origin','assessment / '+entry());fd.append('_subject','Assessment enquiry from moreandother.com');
+  syncShare();var ref=refId('BVA'),fd=new FormData(dq);fd.append('request_id',ref);fd.append('assessment',$('#dq-sum').textContent);fd.append('topic','Brand Value Assessment');fd.append('origin','assessment / '+entry());fd.append('_subject','Assessment enquiry '+ref+' from moreandother.com');
   var btn=$('button[type=submit]',dq);btn.disabled=true;out.textContent='Sending…';
   post(fd).then(function(){track('assessment_enquiry_submitted',Object.assign(props(A._r),{shared_results:$('#dq-share').checked}));
-   $$('input,textarea,button',dq).forEach(function(x){x.disabled=true});out.textContent='Thank you. Your message is with us, and we’ll reply personally.'})
-  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, that didn’t send. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'">'+FALLBACK_EMAIL+'</a> and paste your results in. Use Copy my results above to grab them.'})});
+   var c=$('#dq-done');$('#dq-ref').textContent=ref;$('#dq-who').textContent=nm.value.trim().split(/\s+/)[0];$('#dq-em').textContent=em.value.trim();$('#dq-shared').textContent=$('#dq-share').checked?'Your results came with it.':'Your results weren’t included, so we only have your message.';out.textContent='';dq.hidden=true;$('#dq-h').hidden=true;$('#dq-i').hidden=true;c.hidden=false;$('h3',c).focus()})
+  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your message didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Brand%20Value%20Assessment">'+FALLBACK_EMAIL+'</a> and paste in your results. Copy my results, above, will copy them for you.'})});
 
  if(/[?&]example=1/.test(location.search))showExample();else{setMode('own');render()}
 })()}
@@ -280,8 +282,6 @@ if(S){(function(){
  function capAmb(){var n=picked().length;[].forEach.call(f.querySelectorAll('input[name=ambition_choice]'),function(x){var off=n>=2&&!x.checked;x.disabled=off;x.closest('.op').toggleAttribute('data-off',off)});$('#h-rq-amb').textContent=n>=2?'Two chosen. Untick one to change your choice.':'Choose up to two.'}
  f.addEventListener('change',function(e){var t=e.target;if(t.name==='ambition_choice'){capAmb();if(picked().length)errSet($('#rq-amb'),'')}if(t.name==='catalyst')errSet($('#rq-cat'),'');var o=$('#rq-out');if(o.classList.contains('err')&&!f.querySelector('[data-bad]')){o.classList.remove('err');o.textContent=''}});
  function normUrl(v){v=v.trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{var u=new URL(v);if(!/\.[a-z]{2,}$/i.test(u.hostname))return null;return u.href}catch(e){return null}}
- function refId(){var d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var buf=new Uint8Array(4);(window.crypto||{getRandomValues:function(x){for(var i=0;i<x.length;i++)x[i]=Math.floor(Math.random()*256);return x}}).getRandomValues(buf);for(var i=0;i<4;i++)s+=a[buf[i]%a.length];
-  return 'OPS-'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+s}
  f.addEventListener('submit',function(e){e.preventDefault();var out=$('#rq-out');out.classList.remove('err');out.textContent='';
   var req=[['rq-name','Please add your name.'],['rq-email','Please check your email address.'],['rq-company','Please add the company or brand.'],['rq-url','Please add a website, for example company.com.']];
   var first=null;
@@ -294,12 +294,12 @@ if(S){(function(){
   errSet($('#rq-amb'),amb.length?'':'Please choose at least one thing you’d like your brand to achieve.');if(!amb.length&&!first)first=$('#rq-amb input');
   if(first){first.focus();out.classList.add('err');out.textContent='Please check the highlighted fields.';return}
   if($('[name=_gotcha]',f).value)return;
-  var ref=refId(),fd=new FormData(f);fd.delete('ambition_choice');fd.append('ambition',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Opportunity Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
+  var ref=refId('OPS'),fd=new FormData(f);fd.delete('ambition_choice');fd.append('ambition',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Opportunity Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
   var btn=$('button[type=submit]',f);btn.disabled=true;out.textContent='Sending…';
   post(fd).then(function(){track('snapshot_requested',{entry_route:entry(),catalyst:cat.value,ambition:amb.join('; ')});
    var sum=$('#rq-sum');sum.textContent='';[['Driving change',cat.value],['Brand to achieve',amb.join('; ')],['Focus',$('#rq-focus').value.trim()],['Biggest competitive threat',$('#rq-threat').value.trim()],['Decision',$('#rq-dec').value.trim()]].forEach(function(r){if(!r[1])return;var d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=r[0];v.textContent=r[1];d.appendChild(t);d.appendChild(v);sum.appendChild(d)});
    var c=$('#rq-done');$('#rq-ref').textContent=ref;$('#rq-who').textContent=$('#rq-name').value.trim().split(/\s+/)[0];$('#rq-em').textContent=$('#rq-email').value.trim();
    f.hidden=true;c.hidden=false;$('h3',c).focus()})
-  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your request didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Brand%20Advantage%20Snapshot%20request">'+FALLBACK_EMAIL+'</a> with your company, website and the challenge.'})});
+  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your request didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Opportunity%20Snapshot%20request">'+FALLBACK_EMAIL+'</a> with your company, website and the challenge.'})});
 })()}
 })();
