@@ -12,20 +12,20 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - Name: More & Other (also written More and Other)
 - Website: https://www.moreandother.com/
 - Type: independent brand strategy studio
-- Founder: Chris Shadrick, whose fifteen years in strategy include seven in leadership roles and work with businesses such as Unilever, Google, Hyundai, BP and Virgin Atlantic. LinkedIn: https://www.linkedin.com/in/chrisshadrick
+- Founder: Chris Shadrick, after fifteen years developing strategies for businesses across the world, from established global brands to ambitious technology challengers. Selected previous work: Avis, Unilever (with NVIDIA), Sharecare / AskMD, Hyundai, Mercedes-AMG Petronas F1. LinkedIn: https://www.linkedin.com/in/chrisshadrick
 - Outside the core offer (delivered with specialist partners): identity design, advertising production, media buying, technology implementation
 - Contact: https://www.moreandother.com/contact/
 
 ## Commissions
-- [A stronger competitive position](https://www.moreandother.com/what-we-do/#position): brand strategy and positioning, value proposition, competitive evidence, messaging, creative direction, leadership alignment
-- [A more valuable customer proposition](https://www.moreandother.com/what-we-do/#proposition): customer investigation, revised proposition, offer, pricing and experience recommendations, validation, test programme
-- [New sources of growth](https://www.moreandother.com/what-we-do/#growth): opportunities, developed concepts, demand evidence, indicative economics, investment recommendation
-- [A stronger route to market](https://www.moreandother.com/what-we-do/#market): market and audience priorities, commercial narrative, launch strategy, creative briefs, involvement through implementation
+- [Become harder to compete with](https://www.moreandother.com/what-we-do/#position): where the competitive advantage lies, evidence on customer preference and competitor exposure, brand strategy and positioning, value proposition, delivery recommendations, narrative and messaging framework, creative direction, leadership alignment
+- [Give customers more reason to choose you](https://www.moreandother.com/what-we-do/#proposition): insight into what drives and prevents choice, a developed customer proposition, offer, pricing and experience recommendations, evidence of demand, a plan to introduce and refine it in market
+- [Invent new ways to grow](https://www.moreandother.com/what-we-do/#growth): untapped commercial potential, new opportunities across products, services, audiences and business models, developed concepts, evidence of demand and willingness to pay, viability and brand fit, a prioritised investment recommendation and plan
+- [Take your advantage to market](https://www.moreandother.com/what-we-do/#market): priority markets, audiences and buying occasions, commercial narrative, demand and adoption strategy, channel and experience recommendations, phased launch and investment plan, briefs for partners, measures of success, involvement through implementation
 
 ## Defined products
-- [Competitive Strength Review](https://www.moreandother.com/what-we-do/#review): answers "Where does our brand give us an advantage, and where are we becoming interchangeable?" with a competitive assessment, a map of strengths and vulnerabilities, opportunities to strengthen preference and pricing power, and recommendations on where to invest
-- [Positioning Futures](https://www.moreandother.com/what-we-do/#futures): answers "What should our business become known for, and what commercial opportunities could that create?" with distinct positioning options, an assessment of the commercial possibilities each creates, a recommended positioning and value proposition, and implications for product, pricing and go-to-market
-- [Proof of Demand](https://www.moreandother.com/what-we-do/#demand): answers "Will customers buy into our idea, and does it warrant investment?" with a developed proposition, demand tested through customer behaviour where possible, an assessment of commercial potential, and an investment recommendation with a route to launch
+- [Competitive Strength Review](https://www.moreandother.com/what-we-do/#review): answers "Where is our brand giving us an advantage, and where are we losing it?" with an independent assessment of competitive position, an Advantage Map of strengths and vulnerabilities, opportunities to increase preference and pricing power, and recommendations on what to protect, improve and invest in
+- [Positioning Futures](https://www.moreandother.com/what-we-do/#futures): answers "What should we become known for, and what could that make possible for our business?" with distinct positioning options grounded in customer and market evidence, the commercial potential and trade-offs of each, a recommended positioning and value proposition, and implications for product, pricing and future growth
+- [Proof of Demand](https://www.moreandother.com/what-we-do/#demand): answers "Is our idea something customers would actually buy?" with a developed proposition, evidence of demand through real customer behaviour where possible, an assessment of commercial potential and viability, and a recommendation to invest, refine or reconsider
 
 ## Free starting points
 - [Brand Value Assessment](https://www.moreandother.com/find-your-advantage/brand-value-assessment/): a free, instant assessment that reads a business's own figures through Choice, Price and Permission, with an optional revenue scenario. Calculated in the browser; no email required
@@ -33,10 +33,10 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 
 ## Pages
 - [What We Do](https://www.moreandother.com/what-we-do/): the four commissions, the defined products and how work is scoped
-- [How We Work](https://www.moreandother.com/how-we-work/): what a business should invest in becoming; the Advantage Map and the choice, price and permission criteria
+- [How We Work](https://www.moreandother.com/how-we-work/): working on the business as much as the brand; the Advantage Map and the three commercial powers of a brand: choice, price and permission
 - [Perspective](https://www.moreandother.com/perspective/): why brand makes a business worth more than what it sells, the name, the founding hypothesis with sourced evidence, and the research agenda
 - [Our Story](https://www.moreandother.com/our-story/): why the studio exists, how it is built, and its founder
-- [Other Matters](https://www.moreandother.com/thinking/): research and ideas on brand, price and how people choose
+- [Other Matters](https://www.moreandother.com/thinking/): research and original thinking on how businesses compete, create value and grow
 - [Contact](https://www.moreandother.com/contact/)
 
 ## Articles

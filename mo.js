@@ -50,9 +50,9 @@ if(fold){
  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
  if(fold.dataset.mode==='form'){
   /* contact: the pieces assemble from triangle to square as the form is filled */
-  var fm=$('#form'),cur=0,goal=0,req=$$('#f-name,#f-email,#f-topic,#f-msg'),anim=false;
+  var fm=$('#form'),cur=0,goal=0,req=$$('#f-name,#f-email,#f-co,#f-msg'),anim=false;
   var step=function(){cur+=(goal-cur)*.12;if(Math.abs(goal-cur)<.002)cur=goal;draw(ease(cur));if(cur!==goal)requestAnimationFrame(step);else anim=false};
-  var calc=function(){var n=0;req.forEach(function(el){if(el.id==='f-topic'?el.selectedIndex>0:el.value.trim())n++});goal=n/req.length;
+  var calc=function(){var n=0;req.forEach(function(el){if(el.value.trim())n++});goal=n/req.length;
    if(RM){cur=goal;draw(cur)}else if(!anim){anim=true;requestAnimationFrame(step)}};
   draw(0);if(fm){fm.addEventListener('input',calc);fm.addEventListener('change',calc);setTimeout(calc,50)}
  }else{
@@ -77,18 +77,22 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 /* forms */
 var FORM_ENDPOINT='https://formspree.io/f/mjyrgrwp';
+var PERSONAL=/^(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|yandex|zoho|btinternet|sky|virginmedia|talktalk|blueyonder|ntlworld|tiscali|orange|wanadoo|fastmail|hey|tutanota|qq|163|126)\.[a-z.]+$/;
 function sendForm(f,out,thanks){
  var started=false;f.addEventListener('focusin',function(){if(!started&&f.id==='form'){started=true;track('contact_start',{form_id:'form'})}});
  f.addEventListener('submit',function(e){e.preventDefault();out.classList.remove('err');
   var bad=$$('[required]',f).find(function(x){return !x.value.trim()||(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim()))});
-  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?'Please check your email address.':'Please fill in your name, email and message.';bad.focus();return}
+  var work=f.querySelector('[data-work]'),personal=work&&!bad&&PERSONAL.test(work.value.trim().split('@').pop().toLowerCase());
+  if(personal){out.classList.add('err');out.textContent='Please enter your work email address.';work.setAttribute('aria-invalid','true');work.focus();return}
+  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, work email and company.':'Please fill in your name, email and message.');bad.focus();return}
+  if(work)work.removeAttribute('aria-invalid');
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
   fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;
-   var tp=f.querySelector('select[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
+   var tp=f.querySelector('[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
    f.reset();$$('input,textarea,button,select',f).forEach(function(x){x.disabled=true});out.textContent=thanks})
   .catch(function(){btn.disabled=false;out.classList.add('err');out.textContent='Sorry, that didn’t send. Please try again in a moment.'})});
 }
-var form=$('#form');if(form)sendForm(form,$('#formOut'),'Thank you. Your message is with us, and we’ll reply personally.');
+var form=$('#form');if(form)sendForm(form,$('#formOut'),'Thank you. Your enquiry is with us, and you’ll hear from us personally within one working day.');
 $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll send the next piece when it’s published.')});
 
 /* cookie choices and analytics */
@@ -108,7 +112,7 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
 })();
 })();
 (function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]from=([\w-]{1,40})/),i=document.createElement('input');i.type='hidden';i.name='origin';i.value=m?m[1]:'direct';f.appendChild(i)})();
-(function(){var m=location.search.match(/[?&]topic=([\w-]+)/),sel=document.querySelector('#form select[name=topic]');if(m&&sel){var o=sel.querySelector('option[data-k="'+m[1]+'"]');if(o)sel.value=o.value}})();
+(function(){var m=location.search.match(/[?&]topic=([\w-]+)/),t=document.querySelector('#form input[name=topic]');if(!t)return;var N={position:'Become harder to compete with',proposition:'Give customers more reason to choose you',growth:'Invent new ways to grow',market:'Take your advantage to market',review:'Competitive Strength Review',futures:'Positioning Futures',demand:'Proof of Demand'};t.value=m&&N[m[1]]?N[m[1]]:'Not specified'})();
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* situations as tabs; on phones the answer sits under the chosen line */
@@ -186,6 +190,13 @@ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimati
 (function(){var hd=document.getElementById('hd');if(!hd)return;var w=hd.querySelector('.wrap');
  function fit(){hd.classList.remove('tight','tighter');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tight');if(w.scrollWidth>w.clientWidth+1)hd.classList.add('tighter')}
  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+/* Perspective: the large hypothesis chart draws with the scroll */
+(function(){var c=document.querySelector('.curve-s');if(!c)return;var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(RM){c.style.setProperty('--d','0');c.style.setProperty('--o','1');return}
+ var ps=c.querySelectorAll('path'),tk=false;
+ function up(){tk=false;var r=c.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh*.92-r.top)/(vh*.55)));
+  ps[0].style.strokeDashoffset=(1-p).toFixed(3);ps[1].style.strokeDashoffset=(1-Math.max(0,Math.min(1,p*1.15-.1))).toFixed(3);c.style.setProperty('--o',p>.8?'1':'0')}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(up)}},{passive:true});addEventListener('resize',up);up()})();
 /* Perspective: the hypothesis chart draws itself once it is on screen */
 (function(){var cs=document.querySelectorAll('.curve');if(!cs.length)return;
  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
