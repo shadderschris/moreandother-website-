@@ -1015,3 +1015,18 @@ html.mojs .curve.drawn path{stroke-dashoffset:0}html.mojs .curve.drawn text{opac
 html:not(.mojs) .bw-o,html:not(.mojs) .bw-n{grid-area:auto;grid-column:2;opacity:1;transform:none}html:not(.mojs) .bw-n{color:var(--ink)}html:not(.mojs) .bw-b{display:none}
 /* Windows high contrast: keep buttons, fields and the colour pieces recognisable */
 @media (forced-colors:active){.btn,button,.bw-b{border:2px solid ButtonText!important}.ct2 input,.ct2 textarea,.ct2 select,input,textarea,select{border:1px solid CanvasText!important}.cpr .dot,.ec-mono{forced-color-adjust:none}.cut img{forced-color-adjust:none}}
+/* article byline: one clean line on desktop, stacked on phones, separators drawn in CSS */
+.art-h .by{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:6px 0;font-size:0!important;line-height:1.45}
+.art-h .by>*{font-size:var(--t-small);font-weight:400;display:inline}
+.art-h .by b{font-weight:600;color:var(--bone)}
+.art-h .by>*+*::before{content:"\00B7";margin:0 .6em;opacity:.7}
+@media (max-width:700px){.art-h .by b,.art-h .by b+span{flex-basis:100%}.art-h .by b+span::before,.art-h .by b+span+span::before{content:none}
+ .article>p:first-child{font-size:1.15rem!important;line-height:1.5!important}}
+@media (max-width:700px){.art-h .by>:first-child{flex-basis:100%}.art-h .by>:first-child+*::before{content:none}
+ .article p,.article li{font-size:1.0625rem}.article>p:first-child{font-size:1.15rem!important}}
+@media (max-width:700px){.rd .article p,.rd .article ul,.rd .article ol{font-size:1.0625rem!important;line-height:1.6!important}.rd .article .sf,.rd .article>p:first-child{font-size:1.2rem!important;line-height:1.5!important}.rd .article h2{font-size:1.65rem!important}.rd .article h3{font-size:1.25rem!important}}
+.nw{white-space:nowrap}
+.art-h .k{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;font-size:0!important}
+.art-h .k>*{font-size:var(--t-small)}
+.art-h .k>*+*::before{content:"\00B7";margin:0 .55em;display:inline-block}
+@media (max-width:700px){.art-h .k>:nth-child(3){flex-basis:100%}.art-h .k>:nth-child(3)::before{content:none}}
