@@ -97,7 +97,7 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
  function loadGTM(){if(gtmOn)return;gtmOn=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
   gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.appendChild(s)}
- function dropGA(){document.cookie.split(';').map(function(x){return x.split('=')[0].trim()}).filter(function(n){return /^(_ga|_gid|_gat)/.test(n)}).forEach(function(n){
+ function dropGA(){document.cookie.split(';').map(function(x){return x.split('=')[0].trim()}).filter(function(n){return /^(_ga|_gid|_gat|_lfa)/.test(n)}).forEach(function(n){
   var h=location.hostname,d=h.replace(/^www\./,'');[h,'.'+d,d,''].forEach(function(dom){document.cookie=n+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+(dom?'; domain='+dom:'')})})}
  function activate(){var c=getConsent();if(c.an)loadGTM();else if(gtmOn){dropGA();location.reload()}else dropGA()}
  function set(a){try{localStorage.setItem('mo-consent',JSON.stringify({v:1,pref:false,an:!!a,t:Date.now()}))}catch(e){}cc.hidden=true;activate()}
