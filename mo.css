@@ -1334,3 +1334,20 @@ p,li,dd,td,figcaption,blockquote{text-wrap:pretty}
 @media (max-width:700px){.legal table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.legal th,.legal td{min-width:8.5em}}
 main h1,main h2,main h3,main p,main li,main blockquote{overflow-wrap:break-word}
 @media (max-width:420px){.pull p,.lq b{hyphens:auto;-webkit-hyphens:auto}.pull p{font-size:clamp(1.35rem,6.4vw,1.7rem)}}
+/* Audit fixes (Dec 19) */
+/* touch targets: text links and footer links get a 44px hit area without moving the layout */
+@media (pointer:coarse){
+ .tl{display:inline-block;padding-block:9px;margin-block:-9px}
+ .fy2-l,.ft a,.wm,.crumb a,.by a{position:relative}
+ .fy2-l::after,.ft a::after,.wm::after,.crumb a::after,.by a::after{content:"";position:absolute;inset:-9px -4px}
+}
+/* Perspective, What stays scarce: headings two lines each, body close beneath */
+.sc2-i h3{max-width:8.6em;margin-bottom:var(--s-2)}
+.sc2-i h3::before{margin-bottom:var(--s-2)}
+.sc2-c h3{max-width:12em}
+/* legal tables: first column wide enough to read */
+.legal th:first-child,.legal td:first-child{width:28%;min-width:10em}
+.sc2-pair{row-gap:0}
+.legal th:first-child,.legal td:first-child{width:36%}
+/* Home economics section: the mark doesn't take over a phone screen */
+@media (max-width:700px){.com-m{max-width:132px;margin-bottom:var(--s-2)}}
