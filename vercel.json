@@ -93,13 +93,28 @@
       "permanent": true
     },
     {
+      "source": "/brand-advantage/assessment/",
+      "destination": "/free-tools/brand-value-assessment/",
+      "permanent": true
+    },
+    {
       "source": "/brand-advantage/assessment",
       "destination": "/free-tools/brand-value-assessment/",
       "permanent": true
     },
     {
+      "source": "/brand-advantage/snapshot/",
+      "destination": "/free-tools/opportunity-snapshot/",
+      "permanent": true
+    },
+    {
       "source": "/brand-advantage/snapshot",
       "destination": "/free-tools/opportunity-snapshot/",
+      "permanent": true
+    },
+    {
+      "source": "/brand-advantage/",
+      "destination": "/free-tools/",
       "permanent": true
     },
     {
