@@ -1,4 +1,4 @@
-/* Free tools: Brand Value Assessment and Opportunity Snapshot request.
+/* Find Your Advantage: Brand Value Assessment and Opportunity Snapshot request.
    Arithmetic is deterministic and runs in the browser. Nothing entered here is stored or sent
    unless the visitor submits one of the forms, and analytics never receive figures. */
 (function(){'use strict';
@@ -17,7 +17,7 @@ function refId(pre){var d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';v
 function post(fd){return fetch(FORM_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('send');return r})}
 
 /* =================== hub =================== */
-if($('#hub')){track('brand_advantage_viewed',{entry_route:entry()})}
+if($('#hub')){track('advantage_hub_viewed',{entry_route:entry()})}
 
 /* =================== assessment =================== */
 var A=$('#assess');
@@ -173,7 +173,7 @@ if(A){(function(){
   if(r.scen){S=scenText(r);H+='<div class="hl"><p class="big" id="hl-big">'+S.big+'</p><p class="hl-l" id="hl-l">'+S.lab+'</p><p id="hl-t">'+S.line+'</p></div>'}
   else if(r.count){var pick=({choice:'c',price:'pr',newmkt:'pe'}[goal]),k=r[pick]?pick:(r.c?'c':r.pr?'pr':'pe'),L=k==='c'?['Choice',signed(r.cgap)+' pp','Observed difference in '+m.metric]:k==='pr'?['Price',signed(r.pgap)+'%','Observed difference in realised price']:['Permission',signed(r.egap)+' pp','Difference in proposition appeal'];
    H+='<div class="hl"><p class="big">'+L[1]+'</p><p class="hl-l">'+L[2]+'</p><p>Your strongest measured signal, in '+L[0]+'. Add the economics to see what a Choice difference could mean in revenue.</p></div>'}
-  else H+='<div class="hl hl-n"><p class="big">Not yet measured</p><p>Start with the decision, then the evidence. The readings below set out what to collect for each part of the Advantage Map, and a <a class="tl" href="/free-tools/opportunity-snapshot/?from=assessment">free Opportunity Snapshot</a> can give you an outside view while you&nbsp;do.</p></div>';
+  else H+='<div class="hl hl-n"><p class="big">Not yet measured</p><p>Start with the decision, then the evidence. The readings below set out what to collect for each part of the Advantage Map, and a <a class="tl" href="/find-your-advantage/opportunity-snapshot/?from=assessment">free Opportunity Snapshot</a> can give you an outside view while you&nbsp;do.</p></div>';
   function sig(cls,nm,ok,val,lab,md){return '<div class="sg '+cls+'"><p class="sg-n"><span class="dot" aria-hidden="true"></span>'+nm+'</p>'+(ok?'<p class="sg-v">'+val+'</p><p class="sg-l">'+lab+(md==='est'?'<br><span class="sg-e">Indicative, your estimate</span>':'')+'</p>':'<p class="sg-v nd">Not yet measured</p>')+'</div>'}
   H+='<div class="sgs">'+sig('l-choice','Choice',r.c,r.c&&signed(r.cgap)+' pp','Observed '+m.metric+' difference',r.mc)+sig('l-price','Price',r.pr,r.pr&&signed(r.pgap)+'%','Realised price difference',r.mp)+sig('l-perm','Permission',r.pe,r.pe&&signed(r.egap)+' pp','Difference in proposition appeal',r.me)+'</div>';
   H+='<div class="rd"><h3>Our initial reading</h3>'+reading(r,goal)+'<p class="rd-c">'+(r.scen?'Illustrative scenario based on supplied figures. ':'')+'The observed differences do not establish causation or forecast the return from brand investment.</p><p class="rd-s"><b>Evidence</b> '+status(r)+'</p></div>';
@@ -202,7 +202,7 @@ if(A){(function(){
   H+='<div class="nx"><div class="nx-m"><p class="k">Our recommendation for your business</p><h3>'+rc.h+'</h3><p>'+rc.b+'</p><p>We can explore these results with you and establish where a more substantial piece of strategy could make a commercial&nbsp;difference.</p>'+
    '</div>'+
    '<aside class="nx-s"><p class="k">Where we’d start</p><p class="nx-p"><a href="'+nx.href+'">'+nx.p+'</a></p><p>It '+nx.d+broad+'</p><p>We agree the brief together, and nobody has to buy a product first.</p></aside>'+
-   '<div class="nx-a"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my results</button><a class="btn ghost" href="/free-tools/opportunity-snapshot/?from=assessment">Request a personalised Opportunity Snapshot</a></div>'+
+   '<div class="nx-a"><button class="btn" type="button" id="dq-open" aria-expanded="false" aria-controls="dq">Discuss my results</button><a class="btn ghost" href="/find-your-advantage/opportunity-snapshot/?from=assessment">Request a personalised Opportunity Snapshot</a></div>'+
    '<div class="nx-f"><button class="tb" type="button" id="cp">Copy my results</button><button class="tb" type="button" id="pr">Print or save as PDF</button><p class="st" id="cp-st" role="status"></p></div></div>'+
    '<p class="rp-f">Calculated in your browser from what you entered, with no live market data and no independent check. It is an initial indication, not advice on a company we have researched.</p>';
   var out=$('#report-body'),dqWasOpen=$('#dq')&&!$('#dq').hidden;out.innerHTML=H;

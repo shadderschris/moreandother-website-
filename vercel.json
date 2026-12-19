@@ -94,32 +94,62 @@
     },
     {
       "source": "/brand-advantage/assessment/",
-      "destination": "/free-tools/brand-value-assessment/",
+      "destination": "/find-your-advantage/brand-value-assessment/",
       "permanent": true
     },
     {
       "source": "/brand-advantage/assessment",
-      "destination": "/free-tools/brand-value-assessment/",
+      "destination": "/find-your-advantage/brand-value-assessment/",
       "permanent": true
     },
     {
       "source": "/brand-advantage/snapshot/",
-      "destination": "/free-tools/opportunity-snapshot/",
+      "destination": "/find-your-advantage/opportunity-snapshot/",
       "permanent": true
     },
     {
       "source": "/brand-advantage/snapshot",
-      "destination": "/free-tools/opportunity-snapshot/",
+      "destination": "/find-your-advantage/opportunity-snapshot/",
       "permanent": true
     },
     {
       "source": "/brand-advantage/",
-      "destination": "/free-tools/",
+      "destination": "/find-your-advantage/",
       "permanent": true
     },
     {
       "source": "/brand-advantage",
-      "destination": "/free-tools/",
+      "destination": "/find-your-advantage/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools",
+      "destination": "/find-your-advantage/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools/",
+      "destination": "/find-your-advantage/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools/brand-value-assessment",
+      "destination": "/find-your-advantage/brand-value-assessment/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools/brand-value-assessment/",
+      "destination": "/find-your-advantage/brand-value-assessment/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools/opportunity-snapshot",
+      "destination": "/find-your-advantage/opportunity-snapshot/",
+      "permanent": true
+    },
+    {
+      "source": "/free-tools/opportunity-snapshot/",
+      "destination": "/find-your-advantage/opportunity-snapshot/",
       "permanent": true
     }
   ],
