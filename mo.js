@@ -79,13 +79,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var FORM_ENDPOINT='https://formspree.io/f/mjyrgrwp';
 var PERSONAL=/^(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|mail|yandex|zoho|btinternet|sky|virginmedia|talktalk|blueyonder|ntlworld|tiscali|orange|wanadoo|fastmail|hey|tutanota|qq|163|126)\.[a-z.]+$/;
 function sendForm(f,out,thanks){
+ f.addEventListener('input',function(e){if(e.target.value.trim())e.target.removeAttribute('aria-invalid')});
  var started=false;f.addEventListener('focusin',function(){if(!started&&f.id==='form'){started=true;track('contact_start',{form_id:'form'})}});
  f.addEventListener('submit',function(e){e.preventDefault();out.classList.remove('err');
   var bad=$$('[required]',f).find(function(x){return !x.value.trim()||(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim()))});
   var work=f.querySelector('[data-work]'),personal=work&&!bad&&PERSONAL.test(work.value.trim().split('@').pop().toLowerCase());
   if(personal){out.classList.add('err');out.textContent='Please enter your work email address.';work.setAttribute('aria-invalid','true');work.focus();return}
-  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, email and company.':'Please fill in your name, email and message.');bad.focus();return}
-  if(work)work.removeAttribute('aria-invalid');
+  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, email, company and what you’d like to explore.':'Please fill in your name, email and message.');bad.setAttribute('aria-invalid','true');bad.focus();return}
+  $$('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
   fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;
    var tp=f.querySelector('[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
