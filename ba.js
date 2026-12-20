@@ -253,9 +253,9 @@ if(A){(function(){
  var dq=$('#dq-form');
  $('#dq-share').addEventListener('change',syncShare);
  dq.addEventListener('submit',function(e){e.preventDefault();var out=$('#dq-out');out.classList.remove('err');
-  var nm=$('#dq-name'),em=$('#dq-email'),bad=null;
-  [nm,em].forEach(function(x){var w=x.closest('.fd'),er=$('.er',w);er.textContent='';w.removeAttribute('data-bad');x.removeAttribute('aria-invalid')});
-  if(!nm.value.trim())bad=[nm,'Please add your name.'];else if(!validEmail(em.value.trim()))bad=[em,'Please check your email address.'];
+  var nm=$('#dq-name'),em=$('#dq-email'),co=$('#dq-co'),bad=null;
+  [nm,em,co].forEach(function(x){var w=x.closest('.fd'),er=$('.er',w);er.textContent='';w.removeAttribute('data-bad');x.removeAttribute('aria-invalid')});
+  if(!nm.value.trim())bad=[nm,'Please add your name.'];else if(!validEmail(em.value.trim()))bad=[em,'Please check your email address.'];else if(!co.value.trim())bad=[co,'Please add your company.'];
   if(bad){var w=bad[0].closest('.fd');w.setAttribute('data-bad','');bad[0].setAttribute('aria-invalid','true');$('.er',w).textContent=bad[1];bad[0].focus();return}
   if($('[name=_gotcha]',dq).value)return;
   syncShare();var ref=refId('BVA'),fd=new FormData(dq);fd.append('request_id',ref);fd.append('assessment',$('#dq-sum').textContent);fd.append('topic','Brand Value Assessment');fd.append('origin','assessment / '+entry());fd.append('_subject','Assessment enquiry '+ref+' from moreandother.com');
