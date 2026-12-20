@@ -1501,3 +1501,11 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 .hw-h.en-ph{padding-bottom:0}
 .hw-h.en-ph .wrap:first-child{padding-bottom:var(--s-4)}
 @media (min-width:861px){.hw-h.en-ph .bleed .cut{aspect-ratio:3/1!important}}
+/* How We Work map: a shorter walk through the stages, aligned to the heading, nothing too faint to read */
+@media (min-width:861px){
+ .mp-a{align-items:flex-start;padding-top:var(--s-5)}
+ .mp-l{padding-block:var(--s-5) var(--s-5)}
+ .mp-s{min-height:36vh;padding-block:var(--s-4)}
+ .mp-s:first-child{padding-top:0}
+ .mp.js .mp-s{opacity:.42}
+}
