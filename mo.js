@@ -209,3 +209,9 @@ var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimati
 (function(){var A={brand:'position',behaviour:'proposition',innovation:'growth',intelligence:'position','p-brand':'review','p-behaviour':'proposition','p-innovation':'demand','p-growth':'futures',questions:'h-faq',working:'together',process:'map',agencies:'together','brief-rewritten':'h-brief'};
  var h=location.hash.slice(1);if(!h||document.getElementById(h)||!A[h])return;var t=document.getElementById(A[h]);if(!t)return;
  history.replaceState(null,'','#'+A[h]);setTimeout(function(){t.scrollIntoView()},0)})();
+
+/* closing pieces settle gently as the band arrives (off with reduced motion) */
+(function(){var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)return;
+ var els=[].slice.call(document.querySelectorAll('.close'));if(!els.length)return;var tk=false;
+ var run=function(){tk=false;var vh=innerHeight;els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>vh||r.bottom<0)return;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));el.style.setProperty('--py',((1-p)*60).toFixed(1)+'px')})};
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()})();
