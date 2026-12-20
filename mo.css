@@ -1525,3 +1525,7 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 .rt .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 @media (max-width:600px){.rt-k{grid-template-columns:1fr}}
 .rt2>.rt>.acts{align-self:start;margin-top:var(--s-3)}
+/* home: visible "Who you'd work with" label above the network statement */
+.stmt-h{font-size:1.12rem;font-weight:500;letter-spacing:0;line-height:1.3;margin:0 0 var(--s-3);color:var(--ink-2)}
+.en-com:has(+ .en-stage){padding-bottom:var(--s-4)}
+@media (min-width:861px) and (orientation:portrait){.en-stage .scene-s{align-items:flex-start;padding-top:var(--s-6)}}
