@@ -1439,3 +1439,48 @@ main h1,main h2,main h3,main p,main li,main blockquote{overflow-wrap:break-word}
  .en-p4::before{bottom:-11vw}
 }
 @media (max-width:860px){.en-p2::before{width:40vw;bottom:-7vw}}
+
+/* ---------- energy, round two ---------- */
+/* economists: bigger voices, staggered, each portrait die-cut with its corner pushed out in a piece colour */
+.en-ec .ec4h{border-top:0;padding-top:0}
+.en-ec .ec4h-h p{font-size:var(--t-2);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.en-pt{position:relative;display:block;width:clamp(132px,13vw,184px);aspect-ratio:1;margin:0 0 var(--s-4)}
+.en-ec .en-pt img{width:100%;height:100%;margin:0;-webkit-clip-path:polygon(0 0,58% 0,100% 42%,100% 100%,0 100%);clip-path:polygon(0 0,58% 0,100% 42%,100% 100%,0 100%)}
+.en-pt::after{content:"";position:absolute;left:58%;top:0;width:42%;height:42%;background:var(--pcol);-webkit-clip-path:polygon(0 0,100% 0,100% 100%);clip-path:polygon(0 0,100% 0,100% 100%);transform:translate(14%,-14%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.en-c-saf{--pcol:var(--saf)}.en-c-per{--pcol:var(--per)}.en-c-ros{--pcol:var(--ros)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.en-ec li:hover .en-pt::after{transform:translate(0,0)}}
+.en-ec .ec4h p{font-size:clamp(1.2rem,1.05rem + .6vw,1.55rem);line-height:1.28;letter-spacing:-.012em;font-weight:500;max-width:15em;margin-bottom:16px}
+.en-ec .ec4h b{font-size:.95rem;color:var(--ink-2);font-weight:600;margin-bottom:10px}
+@media (min-width:861px){.en-ec .ec4h li:nth-child(2){transform:translateY(clamp(32px,4vw,64px))}.en-ec{padding-bottom:calc(var(--s-6) + clamp(32px,4vw,64px))}}
+
+/* situations: the answer panel carries a large mark cropped by its corner */
+.en-sit .sit-r{overflow:hidden}
+.en-sit .sit-m{position:absolute;width:clamp(130px,12vw,190px);right:calc(-1*clamp(28px,3vw,48px));top:calc(-1*clamp(28px,3vw,48px));margin:0;transform:rotate(-8deg);pointer-events:none}
+.en-sit .sit-p{position:relative}
+.en-sit .sit-q{padding-right:clamp(120px,12vw,190px);min-height:clamp(84px,8vw,120px);display:flex;align-items:flex-end}
+.en-sit .sit-r{padding-top:clamp(28px,3.4vw,48px)}
+
+/* economics: the mark runs off the left edge of the page */
+@media (min-width:861px){
+ .en-com{overflow:hidden}
+ .en-com .com-m{max-width:none;width:calc(100% + max(var(--gut),(100vw - var(--max))/2 + var(--gut)));margin-left:calc(-1*max(var(--gut),(100vw - var(--max))/2 + var(--gut)))}
+ .en-com .com-m svg{width:100%;height:auto}
+}
+
+/* Other Matters: the lead cover runs to the left edge of the page */
+@media (min-width:861px){
+ .en-om{overflow:hidden}
+ .en-om .oms .lead .art{margin-left:calc(-1*max(var(--gut),(100vw - var(--max))/2 + var(--gut)));aspect-ratio:auto;height:clamp(300px,30vw,440px)}
+ .en-om .oms .lead .art span{left:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)))}
+}
+
+/* the More & Other scene becomes a full stage rather than a white pause */
+@media (min-width:861px){.en-stage .scene-s{align-items:center;padding-top:0}}
+.en-strip+.en-stage{margin-top:calc(-1*var(--tilt))}
+@media (max-width:860px){
+ .en-ec .ec4h li{grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}
+ .en-ec .ec4h li>.en-pt{grid-column:1;grid-row:1/span 3;width:92px;margin:6px 0 0}
+ .en-ec .ec4h li>b,.en-ec .ec4h li>p,.en-ec .ec4h li>i{grid-column:2}
+ .en-ec .ec4h p{font-size:1.12rem}
+ .en-ec .ec4h-h p{font-size:1.45rem}
+}
