@@ -1484,3 +1484,12 @@ main h1,main h2,main h3,main p,main li,main blockquote{overflow-wrap:break-word}
  .en-ec .ec4h p{font-size:1.12rem}
  .en-ec .ec4h-h p{font-size:1.45rem}
 }
+
+/* nav: four places to go, then the two things you can do */
+@media (min-width:861px){
+ .nav .ba{margin-left:clamp(12px,2.4vw,40px);padding-left:clamp(12px,2.4vw,40px);border-left:1px solid currentColor;border-bottom:0;border-image:linear-gradient(transparent 22%,currentColor 22%,currentColor 78%,transparent 78%) 1;opacity:.92}
+ .nav .ba:hover{opacity:1;text-decoration:underline;text-underline-offset:.3em}
+}
+@media (min-width:861px) and (max-width:1199px){.nav .ba{margin-left:2px;padding-left:16px}}
+.mnav .btn{background:var(--saf);color:var(--ink)}
+.mnav .btn:hover{background:var(--bone);color:var(--ink)}
