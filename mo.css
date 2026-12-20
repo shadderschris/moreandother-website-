@@ -1509,3 +1509,19 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
  .mp-s:first-child{padding-top:0}
  .mp.js .mp-s{opacity:.42}
 }
+
+/* Find Your Advantage: cut header with the mark cropped by it; two routes compared row for row */
+.en-fya{position:relative;overflow:hidden;-webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--tilt)),0 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--tilt)),0 100%);padding-bottom:calc(clamp(48px,6vw,88px) + var(--tilt))}
+.en-fya .wrap{position:relative;z-index:1}
+@media (min-width:861px){.en-fya .c-4{position:static}.en-fya .bah-m{position:absolute;z-index:0;width:clamp(320px,34vw,520px);right:calc(-1*clamp(40px,5vw,100px));bottom:calc(-1*clamp(70px,9vw,160px));transform:rotate(-7deg);margin:0}}
+@media (min-width:861px){
+ .rt2{grid-template-rows:repeat(11,auto);row-gap:0}
+ .rt2>.rt{display:grid;grid-template-rows:subgrid;grid-row:span 11;align-content:start}
+}
+.rt-k{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:4px var(--s-3);padding:14px 0;border-top:1px solid var(--rule)}
+.rt-k h3{font-size:.95rem;font-weight:600;margin:0;line-height:1.45}
+.rt-k p{margin:0;font-size:1rem;line-height:1.5;color:var(--ink-2)}
+.rt-k+.rt-d{border-top:1px solid var(--rule);padding-top:14px}
+.rt .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+@media (max-width:600px){.rt-k{grid-template-columns:1fr}}
+.rt2>.rt>.acts{align-self:start;margin-top:var(--s-3)}
