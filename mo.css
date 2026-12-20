@@ -1351,3 +1351,17 @@ main h1,main h2,main h3,main p,main li,main blockquote{overflow-wrap:break-word}
 .legal th:first-child,.legal td:first-child{width:36%}
 /* Home economics section: the mark doesn't take over a phone screen */
 @media (max-width:700px){.com-m{max-width:132px;margin-bottom:var(--s-2)}}
+/* Phones: calmer page headers and intro copy (desktop and iPad unchanged) */
+@media (max-width:700px){
+ main h1{font-size:1.7rem;line-height:1.08}
+ .hero h1.h2l{font-size:min(2rem,8.4vw)}
+ .pp-h2 h1,.st-h2 h1{font-size:1.45rem;line-height:1.12}
+ main section:first-child .lede,.ct2 .lede,.bah .lede{font-size:1rem;line-height:1.5}
+ .ph,.st-h2,.pp-h2,.bah,.art-h{padding-block:32px 40px}
+ .ph .lede,.st-h2 .lede{margin-top:var(--s-2)}
+ .st-h2 .st-why{margin-top:var(--s-2)}
+ .sc .big{font-size:1.06rem;line-height:1.45}
+ .lede{font-size:1.04rem;line-height:1.5}
+}
+@media (max-width:700px){.ct2 h1{font-size:1.7rem}}
+@media (max-width:700px){.art-h .sub2{font-size:1.04rem;line-height:1.5}}
