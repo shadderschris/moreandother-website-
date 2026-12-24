@@ -1537,3 +1537,5 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 }
 .en-strip .fya-b p{max-width:30em;text-wrap:balance}
 @media (max-width:860px){.en-strip .fya .m{position:absolute;top:0;right:0;width:124px;height:124px;margin:-36px -44px 0 0}.en-strip .fya h2{grid-column:1}.en-strip .fya-b{grid-column:1/-1;margin-top:var(--s-3)}}
+.ft .w-sign{margin:0 0 clamp(48px,7vw,110px);padding-top:clamp(20px,3vw,50px);font-size:clamp(2.7rem,1rem + 7.2vw,8.6rem);line-height:.92;letter-spacing:-.052em;font-weight:500;color:var(--bone);max-width:9em;grid-column:1/-1;text-wrap:balance}
+@media(max-width:860px){.ft .w-sign{font-size:min(11.6vw,5.6rem)}}
