@@ -47,10 +47,10 @@ if(A){(function(){
   }
  };
  var NEXT={
-  choice:{p:'Competitive Strength Review',href:'/what-we-do/#review',d:'establishes which of your advantages customers value, which are vulnerable and which are underused.'},
-  price:{p:'Competitive Strength Review',href:'/what-we-do/#review',d:'establishes which of your advantages customers pay for, which are given away in discounts and which are underused.'},
-  position:{p:'Positioning Futures',href:'/what-we-do/#futures',d:'develops competing positions, sets out the commercial consequences of each and agrees the one to take to market.'},
-  newmkt:{p:'Proof of Demand',href:'/what-we-do/#demand',d:'tests your idea with real customers and gives you a recommendation to back it, change it or stop.'}
+  choice:{p:'Competitive Advantage Review',href:'/what-we-do/#advantage',d:'establishes which of your advantages customers value, which are vulnerable and which are underused.'},
+  price:{p:'Competitive Advantage Review',href:'/what-we-do/#advantage',d:'establishes which of your advantages customers pay for, which are given away in discounts and which are underused.'},
+  position:{p:'Brand & Proposition Strategy',href:'/what-we-do/#strategy',d:'agrees what the business should be known for and gives your teams a brief they can use.'},
+  newmkt:{p:'Proof of Demand',href:'/what-we-do/#proof-of-demand',d:'tests your idea with real customers and gives you a recommendation to back it, change it or stop.'}
  };
  var mode='own',stash=null,choiceStore={},lastModel='b2b',started=false,built=false,shift=10;
  var F=function(id){return $('#f-'+id)};
