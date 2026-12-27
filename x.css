@@ -406,6 +406,7 @@ main .u-ten>.wrap>h2{font-size:clamp(2.2rem,3.92vw,4.9rem)!important}.u-ten p{ma
 .u-br2 span{display:block}
 .v-sub,.v-both p,.v-pair p,.q-os p,.v-ba p,.u-hero p,.u-cm li p,.u-evi li p,.u-say p,.z-wk li p,.q-mo p,.q-pd .g,.u-om li a span{text-wrap:balance!important}
 .u-ex .q{max-width:12.5em}.u-tl .q{max-width:18em}
+@media(min-width:900px) and (max-width:1150px){.u-tl .wrap h3,.u-tl li h3,.u-tl h3{font-size:2.05rem!important}}
 
 .x-perh.hd:not(.stuck){background:var(--per)}.x-ink h3{color:inherit!important}
 
