@@ -37,4 +37,4 @@ if(fz||wk){aim();fC=fT;wC=wT;paint();addEventListener('scroll',onS,{passive:true
 
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a');if(a){var d=document.querySelector('#sources details');if(d)d.open=true}},true);
 
-(function(){var m=/[?&]topic=(your-other|on-demand)/.exec(location.search),l=document.querySelector('.ct2-h .lede');if(m&&l)l.textContent=m[1]=='your-other'?'Tell us about your business, your priorities and where you’d like to go next.':'Tell us what your team is working on and where you’d like more strategic help.'})();
+(function(){var m=/[?&]topic=(your-other|on-demand|brand-value-assessment)/.exec(location.search),l=document.querySelector('.ct2-h .lede');if(m&&l)l.textContent=m[1]=='your-other'?'Tell us about your business, your priorities and where you’d like to go next.':m[1][0]=='b'?'Tell us what your results made you think about. Your figures stay in your browser, so paste them in if you’d like us to see them.':'Tell us what your team is working on and where you’d like more strategic help.'})();
