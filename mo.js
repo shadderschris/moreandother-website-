@@ -114,7 +114,7 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
 })();
 })();
 (function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]from=([\w-]{1,40})/),i=document.createElement('input');i.type='hidden';i.name='origin';i.value=m?m[1]:'direct';f.appendChild(i)})();
-(function(){var m=location.search.match(/[?&]topic=([\w-]+)/),t=document.querySelector('#form input[name=topic]');if(!t)return;var N={position:'Become harder to compete with',proposition:'Give customers more reason to choose you',growth:'Invent new ways to grow',market:'Take your advantage to market','your-other':'Your Other pilot',review:'Competitive Advantage Review',futures:'Brand & Proposition Strategy',demand:'Proof of Demand'};t.value=m&&N[m[1]]?N[m[1]]:'Not specified'})();
+(function(){var m=location.search.match(/[?&]topic=([\w-]+)/),t=document.querySelector('#form input[name=topic]');if(!t)return;var N={position:'Become harder to compete with',proposition:'Give customers more reason to choose you',growth:'Invent new ways to grow',market:'Take your advantage to market','your-other':'Your Other','on-demand':'Strategy on demand',review:'Competitive Advantage Review',futures:'Brand & Proposition Strategy',demand:'Proof of Demand'};t.value=m&&N[m[1]]?N[m[1]]:'Not specified'})();
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* situations as tabs; on phones the answer sits under the chosen line */
