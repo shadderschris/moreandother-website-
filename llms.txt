@@ -23,12 +23,12 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 
 ## Ways to work with the studio
 - [Commission a strategy](https://www.moreandother.com/how-we-work/#ways): one decision or problem, with the scope, timing and fee agreed before work starts
-- [Strategy on demand](https://www.moreandother.com/how-we-work/#on-demand): senior strategic expertise, specialist AI agents and independent thinking, alongside a client's existing people and partners
-- [Your Other](https://www.moreandother.com/your-other/): a continuing strategic relationship that builds an understanding of one business and brings it new propositions and sources of demand
+- [Strategy on Demand](https://www.moreandother.com/how-we-work/#on-demand): flexible access to additional strategic expertise and capacity, alongside a client's existing people and partners
+- [Your Other](https://www.moreandother.com/your-other/): the studio's signature ongoing intelligence and strategy partnership, combining senior strategists, proprietary technology and specialist AI agents to develop commercial opportunities for one business
 
 ## Free starting points
-- [Brand Value Assessment](https://www.moreandother.com/find-your-advantage/brand-value-assessment/): uses a business's own sales figures, calculated in the browser; no email required
-- [Opportunity Snapshot](https://www.moreandother.com/find-your-advantage/opportunity-snapshot/): two pages written by a strategist from public sources
+- [Brand Value Assessment](https://www.moreandother.com/find-your-advantage/brand-value-assessment/): a self-service tool that turns a business's own sales figures into indicative commercial scenarios, calculated in the browser; no email required
+- [Opportunity Snapshot](https://www.moreandother.com/find-your-advantage/opportunity-snapshot/): a personalised briefing on one commercial opportunity, prepared by a strategist from public sources
 
 ## Pages
 - [What We Do](https://www.moreandother.com/what-we-do/)
@@ -47,5 +47,5 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [The option nobody chooses](https://www.moreandother.com/thinking/the-option-nobody-chooses/): the decoy effect, what the research shows and where it stops working
 
 ## Optional
-- [Brand Advantage](https://brandadvantage.moreandother.com): the studio's framework and competitive intelligence software, in private beta
+- [Brand Advantage](https://brandadvantage.moreandother.com): the studio's proprietary framework, methodology and technology; the software is in private beta
 - [Privacy](https://www.moreandother.com/privacy/), [Accessibility](https://www.moreandother.com/accessibility/)

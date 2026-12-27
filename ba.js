@@ -176,7 +176,7 @@ if(A){(function(){
   else H+='<div class="hl hl-n"><p class="big">Not yet measured</p><p>Below, you’ll find what to collect for each part, and a <a class="tl" href="/find-your-advantage/opportunity-snapshot/?from=assessment">free Opportunity Snapshot</a> can give you an outside view while you&nbsp;do.</p></div>';
   function sig(cls,nm,ok,val,lab,md){return '<div class="sg '+cls+'"><p class="sg-n"><span class="dot" aria-hidden="true"></span>'+nm+'</p>'+(ok?'<p class="sg-v">'+val+'</p><p class="sg-l">'+lab+(md==='est'?'<br><span class="sg-e">Indicative, your estimate</span>':'')+'</p>':'<p class="sg-v nd">Not yet measured</p>')+'</div>'}
   H+='<div class="sgs">'+sig('l-choice','Choice',r.c,r.c&&signed(r.cgap)+' pp','Difference in '+m.metric,r.mc)+sig('l-price','Price',r.pr,r.pr&&signed(r.pgap)+'%','Difference in price after discounts',r.mp)+sig('l-perm','Permission',r.pe,r.pe&&signed(r.egap)+' pp','Difference in how much people liked the idea',r.me)+'</div>';
-  H+='<div class="rd"><h3>What we’d take from this</h3>'+reading(r,goal)+'<p class="rd-c">'+(r.scen?'Illustrative scenario based on supplied figures. ':'')+(r.count?'These differences don’t prove that your brand caused them, and they don’t predict a return.':'')+'</p><p class="rd-s"><b>Evidence</b> '+status(r)+'</p></div>';
+  H+='<div class="rd"><h3>What we’d take from this</h3>'+reading(r,goal)+'<p class="rd-c">'+(r.scen?'These are indicative scenarios based on the figures you entered, and not a verified valuation of your brand. ':'')+(r.count?'These differences don’t prove that your brand caused them, and they don’t predict a return.':'')+'</p><p class="rd-s"><b>Evidence</b> '+status(r)+'</p></div>';
   // 2. scenarios
   var sc='';
   if(r.scen){S=S||scenText(r);
@@ -186,7 +186,7 @@ if(A){(function(){
     '<p class="wk" id="sc-k">'+S.work+'</p><p class="wk">Assumes opportunity volume, '+m.rates+', mix and '+m.val+' stay as they are. Gross revenue before costs, not profit or brand return. '+(r.capped?'The shift is capped at the '+fmt(r.u)+'% of opportunities that don’t know you today.':'You haven’t said what share of opportunities don’t know you today, so this assumes there are enough of them to move.')+' It doesn’t forecast what brand investment would achieve.</p></div>'}
   else if(r.c)sc+='<div class="scb"><h3>What being better known could be worth</h3><p>Add your yearly '+m.opp+' and net revenue per win under the economics to see what this Choice difference could mean in revenue.</p></div>';
   if(r.pscen)sc+='<div class="scb"><h3>If your price changed</h3><p class="big">'+smoney(r.prev)+'</p><p class="wk">'+fmt(r.pv,0)+' units or contracts × '+smoney(r.pd)+' per unit = '+smoney(r.prev)+' a year. Assumes volume holds. It doesn’t estimate how demand would respond, or how much of any premium comes from the brand.</p></div>';
-  if(sc)H+='<div class="scn2"><p class="sec-k">Scenarios</p>'+sc+(r.scen&&r.pscen?'<p class="wk">The two scenarios can overlap, so we never add them together.</p>':'')+'</div>';
+  if(sc)H+='<div class="scn2"><p class="sec-k">Indicative scenarios</p>'+sc+(r.scen&&r.pscen?'<p class="wk">The two scenarios can overlap, so we never add them together.</p>':'')+'</div>';
   // 3. lens readings
   function lens(cls,k,nmv,ok,val,unit,chart,md){return '<section class="lr '+cls+'"><div><p class="lr-n"><span class="dot" aria-hidden="true"></span>'+nmv+'</p>'+(ok?'<p class="lr-v">'+val+'</p><p class="lr-u">'+unit+'<br><span class="q">'+quality(md)+'</span></p>'+chart:'<p class="lr-v nd">Not yet measured</p>')+'</div><div class="lr-b">'+lensBody(k,r)+'</div></section>'}
   H+='<div class="lrs"><p class="sec-k">The three readings</p>'+
@@ -271,9 +271,6 @@ if(A){(function(){
 var S=$('#snap');
 if(S){(function(){
  track('snapshot_viewed',{entry_route:entry()});
- var tg=$('#smp-tg'),smp=$('#smp');
- tg.addEventListener('click',function(){var open=smp.hidden;smp.hidden=!open;tg.setAttribute('aria-expanded',String(open));tg.textContent=open?'Close the sample':'Open the sample';if(open){track('snapshot_sample_opened',{entry_route:entry()});smp.querySelector('.doc').focus({preventScroll:false})}});
- var so=$('#smp-open');if(so)so.addEventListener('click',function(e){e.preventDefault();if(smp.hidden)tg.click();$('#sample').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
  var f=$('#rq-form'),started=false;
  f.addEventListener('focusin',function(){if(!started){started=true;track('snapshot_request_started',{entry_route:entry()})}});
  function err(el,msg){var w=el.closest('.fd'),er=$('.er',w);if(msg){w.setAttribute('data-bad','');el.setAttribute('aria-invalid','true');er.textContent=msg}else{w.removeAttribute('data-bad');el.removeAttribute('aria-invalid');er.textContent=''}}
