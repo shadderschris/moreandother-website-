@@ -31,3 +31,5 @@ if(fz||wk){addEventListener('scroll',function(){if(!tick)tick=requestAnimationFr
 })();
 
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a');if(a){var d=document.querySelector('#sources details');if(d)d.open=true}},true);
+
+(function(){var m=/[?&]topic=your-other/.test(location.search),l=document.querySelector('.ct2-h .lede');if(m&&l)l.textContent='You’re registering interest in a Your Other pilot. Tell us what you’d want it to work on first and we’ll be in touch when we have pilots to discuss.'})();
