@@ -381,6 +381,9 @@ main .z-osh>.wrap{padding-bottom:clamp(90px,14vw,220px)!important}
 @media(max-width:860px){.u-om li a{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:860px){.u-cm .u-ch+ul{margin-top:28px}}
 
+#more-and-other{scroll-margin-top:-16px}
+@media (prefers-reduced-motion:no-preference){html:has(#more-and-other){scroll-behavior:smooth}}
+
 .x-perh.hd:not(.stuck){background:var(--per)}.x-ink h3{color:inherit!important}
 
 .pr-hero{margin-top:0;padding-top:0}.pr-top{font-weight:600;margin:0 0 clamp(18px,2.4vw,34px)}.pr-n{font-weight:600;color:var(--cob);margin:0 0 14px}.g-saf .pr-n{color:var(--ink)}
