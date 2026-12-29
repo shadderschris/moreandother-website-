@@ -162,7 +162,7 @@ if(S){(function(){
    if(ok&&x[0]==='rq-url'){var u=normUrl(v);ok=!!u;if(ok)el.value=u}
    err(el,ok?'':x[1]);if(!ok&&!first)first=el});
   var amb=picked();
-  errSet($('#rq-amb'),amb.length?'':'Please choose at least one thing you’d like to explore.');if(!amb.length&&!first)first=$('#rq-amb input');
+  errSet($('#rq-amb'),amb.length?'':'Please choose at least one place for us to look first.');if(!amb.length&&!first)first=$('#rq-amb input');
   if(first){first.focus();out.classList.add('err');out.textContent='Please check the highlighted fields.';return}
   if($('[name=_gotcha]',f).value)return;
   var ref=refId('OPS'),fd=new FormData(f);fd.delete('ambition_choice');fd.append('would_like_to_explore',amb.join('; '));fd.append('request_id',ref);fd.append('topic','Opportunity Snapshot');fd.append('origin','snapshot / '+entry());fd.append('status','new');fd.append('_subject','Snapshot request '+ref+': '+$('#rq-company').value.trim());
@@ -170,6 +170,6 @@ if(S){(function(){
   post(fd).then(function(){track('snapshot_requested',{entry_route:entry(),explore:amb.join('; ')});
    var c=$('#rq-done');
    f.hidden=true;$('.rq-h',S.parentNode).hidden=true;c.hidden=false;$('h2',c).focus({preventScroll:true});$('#request').scrollIntoView({block:'start'})})
-  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your request didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Opportunity%20Snapshot%20request">'+FALLBACK_EMAIL+'</a> with your company, website and what you’d like to explore.'})});
+  .catch(function(){btn.disabled=false;out.classList.add('err');out.innerHTML='Sorry, your request didn’t send, and nothing has reached us. Please try again, or email <a href="mailto:'+FALLBACK_EMAIL+'?subject=Opportunity%20Snapshot%20request">'+FALLBACK_EMAIL+'</a> with your company, website and where you’d like us to look first.'})});
 })()}
 })();

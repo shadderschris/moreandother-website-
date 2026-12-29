@@ -628,3 +628,4 @@ main .eg2>.eg2-b{padding-block:clamp(44px,4.6vw,72px) clamp(60px,6.6vw,108px)}
 @media(max-width:860px){main .eg2>.eg2-p{padding-inline:0}.eg2 .v-pair article:nth-child(n){padding-inline:var(--gut)}}
 main .eg2 .v-pair h3{font-size:clamp(1.75rem,.9rem + 1.6vw,2.4rem)!important}
 main .eg2 .eg2-b p{text-wrap:pretty;max-width:38em}
+main #snap .v-sub{text-wrap:pretty;font-size:clamp(1.12rem,.95rem + .5vw,1.45rem)!important;line-height:1.42}
