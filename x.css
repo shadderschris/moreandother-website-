@@ -613,3 +613,18 @@ main .u-yh.h-long h1{max-width:10em!important}main .u-yh.h-long .v-sub{max-width
 main .u-tl .v-two h3+p{margin:18px 0 0!important;max-width:28em;font-size:clamp(1.05rem,.8rem + .42vw,1.3rem)!important;line-height:1.45!important;text-wrap:balance}
 main .u-tl .v-two h3+p,main .t-two .v-two .v-sub{text-wrap:wrap!important}
 main .t-two .v-two p.t-eb{margin:12px 0 0!important}
+
+/* How We Work: one company, two ways to grow */
+.eg2 .eg2-i{margin:18px 0 0;font-style:italic;font-size:1rem}
+main .eg2>.wrap:first-child{padding-bottom:clamp(28px,3vw,44px)}
+main .eg2>.eg2-p{padding-block:0}
+.eg2 .v-pair article:nth-child(n){padding:clamp(28px,3.2vw,52px) clamp(24px,3.2vw,52px) clamp(32px,3.6vw,58px)}
+main .eg2 .v-pair h3{font-size:clamp(1.75rem,.9rem + 1.75vw,2.75rem)}
+.eg2 .v-pair h4{margin:clamp(22px,2.2vw,34px) 0 6px;font-size:1.12rem}
+main .eg2 .v-pair div p{font-size:clamp(1.12rem,.85rem + .5vw,1.4rem);line-height:1.42;max-width:none}
+main .eg2>.eg2-b{padding-block:clamp(44px,4.6vw,72px) clamp(60px,6.6vw,108px)}
+.eg2-b h3{font-size:clamp(1.75rem,.9rem + 1.75vw,2.75rem);letter-spacing:-.036em;line-height:1.05;font-weight:500}
+.eg2-b p{margin:clamp(16px,1.5vw,22px) 0 0;font-size:var(--zp);line-height:1.48;max-width:44em}
+@media(max-width:860px){main .eg2>.eg2-p{padding-inline:0}.eg2 .v-pair article:nth-child(n){padding-inline:var(--gut)}}
+main .eg2 .v-pair h3{font-size:clamp(1.75rem,.9rem + 1.6vw,2.4rem)!important}
+main .eg2 .eg2-b p{text-wrap:pretty;max-width:38em}
