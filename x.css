@@ -524,3 +524,23 @@ main .w-test ol{grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.6vw,40px);m
 .q-qs li:nth-child(n){grid-row:auto;grid-template-columns:7fr 5fr;grid-template-rows:none;column-gap:clamp(28px,4vw,68px);align-items:baseline}.q-qs li h3{margin:0!important}.q-qs li .n{margin:0!important}
 }
 @media(max-width:860px){.u-cols article{border-top:0;padding-top:0}}
+
+/* Side-by-side panels share the same rows, so headings, copy and buttons line up */
+@media(min-width:861px){.u-tl .v-two{grid-template-rows:repeat(4,auto)}.u-tl .v-two article{grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}}
+.u-tl .v-two h3{margin:0}.u-tl .v-two .q{margin:14px 0 0;max-width:none}.u-tl .v-two .q+p{margin:14px 0 30px;max-width:27em}
+.u-ten h2 span{display:inline;white-space:normal}main .u-ten>.wrap>h2{max-width:17em!important;text-wrap:balance}
+.v-two article:last-child,.u-two2 article:last-child{padding-right:max(var(--gut),3vw)!important}
+@media(min-width:861px){.u-tl .v-two h3,.t-two .v-two h2{white-space:nowrap;font-size:clamp(1.8rem,1rem + 1.6vw,2.75rem)!important}
+.u-two2{grid-template-rows:repeat(3,auto)}.u-two2 article{display:grid!important;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;justify-items:start}}
+main .u-tl .v-two .q+p{font-size:clamp(1.1rem,1rem + .3vw,1.3rem);max-width:27em}
+.u-hero .y-hb{max-width:min(50vw,46em)}.u-hero .x-lede{font-size:clamp(1.25rem,.95rem + .95vw,1.85rem);line-height:1.3;max-width:27em}.u-hero .u-l2{margin-top:20px;font-size:clamp(1.05rem,.98rem + .25vw,1.25rem);line-height:1.5;max-width:35em}.u-hero .acts{margin-top:30px}
+@media(max-width:860px){.u-hero .y-hb{max-width:none}}
+.u-cm h3{text-wrap:balance;font-size:clamp(1.35rem,1rem + .95vw,1.85rem)!important}
+.u-om li a span{max-width:24em}
+.u-bel p,.our h3,main h2,main h3,main li>b{text-wrap:balance}
+/* Wide screens: the page width stops growing at 1320px, so headings stop growing too */
+@media(min-width:1367px){:root{--h2:4rem}.q-pd article>div:first-child p{font-size:2.6rem}.v-pair h3,.u-two2 h2{font-size:2.65rem}}
+.t-two .v-two p.t-q{max-width:none}.t-two .t-gt{max-width:510px}
+.u-on>.wrap{grid-template-columns:minmax(0,1fr)}main .u-on>.wrap>h2{max-width:15em!important}.u-on p{max-width:34em}
+@media(min-width:1367px){.z-cpp dt{font-size:7.2rem!important}}
+@media(min-width:861px){main .v-th>.wrap>h2{font-size:var(--h2)!important;max-width:none!important}}
