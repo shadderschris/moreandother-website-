@@ -1545,6 +1545,7 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 .btn:hover,.tl:hover span[aria-hidden]{transform:none!important}
 .art-h .by>*+*::before,.art-h .k>*+*::before{content:none!important}
 .art-h .by{column-gap:22px!important}.art-h .k{column-gap:20px!important;margin:18px 0 0}
+.art-h .by b+span{margin:0!important}@media(max-width:350px){.art-h h1{font-size:1.72rem!important}}
 .rd .article .kl{border-left:0!important;padding-left:0!important}
 .rd .article .hc{text-transform:none!important;letter-spacing:0!important;font-size:16px!important}
 .rd .article .kfh,.rd .article .call .callh{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-weight:600}
