@@ -564,3 +564,23 @@ main .u-tl .v-two .q{max-width:22em;text-wrap:balance}main .u-tl .v-two .q+p{max
 main .u-bl2>.wrap>h2{font-size:var(--h2)!important;line-height:.99!important}.nw{white-space:nowrap}.u-two2 p{text-wrap:balance}
 @media(max-width:860px){main .u-bl2>.wrap>h2{font-size:min(9vw,4rem)!important}}
 .u-now .v-sub a{text-underline-offset:.2em}
+/* paired panels: matching line counts left and right */
+.u-tl .v-two h3,.t-two .v-two h2{margin:0}
+main .u-tl .v-two p.q,main .t-two .v-two p.t-q{margin:16px 0 0!important;max-width:27em!important;font-size:clamp(1.02rem,.62rem + .62vw,1.3rem)!important;line-height:1.32!important;text-wrap:balance}
+main .u-tl .v-two .q+p,main .t-two .v-two .v-sub{margin:16px 0 0!important;max-width:28em!important;font-size:clamp(1.05rem,.8rem + .42vw,1.3rem)!important;line-height:1.45!important;text-wrap:balance!important}
+main .u-tl .v-two .btn{margin-top:28px}main .u-tl .v-two .tn{margin:14px 0 0!important}
+#more-and-other .mq{max-width:15em!important}
+main .t-two .v-two .t-ac p{font-style:italic}
+/* one gap from headline to copy, one from headline to lists, on every page */
+:root{--hg:clamp(20px,2.2vw,32px);--lg:clamp(32px,4.1vw,60px)}
+.u-ten p{margin-top:var(--hg)}.u-ten p+p,.u-bl2 p+p{margin-top:16px}
+.q-st h2{margin-bottom:0}.z-same>div{gap:var(--hg)}
+.v-beat .wrap>div,.v-both .wrap>div,.q-ev .wrap>div,.q-os .wrap>div{margin-top:var(--hg)}
+main .u-on p,main .z-os4 h2+p,main .z-os3 h2+p,main .v-next h2+.v-sub{margin-top:var(--hg)!important}
+.u-on>.wrap{row-gap:0!important}.z-os4 p+p{margin-bottom:0}.z-os4 h2+p{margin-bottom:16px}
+.u-pl dl,.u-cm ul{margin-top:var(--lg)}.u-cm .u-ch+ul{margin-top:0}.z-faq h2{margin-bottom:var(--lg)}.z-faq h2+*{margin-top:0}
+.u-hero .y-hb{margin-top:0;padding-top:clamp(28px,6.6vw,112px)}
+@media(min-width:861px){.w-hero.u-hero>.wrap{min-height:0;padding-bottom:clamp(56px,7vw,104px)}}
+@media(max-width:860px){.w-hero.u-hero>.wrap{min-height:0}.u-cm .u-ch+ul{margin-top:var(--lg)}}
+main .y-th .v-sub{margin-top:clamp(22px,2.8vw,38px)!important}.x-book h2+p{margin-top:var(--hg)!important}
+@media(min-width:861px){.w-hero.u-hero.in .y-or{clip-path:polygon(98% 0,101% 0,101% 100%,66% 100%)}main .y-th .y-or{clip-path:polygon(98% 0,101% 0,101% 100%,62% 100%)}}

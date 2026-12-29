@@ -1552,3 +1552,6 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 .rd .tl3 div{border-top:0!important;padding-top:0!important}
 .lq li::before{content:none!important}.lq li:nth-child(n){padding-left:0!important}
 .doc .note,.rd .article blockquote,.rd .pull,.ec legend{border-left:0!important;padding-left:0!important}
+
+.ft nav{grid-auto-flow:column;grid-template-rows:repeat(5,auto)}.ft .line.pf{margin-top:8px}.ft .line.pf a{color:inherit;text-decoration:none}.ft .line.pf a:hover{text-decoration:underline}
+@media(max-width:760px){.ft nav{grid-template-columns:minmax(0,4fr) minmax(0,5fr);column-gap:16px}}

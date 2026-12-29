@@ -38,3 +38,24 @@ if(fz||wk){aim();fC=fT;wC=wT;paint();addEventListener('scroll',onS,{passive:true
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a');if(a){var d=document.querySelector('#sources details');if(d)d.open=true}},true);
 
 (function(){var m=/[?&]topic=(your-other|on-demand|brand-value-assessment)/.exec(location.search),l=document.querySelector('.ct2-h .lede');if(m&&l)l.textContent=m[1]=='your-other'?'Tell us about your business, your priorities and where you’d like to go next.':m[1][0]=='b'?'Tell us what your results made you think about. Your figures stay in your browser, so paste them in if you’d like us to see them.':'Tell us what your team is working on and where you’d like more strategic help.'})();
+
+/* Side-by-side panels: matching text wraps to the same number of lines left and right */
+(function(){
+var P='.v-two,.q-mo,.u-two2,.v-pair,.z-mo',C='.v-both .wrap>div,.q-os .wrap>div';
+if(!document.querySelector(P+','+C))return;
+function lines(e){var r=document.createRange(),n=0,t=-99;r.selectNodeContents(e);[].slice.call(r.getClientRects()).filter(function(q){return q.width>2}).sort(function(a,b){return a.top-b.top}).forEach(function(q){if(q.top-t>8){n++;t=q.top}});return n}
+function width(e){var r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width}
+function match(a,b){var x=lines(a),y=lines(b);if(x===y)return;var s=x<y?a:b,n=Math.max(x,y),w=width(s),k;
+ for(k=w;k>=w*.6;k-=4){s.style.setProperty('max-width',k+'px','important');if(lines(s)>=n)break}
+ if(k<w*.6||lines(s)>n)s.style.removeProperty('max-width')}
+function run(){var done=[];
+ [].forEach.call(document.querySelectorAll(P+','+C),function(c){var k=[].slice.call(c.children,0,2);if(k.length<2)return;
+  var rows=k.map(function(x){return c.matches(C)?[x]:[].slice.call(x.querySelectorAll('h2,h3,p'))});
+  rows[0].concat(rows[1]).forEach(function(e){e.style.removeProperty('max-width')});
+  if(Math.abs(k[0].getBoundingClientRect().top-k[1].getBoundingClientRect().top)>5)return;
+  rows[0].forEach(function(e,i){if(rows[1][i])done.push([e,rows[1][i]])})});
+ done.forEach(function(p){match(p[0],p[1])})}
+var t,w=0;function go(){if(innerWidth===w)return;w=innerWidth;run()}
+run();w=innerWidth;if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)});
+})();

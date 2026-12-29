@@ -36,7 +36,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [The Other Brief](https://www.moreandother.com/the-other-brief/)
 - [How We Work](https://www.moreandother.com/how-we-work/)
 - [Your Other](https://www.moreandother.com/your-other/)
-- [Perspective](https://www.moreandother.com/perspective/): why brand matters more as AI gets cheaper, with sources
+- [Why brand matters more as AI gets cheaper](https://www.moreandother.com/perspective/): our view, with sources
 - [Our Story](https://www.moreandother.com/our-story/)
 - [Other Matters](https://www.moreandother.com/thinking/)
 - [Contact](https://www.moreandother.com/contact/)
