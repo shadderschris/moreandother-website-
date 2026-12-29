@@ -1539,3 +1539,15 @@ main>section:has(+ .close),main>section:has(+ .en-strip){padding-bottom:calc(var
 @media (max-width:860px){.en-strip .fya .m{position:absolute;top:0;right:0;width:124px;height:124px;margin:-36px -44px 0 0}.en-strip .fya h2{grid-column:1}.en-strip .fya-b{grid-column:1/-1;margin-top:var(--s-3)}}
 .ft .w-sign{margin:0 0 clamp(48px,7vw,110px);padding-top:clamp(20px,3vw,50px);font-size:clamp(2.7rem,1rem + 7.2vw,8.6rem);line-height:.92;letter-spacing:-.052em;font-weight:500;color:var(--bone);max-width:9em;grid-column:1/-1;text-wrap:balance}
 @media(max-width:860px){.ft .w-sign{font-size:min(11.6vw,5.6rem)}}
+
+/* Plainer details for articles and legal pages */
+.nav .ba::before,.mnav .mba-h::before{content:none!important}
+.btn:hover,.tl:hover span[aria-hidden]{transform:none!important}
+.art-h .by>*+*::before,.art-h .k>*+*::before{content:none!important}
+.art-h .by{column-gap:22px!important}.art-h .k{column-gap:20px!important;margin:18px 0 0}
+.rd .article .kl{border-left:0!important;padding-left:0!important}
+.rd .article .hc{text-transform:none!important;letter-spacing:0!important;font-size:16px!important}
+.rd .article .kfh,.rd .article .call .callh{text-transform:none!important;letter-spacing:0!important;font-size:16px!important;font-weight:600}
+.rd .tl3 div{border-top:0!important;padding-top:0!important}
+.lq li::before{content:none!important}.lq li:nth-child(n){padding-left:0!important}
+.doc .note,.rd .article blockquote,.rd .pull,.ec legend{border-left:0!important;padding-left:0!important}
