@@ -225,6 +225,7 @@ body .rd .bar3{display:none}body .rd .fin .fw{max-width:none;padding-inline:var(
 @media(min-width:1024px){body .rd .article>.pull:has(+h2){margin-top:-11.5rem}}
 .split .t p,.steps p{text-wrap:balance}@media(max-width:350px){:root{--s-h2:1.75rem}}
 @media(min-width:1024px) and (max-width:1179px){.split h2{font-size:calc(var(--s-h2)*.9)}main .talk h1{font-size:calc(var(--s-h1)*.78);text-wrap:wrap}.split.wide>div.wrap h2{font-size:calc(var(--s-h2)*.86)}}
+main section[id]{scroll-margin-top:-12px}
 
 /* ---------- parts used on particular pages ---------- */
 /* What We Do: many possibilities on the left, the few worth pursuing on the right */
@@ -352,7 +353,7 @@ body .rd .bar3{display:none}body .rd .fin .fw{max-width:none;padding-inline:var(
 .sm .btn.ln{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.sm .btn.ln:hover{background:var(--ink);color:var(--bone)}
 .s .lk{background:none;border:0;padding:0;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#af{scroll-margin-top:var(--bar)}
+#af{scroll-margin-top:-12px}
 .pg{position:sticky;top:var(--bar);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
 .pg ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1vw,20px)}
 .pg button{width:100%;text-align:left;background:none;border:0;border-top:5px solid #E3D9C8;padding:14px 0 16px;font-weight:500;cursor:pointer;color:var(--ink-2)}.pg .done button{border-color:var(--ink);color:var(--ink)}.pg button[aria-current]{border-color:var(--cob);color:var(--ink);font-weight:600}
