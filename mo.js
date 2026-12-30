@@ -85,11 +85,11 @@ function sendForm(f,out,thanks){
   var bad=$$('[required]',f).find(function(x){return !x.value.trim()||(x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim()))});
   var work=f.querySelector('[data-work]'),personal=work&&!bad&&PERSONAL.test(work.value.trim().split('@').pop().toLowerCase());
   if(personal){out.classList.add('err');out.textContent='Please enter your work email address.';work.setAttribute('aria-invalid','true');work.focus();return}
-  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, email, company and what you need to decide.':'Please fill in your name, email and message.');bad.setAttribute('aria-invalid','true');bad.focus();return}
+  if(bad){out.classList.add('err');out.textContent=bad.type==='email'?(work?'Please enter your work email address.':'Please check your email address.'):(f.id==='form'?'Please add your name, email and company or brand.':'Please fill in your name, email and message.');bad.setAttribute('aria-invalid','true');bad.focus();return}
   $$('[aria-invalid]',f).forEach(function(x){x.removeAttribute('aria-invalid')});
   var btn=f.querySelector('button[type=submit]');btn.disabled=true;out.textContent='Sending…';
   fetch(FORM_ENDPOINT,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;
-   var tp=f.querySelector('[name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
+   var tp=f.querySelector('[name=topic]:checked,input[type=hidden][name=topic]');track(f.id==='form'?'generate_lead':'newsletter_signup',{form_id:f.id||'subscribe',enquiry_topic:tp?tp.value:''});
    f.reset();$$('input,textarea,button,select',f).forEach(function(x){x.disabled=true});out.textContent=thanks})
   .catch(function(){btn.disabled=false;out.classList.add('err');out.textContent='Sorry, that didn’t send. Please try again in a moment.'})});
 }
@@ -114,7 +114,10 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
 })();
 })();
 (function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]from=([\w-]{1,40})/),i=document.createElement('input');i.type='hidden';i.name='origin';i.value=m?m[1]:'direct';f.appendChild(i)})();
-(function(){var m=location.search.match(/[?&]topic=([\w-]+)/),t=document.querySelector('#form input[name=topic]');if(!t)return;var N={position:'Become harder to compete with',proposition:'Give customers more reason to choose you',growth:'Invent new ways to grow',market:'Take your advantage to market','your-other':'Your Other','on-demand':'Strategy on Demand','brand-value-assessment':'Brand Value Assessment',review:'Competitive Advantage Review',futures:'Brand & Proposition Strategy',demand:'Proof of Demand'};t.value=m&&N[m[1]]?N[m[1]]:'Not specified'})();
+/* contact: the link that brought someone here chooses the reason for them, and they can change it */
+(function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]topic=([\w-]+)/),k=m&&m[1],s=location.search.match(/[?&]service=([\w-]{1,30})/),N={position:'challenge',proposition:'challenge',growth:'challenge',market:'challenge','brand-value-assessment':'challenge',review:'brief',futures:'brief',demand:'brief'};
+if(k){var r=f.querySelector('input[name=topic][data-t="'+(N[k]||k)+'"]');if(r)r.checked=true}
+var h=f.querySelector('input[name=service]');if(h)h.value=s?s[1]:k==='brand-value-assessment'?k:''})();
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* situations as tabs; on phones the answer sits under the chosen line */
