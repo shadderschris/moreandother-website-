@@ -226,6 +226,16 @@ body .rd .bar3{display:none}body .rd .fin .fw{max-width:none;padding-inline:var(
 .split .t p,.steps p{text-wrap:balance}@media(max-width:350px){:root{--s-h2:1.75rem}}
 @media(min-width:1024px) and (max-width:1179px){.split h2{font-size:calc(var(--s-h2)*.9)}main .talk h1{font-size:calc(var(--s-h1)*.78);text-wrap:wrap}.split.wide>div.wrap h2{font-size:calc(var(--s-h2)*.86)}}
 main section[id]{scroll-margin-top:-12px}
+/* an argument on ink: the point large across the page, its explanation beneath on the two columns */
+.s{--s-say:clamp(2.15rem,.75rem + 3.9vw,5.9rem)}
+.tell{overflow:hidden}.tell h2,.keep h2,.sec.tight.g-ink h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em;max-width:none}
+.tell .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:calc(var(--s-say)*.78)}
+.tell .c2 p{font-size:var(--s-lead);line-height:1.45;max-width:31em;text-wrap:balance}.tell .c2 p+p{margin-top:1em}
+.tell .c2:has(.same){align-items:end}.tell .c2:has(.odd){margin-top:calc(var(--s-say)*1)}
+.same{display:block;width:calc(100% + var(--edge));height:auto;overflow:visible;margin:-20% 0 .4em}.same.three{margin-top:0}
+.same polygon{transition:fill .7s ease}.same.wait .odd polygon{fill:var(--dim)!important}
+@media(max-width:860px){.tell .c2{grid-template-columns:minmax(0,1fr);row-gap:1em;margin-top:24px}.tell h2{text-wrap:balance}.same{margin:26px 0 0}.same.three{margin-top:26px}}
+@media(min-width:1700px){.same:not(.three){margin-top:-4%}}
 
 /* ---------- parts used on particular pages ---------- */
 /* What We Do: many possibilities on the left, the few worth pursuing on the right */
