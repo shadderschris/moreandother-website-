@@ -15,12 +15,11 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - Contact: https://www.moreandother.com/contact/
 
 ## Commissions
-- [Brand & Proposition Strategy](https://www.moreandother.com/what-we-do/#strategy): What should you be worth choosing for? A position worth paying for, and a direction the whole business can follow.
-- [Competitive Advantage Review](https://www.moreandother.com/what-we-do/#advantage): Are you making enough of what makes you different? Where your difference is worth most, and the demand you could win with it.
-- [Other Futures](https://www.moreandother.com/what-we-do/#other-futures): Could customers choose you for something else? New products, services or business models that build on what you’re already known for.
-- [The Other Brief](https://www.moreandother.com/what-we-do/#other-brief): Is your current plan the right one? A serious alternative to your plan, and our recommendation on which one to back.
-- [Proof of Demand](https://www.moreandother.com/what-we-do/#proof-of-demand): Will people actually choose and pay for it? A live test with customers, and the evidence to invest, change it or stop.
-- [Go-to-Market Strategy](https://www.moreandother.com/what-we-do/#go-to-market): How do you take it to market and win? One plan for who to win first, what to say, what to charge and where to spend.
+- [Brand & Proposition Strategy](https://www.moreandother.com/what-we-do/#strategy): Why would someone choose your brand before comparing any other? A position worth paying for, and a direction the whole business can follow.
+- [Competitive Advantage Review](https://www.moreandother.com/what-we-do/#advantage): What do you have that rivals would struggle to copy? Where your difference is worth most, and the demand you could win with it.
+- [Other Futures](https://www.moreandother.com/what-we-do/#other-futures): What else could your brand be trusted to sell? New products, services or business models that build on what you’re already known for.
+- [Proof of Demand](https://www.moreandother.com/what-we-do/#proof-of-demand): Is the demand there before you invest? A live test with customers, and the evidence to invest, adapt or stop.
+- [Go-to-Market Strategy](https://www.moreandother.com/what-we-do/#go-to-market): Who should you launch to first, and how? One plan for what to say, what to charge and where to spend.
 
 ## Ways to work with the studio
 - [Commission a Strategy](https://www.moreandother.com/how-we-work/#commission): one decision or problem, with the scope, timing and fee agreed before work starts
