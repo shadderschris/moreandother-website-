@@ -629,3 +629,7 @@ main .eg2>.eg2-b{padding-block:clamp(44px,4.6vw,72px) clamp(60px,6.6vw,108px)}
 main .eg2 .v-pair h3{font-size:clamp(1.75rem,.9rem + 1.6vw,2.4rem)!important}
 main .eg2 .eg2-b p{text-wrap:pretty;max-width:38em}
 main #snap .v-sub{text-wrap:pretty;font-size:clamp(1.12rem,.95rem + .5vw,1.45rem)!important;line-height:1.42}
+html body main#main h1,html body main#main h2:not(.z-mo h2),main h3,main .q-pd article>div:first-child p,main .u-pl dt,main .w-test li,main .u-wy h2 span,main .relw a,main .fnq,main .kbar b,.ft .w-sign{line-height:1.1!important}
+@media(max-width:860px){html body main#main h1,html body main#main h2:not(.z-mo h2),main h3,main .q-pd article>div:first-child p,main .u-pl dt,main .w-test li,main .u-wy h2 span,main .relw a,main .fnq,main .kbar b,.ft .w-sign{line-height:1.13!important}}
+.x-perh.hd:not(.stuck) .mk [style*="--per"],.z-rosh.hd:not(.stuck) .mk [style*="--ros"],.z-safh.hd:not(.stuck) .mk [style*="--saf"]{fill:var(--bone)!important}
+.hd .mk *{transition:fill .25s ease}
