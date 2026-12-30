@@ -539,9 +539,11 @@ What are we looking at?
 The whole business One brand One product line
 What’s the annual revenue of your business?
 I’ll enter a figure I’ll pick a range Use an example
-Currency Pound sterling (£) US dollar ($) Euro (€) Israeli shekel (₪) Other
+Currency
+Pound sterling (£) US dollar ($) Euro (€) Israeli shekel (₪) Other
 Annual revenue
-Annual revenue range Under 1 million 1 to 5 million 5 to 25 million 25 to 100 million 100 to 500 million More than 500 million
+Annual revenue range
+Under 1 million 1 to 5 million 5 to 25 million 25 to 100 million 100 to 500 million More than 500 million
 There’s nothing to sign up for, and your figures stay in your browser.
 Choice
 What would it be worth if more people chose you?
@@ -551,10 +553,14 @@ These are scenarios to explore. They aren’t forecasts or industry benchmarks.
 Or your own figure %
 Use customer research instead
 If you know how often people buy when they prefer your brand and when they don’t, we can work out what a change in preference would do.
-Buyers who prefer you today %
-Buyers who could prefer you %
-Buy when they prefer you %
-Buy when they don’t %
+Buyers who prefer you today
+%
+Buyers who could prefer you
+%
+Buy when they prefer you
+%
+Buy when they don’t
+%
 Tenders and sales opportunities a year
 Average value of each contract
 Leave Choice out for now
@@ -576,15 +582,19 @@ Permission
 What else would people buy, because it came from you?
 Which would you like to explore?
 A new product or service A new market Something more for existing customers A new business model I don’t have an idea yet
-Add estimates if you have them. If you don’t, skip these and we won’t invent any.
+Add estimates if you have them
+If you don’t, skip these and we won’t invent any.
 Customers you could offer it to
-Share who’d buy %
+Share who’d buy
+%
 What each would spend a year
 Existing revenue it would replace
 Add branded and unbranded research
 If you’ve tested the same idea with your name on it and without, the gap shows how much of the interest your brand brings.
-Interested, with your name on it %
-Interested, without it %
+Interested, with your name on it
+%
+Interested, without it
+%
 What a stronger brand could be worth to your business
 You’ve left all three areas out, so there’s nothing to show yet. Go back to Choice, Price or Permission and put one of them back in.
 Conservative Your assumptions Ambitious
