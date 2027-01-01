@@ -695,7 +695,12 @@ body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;
 @media(min-width:861px){.sm #ways .cards p,.sm .cards:not(.four) p{max-width:21em}}
 @media(min-width:861px){body[data-page="what-we-do"] .hero .pcs.sq{width:min(29vw,13vw + 216px);max-height:none}}
 @media(min-width:861px){.sm .hero .lead .nl2{display:block;text-wrap:balance}.sm .hero:not(.home) .lead:has(.nl2){max-width:min(66%,38em)}}
-/* Our Story: why the studio exists, with the founder's background beside it */
-.why2 .r2 p{font-size:clamp(1.2rem,.5rem + 1.1vw,2.2rem);line-height:1.38;letter-spacing:-.016em;text-wrap:pretty}.why2 .r2 p+p{margin-top:.85em}.why2 .l p{text-wrap:pretty}
-@media(min-width:861px){.why2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid))}.why2 .l{display:flex;flex-direction:column;justify-content:space-between;gap:40px}.why2 .l h2{font-size:calc(var(--s-say)*.9);margin-right:-20px;line-height:1.08;letter-spacing:-.038em}.why2 .l p{max-width:31em}}
-@media(max-width:860px){.why2 .wrap{display:flex;flex-direction:column}.why2 .l{display:contents}.why2 .r2{margin-top:22px}.why2 .l p{order:3;margin-top:26px}}
+/* Our Story: one moment at a time, told by the four pieces: whole, unfolding, then named */
+.beat h2,.turn h2{font-size:clamp(1.9rem,.75rem + 2.45vw,4.4rem);line-height:1.14;letter-spacing:-.034em;text-wrap:balance}
+.beat .lead{margin-top:clamp(20px,2vw,44px);font-size:clamp(1.15rem,.6rem + .82vw,1.95rem);line-height:1.45;text-wrap:pretty}
+.whole,.chain{display:block;overflow:visible}
+.turn .wrap{text-align:center}.turn h2{max-width:25em;margin-inline:auto}.turn .chain{width:min(56%,1120px);margin:clamp(36px,4vw,84px) auto 0}
+@media(min-width:861px){.beat{padding-block:clamp(72px,7.4vw,160px)}.beat .wrap{display:grid;grid-template-columns:minmax(0,63fr) minmax(0,28fr);column-gap:9%;align-items:center}.beat .lead{max-width:34em}.whole{width:100%}
+.turn{padding-block:clamp(76px,7.6vw,168px)}.sm .named h2{max-width:none;margin-inline:auto;text-wrap:balance}
+.sm .duo h1{font-size:clamp(2.3rem,.45rem + 3.4vw,6.4rem)}}
+@media(max-width:860px){.whole{width:56%;margin:34px auto 0}.turn .chain{width:88%}}
