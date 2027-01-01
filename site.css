@@ -709,3 +709,13 @@ body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;
 .said blockquote{margin:0}.said blockquote p{font-size:clamp(1.55rem,.72rem + 1.95vw,3.7rem);line-height:1.24;letter-spacing:-.028em;font-weight:500;text-wrap:pretty;max-width:none}.said footer{margin-top:clamp(22px,2.2vw,46px);font-weight:600}
 @media(min-width:861px){.who{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.who .ph img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 25%}.who .t{padding:clamp(56px,5.4vw,120px) var(--edge) clamp(56px,5.4vw,120px) calc(var(--mid)*1.15)}.who .t p:not(.lead){max-width:38em}.said{padding-block:clamp(72px,7vw,150px)}.said blockquote p{text-indent:-.42em}}
 @media(max-width:860px){.who .t{padding:44px var(--edge) 52px}}
+/* Our Story needs air: photos sit inside the page, with open space around every moment */
+@media(min-width:861px){.who{--air:clamp(84px,9vw,200px);padding:var(--air) var(--edge);grid-template-columns:minmax(0,37fr) minmax(0,54fr);column-gap:9%;align-items:center}
+.who .ph{aspect-ratio:4/5;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}.who .t{padding:0}
+.who.rest{grid-template-columns:minmax(0,46fr) minmax(0,45fr)}.who.rest .ph{order:2;aspect-ratio:4/3}.who.rest h2{font-size:var(--s-h2)}
+.said,.beat,.turn{padding-block:clamp(100px,10.5vw,230px)}.beat{padding-bottom:clamp(60px,6vw,130px)}.beat+.sec{padding-bottom:clamp(100px,10vw,220px)}
+.said blockquote{width:88%;margin-inline:auto}[data-page="our-story"] .sec:is(.named,.mid2){padding-block:clamp(96px,9.6vw,210px)}[data-page="our-story"] .infl{padding-block:clamp(20px,2.2vw,48px)}}
+@media(max-width:860px){.who{padding:60px var(--edge)}.who .t{padding:30px 0 0}.said,.beat,.turn{padding-block:72px}}
+.photo.inset{height:auto;padding:var(--sec) var(--edge) 0;overflow:visible}.photo.inset img{display:block;height:clamp(240px,35vw,800px);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
+#pieces+.photo.inset{padding:0 var(--edge) var(--sec)}
+@media(max-width:860px){.photo.inset img{height:56vw;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}}
