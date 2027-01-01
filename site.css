@@ -248,18 +248,12 @@ main section[id]{scroll-margin-top:-12px}
 .prod>.p{padding:clamp(32px,3vw,58px) var(--mid) clamp(32px,3vw,58px) var(--edge);display:flex;flex-direction:column;align-items:flex-start}
 .prod .p h2{font-size:var(--s-h2);max-width:none}.prod .p p{font-weight:600;margin-top:14px}
 .prod .p svg{width:min(100%,clamp(300px,27vw,560px));height:auto;margin-top:auto;padding-top:56px;overflow:visible;font-family:inherit}
-.prod>.b{padding:clamp(6px,.6vw,12px) var(--edge) clamp(6px,.6vw,12px) var(--mid);display:flex;flex-direction:column;align-items:flex-start}
-.prod .first{background:var(--bone);padding:clamp(20px,1.7vw,32px) clamp(20px,1.9vw,36px);margin-top:clamp(26px,2.3vw,42px);width:100%}.prod .first b,.prod .get{display:block;font-weight:600}.prod .first b{margin-bottom:4px}
+.prod>.b{justify-content:center;padding:clamp(6px,.6vw,12px) var(--edge) clamp(6px,.6vw,12px) var(--mid);display:flex;flex-direction:column;align-items:flex-start}
+.prod .get{font-weight:600}
 .prod .get{margin-top:clamp(26px,2.3vw,42px)}
-.prod ul{display:grid;grid-template-columns:1fr 1fr;gap:12px clamp(20px,2vw,44px);margin-top:14px;width:100%}.prod li{position:relative;padding-left:20px;line-height:1.4}.prod li::before{content:"";position:absolute;left:0;top:.42em;width:9px;height:9px;background:var(--c,var(--cob))}
+.prod ul{margin-top:12px;width:100%;border-top:1px solid var(--rule-2)}.prod li{padding-block:clamp(11px,.95vw,18px);border-bottom:1px solid var(--rule);line-height:1.4}
 .prod .go{margin-top:clamp(24px,2.2vw,40px)}
-.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.6vw,32px);margin-top:clamp(36px,3.8vw,72px)}
-.pieces li{background:var(--paper);display:flex;flex-direction:column}.pieces .tile{height:clamp(170px,13.5vw,300px);display:grid;place-items:center;overflow:hidden}.pieces .tile svg{height:112%;width:auto}
-.pieces .x{padding:clamp(22px,2vw,38px)}.pieces p{margin-top:10px}
-@media(max-width:1000px){.pieces{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr)}.prod>.p,.prod>.b{padding-inline:var(--edge)}.prod>.b{padding-top:30px}.prod .p svg{padding-top:36px}}
-@media(max-width:620px){.pieces{grid-template-columns:minmax(0,1fr)}.pieces li{display:grid;grid-template-columns:104px minmax(0,1fr)}.pieces .tile{height:100%}.pieces .tile svg{height:104px}.pieces .x{padding:20px}.prod ul{grid-template-columns:minmax(0,1fr)}}
-
 /* How We Work: the pieces come together as the steps are read */
 .walk .pcs{width:min(100%,clamp(260px,27vw,620px));height:auto;margin-top:clamp(34px,3.4vw,64px);overflow:visible}
 .steps>li{padding-block:clamp(28px,2.7vw,50px);border-top:1px solid var(--rule)}.steps>li:first-child{padding-top:0;border:0}.steps>li:last-child{padding-bottom:0}
@@ -350,7 +344,7 @@ main section[id]{scroll-margin-top:-12px}
 .mo:not(.folds){--r:3}.mo.words{--r:2}
 .cards.four{--r:4}
 .split-g>p.lead{margin-top:0;max-width:30em}
-.split-g+.pieces,.wrap+.wrap>.pieces{margin-top:clamp(36px,3.8vw,72px)}
+
 
 
 /* ---------- the model: four views of a business are the four pieces ---------- */
@@ -419,6 +413,50 @@ main section[id]{scroll-margin-top:-12px}
  .fades h2{font-size:min(8vw,3.4rem)}.fades .c2{grid-template-columns:minmax(0,1fr);row-gap:22px;margin-top:52px}
  .sml{max-width:190px}.fates .sml{max-width:230px}
 }
+/* one line beneath More and Other */
+.joins{padding:clamp(26px,2.5vw,46px) var(--edge);text-align:center;font-size:var(--s-h3);line-height:1.3;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.joins+.sec{padding-top:clamp(36px,3.8vw,72px)}
+/* good company: one headline across the page and four pieces that lean in on each other */
+.company{overflow:hidden;padding-block:clamp(52px,5.4vw,104px) 0}
+.company .wrap{position:relative;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);column-gap:var(--mid)}
+.company h2{grid-column:1/-1;font-size:clamp(3.1rem,11.9vw,17.5rem);line-height:.98;letter-spacing:-.055em;margin-left:-.045em;position:relative;z-index:1}
+.company .chat{grid-column:1;grid-row:2;padding:clamp(34px,3.4vw,66px) 0 clamp(56px,5.4vw,104px)}
+.company .big{font-size:var(--s-h2);line-height:1.17;letter-spacing:-.026em;font-weight:500;text-wrap:pretty}
+.company .big+p{margin-top:clamp(20px,1.8vw,34px);max-width:35em}
+.company .acts{margin-top:clamp(24px,2vw,36px)}
+.huddle{grid-column:2;grid-row:2;align-self:end;justify-self:end;width:calc(100% + var(--edge)*.72);max-width:none;margin-right:calc(var(--edge)*-1);height:auto;overflow:visible;margin-top:1vw}
+.huddle polygon{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.5s cubic-bezier(.3,.7,.15,1)}
+.huddle.wait polygon{transform:translate(var(--dx),var(--dy)) rotate(var(--a))}
+/* Brand Advantage: the three lenses, then the thing itself */
+.reveal{overflow:hidden;padding-bottom:0}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);margin-top:clamp(48px,5.4vw,110px);align-items:end}
+.cpp3{padding:0 0 clamp(64px,6.4vw,124px) var(--edge);font-size:clamp(2.6rem,4.7vw,7rem);line-height:1.12;letter-spacing:-.045em;font-weight:500}.cpp3 span{display:block;width:max-content}
+.scr{height:clamp(420px,49vw,1180px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path 1.5s cubic-bezier(.6,0,.15,1);margin-left:var(--mid)}
+.scr img{width:100%;height:auto;max-width:none}
+.scr.wait{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+.stage figcaption{position:absolute;left:var(--edge);bottom:clamp(18px,1.9vw,36px);font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4}
+/* Your Other: two ambitions run together into the case for them */
+.feed{background:var(--ink)}.feed .pair{--r:2}
+.feed .pair>*{padding-bottom:calc(clamp(40px,4vw,80px) + 7vw);position:relative;z-index:1}
+.feed .pair>:first-child{clip-path:polygon(0 0,100.1% 0,100.1% 100%,0 calc(100% - 7vw))}.feed .pair>:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%)}
+.feed h3{font-size:var(--s-h2);line-height:1.1;letter-spacing:-.03em}.feed p{font-size:var(--s-lead);line-height:1.42;max-width:28em;text-wrap:pretty}.feed article>h3+p{margin-top:clamp(16px,1.5vw,28px)}
+.case{padding-block:clamp(20px,1.8vw,34px) clamp(60px,6.4vw,120px)}
+.terms li{line-height:1.45}
+/* Strategy on Demand: the question leads */
+.asks h3{font-size:calc(var(--s-h2)*.8);line-height:1.14;letter-spacing:-.026em}.asks>li{align-items:center}
+.asks .r{display:flex;gap:clamp(18px,1.9vw,38px);align-items:center;padding-top:0}.asks .r svg{flex:none;width:clamp(72px,6.4vw,124px);height:auto}
+.tell .src{font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4;opacity:.72;margin-top:clamp(36px,3.8vw,76px)}
+@media(max-width:860px){
+ .company .wrap{display:flex;flex-direction:column}.company h2{font-size:min(13.4vw,7rem);line-height:1.02}.company .chat{padding:28px 0 0}.huddle{order:3;align-self:flex-end;width:min(84vw,560px);margin:22px calc(var(--edge)*-1) 0 0}
+ .stage{grid-template-columns:minmax(0,1fr)}.cpp3{padding:0 var(--edge) 30px;font-size:min(13vw,5rem)}
+ .stage figure{display:flex;flex-direction:column}.stage figcaption{position:static;order:-1;padding:0 var(--edge) 10px}
+ .scr{margin-left:var(--edge);height:112vw}.scr img{width:170%}
+ .feed .pair>:first-child{clip-path:none;padding-bottom:44px}.feed .pair>:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 9vw),0 100%);padding-bottom:calc(44px + 9vw)}.case .wrap{row-gap:14px}
+}
+/* the first thing said is said larger */
+.prod>.b .lead,.open .t .lead{font-size:var(--s-h3);line-height:1.3;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}.prod .get{margin-top:clamp(24px,2.1vw,40px)}
+@media(min-width:861px){.open .t .lead{font-size:clamp(1.3rem,.5rem + 1.55vw,2.5rem);line-height:1.26}}
+@media(min-width:621px){.briefs li{padding-bottom:clamp(112px,10vw,250px)}.briefs svg{height:clamp(76px,7.3vw,170px)}}
 
 /* Brand Value Assessment */
 .s [hidden]{display:none!important}
