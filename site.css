@@ -766,3 +766,4 @@ body .rd .article .call{font-size:1.06em}
 body .rd .article .m4i>i{display:none}body .rd .article .m4i{display:block}body .rd .article .m4i>*{margin-left:0;padding-left:0}
 /* the assessment: the figure stands on the page */
 .sm .tot{background:none!important;color:var(--ink)!important;padding:0}.sm .tot .big{font-size:clamp(3.4rem,1rem + 7vw,10rem)}.sm .tot .segs button{border-color:var(--rule-2)}.sm .tot .segs button:hover{border-color:var(--ink)}.sm .tg{background:none!important;color:var(--ink-2)!important;padding:0!important;font-weight:400}
+body .rd .article .m4i>b,body .rd .article .m4i>span{display:block}body .rd .article .m4i>span{margin-top:4px}
