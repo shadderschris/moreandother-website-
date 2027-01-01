@@ -24,7 +24,7 @@ $$('.same:not(.three)').forEach(function(v){if(RM||!('IntersectionObserver'in wi
 /* More and Other fold between square and triangle; How We Work comes together step by step */
 /* How We Work: four territories around Your Other. Opening one makes room for it, so the centre moves and changes shape.
    Each shape is twelve numbers: where the cuts meet the top, left, bottom and right edges, then the four corners of the centre. */
-$$('.fw').forEach(function(w){var g=$('.fg',w),pl=$$('polygon',g),ty=$$('.ty',g),yo=$('.yo',g),bt=ty.map(function(t){return $('button',t)}),narrow=matchMedia('(max-width:860px)');
+$$('.fw').forEach(function(w){var g=$('.fg',w);if(!g)return;var pl=$$('polygon',g),ty=$$('.ty',g),yo=$('.yo',g),bt=ty.map(function(t){return $('button',t)}),narrow=matchMedia('(max-width:860px)');
  var logo=[43,50,57,50,72,25.5,72,25.5,72,25.5,72,25.5],
  wide={r:[43,52,57,50,56,20,31,42,49,79,77,45],s:[[59,69,66,48,65,20,42,60,58,92,87,55],[49,30,67,42,61,7,41,34,63,70,87,38],[30,50,43,71,41,33,16,46,36,86,64,64],[36,46,36,30,40,10,14,36,33,70,62,39]]},
  tall={r:[43,46,53,52,54,20,5,47,46,80,95,51],s:[[49,51,54,55,56,23,8,51,48,82,96,55],[42,41,55,49,51,17,4,43,49,76,94,47],[39,48,54,58,50,23,4,50,48,82,93,56],[42,44,54,46,52,17,4,44,48,75,94,47]]};
@@ -73,3 +73,15 @@ if(fz||wk){aim();fC=fT;wC=wT;paint();addEventListener('scroll',onS,{passive:true
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('sup a');if(a){var d=document.querySelector('#sources details');if(d)d.open=true}},true);
 
 document.querySelectorAll('main .acts a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches||e.metaKey||e.ctrlKey)return;e.preventDefault();history.pushState(null,'',a.getAttribute('href'));t.scrollIntoView({behavior:'smooth',block:'start'});var h=t.querySelector('h2');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}})});
+
+/* copy that sits side by side is set to one width and the same number of lines */
+(function(){var G='.pair.level,.both2,.facts ul,.moves,.fates ul,.cards,.covers,.askg,.eco,.tell .c2,.five ul,.bands',wide=matchMedia('(min-width:861px)');
+ var lines=function(e){return Math.round(e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight))};
+ function even(){document.querySelectorAll(G).forEach(function(g){var rows={},st=g.matches('.five ul,.bands');
+  [].forEach.call(g.children,function(c){var P=c.matches('p')?[c]:[].slice.call(c.querySelectorAll('p')).filter(function(p){return !p.matches('.small,.q,.note,.nm,.sub')});
+   P.forEach(function(p){p.style.maxWidth=''});P.forEach(function(p,i){var k=(st?'':Math.round(c.getBoundingClientRect().top/40))+'.'+i;(rows[k]=rows[k]||[]).push(p)})});
+  if(!wide.matches)return;
+  Object.keys(rows).forEach(function(k){var R=rows[k];if(R.length<2)return;var w0=Math.min.apply(0,R.map(function(p){return p.getBoundingClientRect().width})),same=function(){var n=R.map(lines);return n.every(function(x){return x===n[0]})};
+   var set=function(w){R.forEach(function(p){p.style.maxWidth=w?w+'px':''})};
+   if(same())return;for(var f=1;f>=.66;f-=.02){set(Math.floor(w0*f));if(same())return}set(0)})})}
+ var t;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(even);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(even,120)})})();

@@ -459,7 +459,7 @@ main section[id]{scroll-margin-top:-12px}
 .case{text-align:center;padding:clamp(22px,2vw,40px) var(--mid)}.case p{margin-inline:auto;max-width:34em;text-wrap:balance}
 /* Our Story: the two words */
 .named .wrap{text-align:center}.named h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}.named .lead{max-width:34em;margin:clamp(18px,1.7vw,32px) auto 0}
-.named .both2{margin-top:clamp(20px,2.2vw,42px)}.named h3{font-size:clamp(4.4rem,13.4vw,19rem);line-height:1;letter-spacing:-.055em}.named article p{max-width:25em;margin:clamp(8px,.8vw,16px) auto 0}
+.named .both2{margin-top:clamp(34px,3.6vw,70px)}.named h3{font-size:clamp(4.4rem,13.4vw,19rem);line-height:1;letter-spacing:-.055em}.named article p{max-width:28em;margin:clamp(8px,.8vw,16px) auto 0;text-wrap:balance}
 @media(max-width:860px){
  .company .wrap{display:flex;flex-direction:column}.company h2{font-size:min(13.4vw,7rem);line-height:1.02}.company .chat{padding:24px 0 0}.company .huddle{order:3;align-self:flex-end;width:min(94vw,620px);margin-top:20px}
  .reveal .wrap{grid-template-columns:minmax(0,1fr);row-gap:32px}
@@ -469,6 +469,35 @@ main section[id]{scroll-margin-top:-12px}
 .cards>*{padding-inline:clamp(22px,2vw,44px)}
 .mid2.wide p{max-width:44em;text-wrap:balance}
 @media(min-width:861px){.fates ul{column-gap:clamp(18px,1.5vw,60px)}}
+
+/* What We Do: work that extends opens on the left, work that invents opens on the right */
+.prods{row-gap:clamp(36px,3.6vw,72px)}
+@media(min-width:861px){.prod.flip>.p{order:2;padding-left:var(--mid);padding-right:var(--edge)}.prod.flip>.b{padding-left:var(--edge);padding-right:var(--mid)}}
+/* Strategy on Demand: six questions, each with its own picture */
+.askg,.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,3.6vw,70px) clamp(16px,1.6vw,32px);margin-top:clamp(34px,3.4vw,64px)}
+.askg .pic,.covers .pic{display:flex;align-items:center;justify-content:center;height:clamp(170px,15vw,360px);overflow:hidden}.askg .pic svg{height:128%;width:auto;flex:none}
+.askg h3{margin-top:clamp(18px,1.6vw,30px);font-size:var(--s-h3);line-height:1.16}.askg .q{font-weight:600;margin-top:12px}.askg .q+p{margin-top:4px;max-width:27em;text-wrap:balance}
+.covers{grid-template-columns:repeat(4,minmax(0,1fr))}.covers .pic .pcs{position:static;width:auto;height:64%;max-width:80%}.covers h3{margin-top:clamp(16px,1.5vw,28px);font-size:var(--s-h3);line-height:1.16}.covers h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}.covers p{margin-top:10px;text-wrap:balance}
+@media(max-width:1100px){.askg,.covers{grid-template-columns:1fr 1fr}.covers .pic,.askg .pic{height:clamp(170px,24vw,260px)}}
+@media(max-width:620px){.askg,.covers{grid-template-columns:minmax(0,1fr)}}
+/* three facts, or three ways, side by side */
+.facts .sub{margin-top:14px;font-weight:600}.facts ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,2.6vw,60px);margin-top:clamp(34px,3.4vw,64px)}
+.facts li{border-top:1px solid var(--rule-2);padding-top:clamp(16px,1.5vw,28px)}.facts h3{font-size:calc(var(--s-h2)*.88);line-height:1.1;letter-spacing:-.03em}.facts li p{margin-top:12px;max-width:25em;text-wrap:balance}
+.facts.big h3{font-size:var(--s-say);letter-spacing:-.04em}.facts.g-cob li{border-color:var(--rule-l)}
+@media(max-width:860px){.facts ul{grid-template-columns:minmax(0,1fr);row-gap:30px}}
+/* free tools */
+.midh>.wrap{text-align:center}.sm .midh .lead{margin-inline:auto;max-width:44em;text-wrap:balance}
+.inside .vis{display:flex;align-items:center}.inside .vis svg{width:100%;height:auto;overflow:visible;font-family:inherit}.inside ul{margin-top:clamp(20px,1.9vw,34px)}.inside li{border-top:1px solid var(--rule);padding-block:clamp(14px,1.3vw,24px)}.inside li:last-child{padding-bottom:0}.inside h3{font-size:var(--s-h3)}.inside li p{margin-top:6px;max-width:33em}
+.lit3 .sml{max-width:none}.lit3 ul{margin-top:clamp(10px,1vw,24px)}.lit3 .src{font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4;opacity:.72;margin-top:clamp(34px,3.4vw,64px);max-width:none}
+/* contact: the pieces stand at the foot of the page */
+@media(min-width:861px){.talk>.wrap>div:first-child{display:flex;flex-direction:column}.talk .pcs{width:min(78%,clamp(230px,27vw,640px));margin-top:auto;padding-top:clamp(30px,3vw,60px);overflow:visible}}
+/* the essay and the articles */
+.midsay .wrap{text-align:center}.midsay :is(.say2,.lead){margin-inline:auto}
+.sm .leaves{margin-top:1.3em;font-size:var(--s-h3);line-height:1.2;letter-spacing:-.02em;max-width:22em}
+.prod>.b .lead{text-wrap:balance}
+.lit3 li p{max-width:16em}.facts.big li p{max-width:17em}
+.company .chat p,.askg h3,.covers h3{text-wrap:balance}
+@media(min-width:621px){.askg>li,.covers>li{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}.askg>li>*,.covers>li>*{align-self:start}}
 
 /* Brand Value Assessment */
 .s [hidden]{display:none!important}
@@ -613,3 +642,8 @@ body .rd .m4i .nw{display:inline;margin:0;font:inherit;color:inherit}
 @media(max-width:600px){.sm .talk h1{text-wrap:wrap}}
 @media(max-width:359px){.offers .btn{white-space:normal}}
 body main .sec.end .acts{margin-top:0}
+
+@media(min-width:1024px){body .rd .article>.sf{grid-column:1/-1;max-width:31em;font-size:clamp(1.5rem,.5rem + 1.75vw,2.9rem)!important;line-height:1.24;letter-spacing:-.025em}
+body .rd .article>blockquote.pull,body .rd .article>p.kl.large{grid-column:1/-1;max-width:none;text-align:center;margin:clamp(44px,4.6vw,90px) 0!important;padding:0}body .rd .article>p.kl.large,body .rd .article>blockquote.pull p{font-size:clamp(2.15rem,.75rem + 3.9vw,5.9rem)!important;line-height:1.1;letter-spacing:-.038em;max-width:19em;justify-self:center;margin-inline:auto!important;text-wrap:balance}}
+body .rd .article>.wide{max-width:none;margin:clamp(36px,4vw,76px) calc(-1*var(--edge)) 0;width:auto;grid-column:1/-1}body .rd .article>.wide img{display:block;width:100%;aspect-ratio:2.5;object-fit:cover}@media(max-width:860px){body .rd .article>.wide img{aspect-ratio:1.5}}
+body .rd .article:has(.kl.large)>.pull{display:none}
