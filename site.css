@@ -772,3 +772,15 @@ body .rd .article .m4i>b,body .rd .article .m4i>span{display:block}body .rd .art
 .sm .prod>.p{padding-block:clamp(52px,5.2vw,116px)}.sm .prod .p svg{padding-top:clamp(52px,5vw,112px)}.sm .prod .get{margin-top:clamp(36px,3.5vw,78px)}.sm .prod ul{margin-top:clamp(8px,.8vw,18px)}.sm .prod li{padding-block:clamp(8px,.75vw,17px)}.sm .prod .go{margin-top:clamp(34px,3.3vw,72px)}
 [data-page="what-we-do"] .pair.level>*{padding-block:clamp(72px,7vw,156px)}}
 @media(max-width:860px){[data-page="what-we-do"]{--sec:76px}[data-page="what-we-do"] .prods{row-gap:80px}.sm .prod>.p{padding-block:40px 44px}.sm .prod>.b{padding-top:38px}.sm .prod .get{margin-top:30px}}
+/* phones: the big headlines break where the sense does */
+@media(max-width:860px){.sm .company h2{font-size:min(12.5vw,7rem);margin-left:-.03em}.sm .company h2 .ln{display:block;white-space:nowrap}}
+@media(max-width:480px){[data-page="your-other"] .hero h1{font-size:min(9.1vw,2.6rem);text-wrap:wrap}[data-page="your-other"] .hero h1 .ln{display:inline}main .talk h1{font-size:min(9.6vw,2.6rem)}}
+/* phones: everything starts from the left margin, closing bands included */
+@media(max-width:860px){
+.sm .end .wrap,.sm .mid2 .wrap,.sm .turn .wrap,.sm .named .wrap,.sm .joins,.sm .facts .wrap{text-align:left;align-items:flex-start}
+.sm :is(.end,.mid2,.turn,.named,.facts) :is(h1,h2,h3,p),.sm .joins{margin-left:0;margin-right:0;text-align:left}
+.sm .end .acts{justify-content:flex-start;width:100%}.sm .turn .chain{margin-left:0}
+body main .sec.end{padding-block:76px 80px}body main .sec.end h2{font-size:clamp(2.1rem,9.3vw,4rem)!important;line-height:1.08;letter-spacing:-.038em;max-width:none}.sm .end h2 .ln{display:inline}.sm .end p{margin-top:20px}.sm .end .acts{margin-top:30px}}
+@media(max-width:860px){.sm .routes .mark{width:auto;height:84px;max-width:170px}}
+body .rd .article .kfig{background:none!important;clip-path:none!important;-webkit-clip-path:none!important;padding:0!important}
+@media(max-width:860px){.sm .midsay,.sm .midsay p,body .rd .article>p.kl.large,body .rd .article>blockquote.pull,body .rd .article>blockquote.pull p{text-align:left!important;margin-left:0!important;margin-right:0!important}}
