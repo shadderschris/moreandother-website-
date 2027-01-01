@@ -22,7 +22,39 @@ $$('.same:not(.three)').forEach(function(v){if(RM||!('IntersectionObserver'in wi
  function lay(t){var x=0;g.forEach(function(e){var w=1;if(e===od){var st=state(t),X=[],Y=[];st.forEach(function(Q){Q.forEach(function(p){X.push(p[0]);Y.push(p[1])})});var a=Math.min.apply(0,X),b=Math.max.apply(0,Y);var q=Math.min(k,1.34/(b-Math.min.apply(0,Y)));w=(Math.max.apply(0,X)-a)*q;$$('polygon',e).forEach(function(p,i){p.setAttribute('points',st[i].map(function(c){return((c[0]-a)*q).toFixed(4)+','+(1.34+(c[1]-b)*q).toFixed(4)}).join(' '))})}e.setAttribute('transform','translate('+x.toFixed(4)+' 0)');x+=w+.2})}
  v.classList.add('wait');lay(1);new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){v.classList.remove('wait');setTimeout(function(){var t0=null;requestAnimationFrame(function f(n){if(t0===null)t0=n;var x=Math.min(1,(n-t0)/1700);lay(1-ease(x));if(x<1)requestAnimationFrame(f)})},650)},350)},{threshold:.9}).observe(v)});
 /* More and Other fold between square and triangle; How We Work comes together step by step */
-/* the software example: the square re-forms as the triangle, then says what it is made of */
+/* How We Work: four territories around Your Other. Opening one makes room for it, so the centre moves and changes shape.
+   Each shape is twelve numbers: where the cuts meet the top, left, bottom and right edges, then the four corners of the centre. */
+$$('.fw').forEach(function(w){var g=$('.fg',w),pl=$$('polygon',g),ty=$$('.ty',g),yo=$('.yo',g),bt=ty.map(function(t){return $('button',t)}),narrow=matchMedia('(max-width:860px)');
+ var logo=[43,50,57,50,72,25.5,72,25.5,72,25.5,72,25.5],
+ wide={r:[43,52,57,50,56,20,31,42,49,79,77,45],s:[[59,69,66,48,65,20,42,60,58,92,87,55],[49,30,67,42,61,7,41,34,63,70,87,38],[30,50,43,71,41,33,16,46,36,86,64,64],[36,46,36,30,40,10,14,36,33,70,62,39]]},
+ tall={r:[43,46,53,52,54,20,5,47,46,80,95,51],s:[[49,51,54,55,56,23,8,51,48,82,96,55],[42,41,55,49,51,17,4,43,49,76,94,47],[39,48,54,58,50,23,4,50,48,82,93,56],[42,44,54,46,52,17,4,44,48,75,94,47]]};
+ var cur=logo.slice(),from,to,t0=0,dur=0,raf=0,sel=-1,open=false,sway=0;
+ function set(){return narrow.matches?tall:wide}
+ function goal(){var S=set(),q=(sel<0?S.r:S.s[sel]).slice(),k=sel<0&&!RM?sway:0;[2.2,1.2,-1.6,2,1.8,-1.4,-2,1.6].forEach(function(d,i){q[4+i]+=d*k});q[0]+=3*k;q[2]-=3*k;return q}
+ function put(q){var A=q[0]+',0',B='0,'+q[1],C=q[2]+',100',D='100,'+q[3],a=q[4]+','+q[5],b=q[6]+','+q[7],c=q[8]+','+q[9],d=q[10]+','+q[11];
+  [['0,0',A,a,b,B],[B,b,c,C,'0,100'],[A,'100,0',D,d,a],[D,'100,100',C,c,d]].forEach(function(p,i){pl[i].setAttribute('points',p.join(' '))});
+  var X=0,Y=0,S=0;for(var i=0;i<4;i++){var m=4+2*i,n=4+2*((i+1)%4),z=q[m]*q[n+1]-q[n]*q[m+1];S+=z;X+=(q[m]+q[n])*z;Y+=(q[m+1]+q[n+1])*z}if(Math.abs(S)>1){yo.style.left=X/(3*S)+'%';yo.style.top=Y/(3*S)+'%'}}
+ function frame(n){var x=dur?Math.min(1,(n-t0)/dur):1,e=1-Math.pow(1-x,3.2);cur=from.map(function(v,i){return v+(to[i]-v)*e});put(cur);raf=x<1?requestAnimationFrame(frame):0}
+ function move(ms){from=cur.slice();to=goal();dur=RM?0:ms;t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)}
+ function pick(i){if(i===sel||!open)return;sel=i;ty.forEach(function(t,k){t.classList.toggle('opn',k===i);bt[k].setAttribute('aria-expanded',k===i)});move(750)}
+ function under(e){var r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;if(y>100)return -1;
+  for(var i=0;i<4;i++){var P=pl[i].getAttribute('points').split(' ').map(function(s){return s.split(',').map(Number)}),In=false;for(var m=0,n=P.length-1;m<P.length;n=m++)if((P[m][1]>y)!==(P[n][1]>y)&&x<(P[n][0]-P[m][0])*(y-P[m][1])/(P[n][1]-P[m][1])+P[m][0])In=!In;if(In)return i}return -1}
+ var out=0,key=false;
+ g.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||narrow.matches)return;clearTimeout(out);var i=under(e);if(i>=0)pick(i)});
+ g.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!narrow.matches)out=setTimeout(function(){pick(-1)},250)});
+ g.addEventListener('pointerdown',function(e){key=e.pointerType});
+ g.addEventListener('click',function(e){var b=e.target.closest('button'),i=e.detail===0&&b?bt.indexOf(b):under(e);if(i<0)return;if(narrow.matches)pick(i);else if(e.detail===0||key!=='mouse')pick(i===sel?-1:i)});
+ g.addEventListener('keydown',function(e){if(e.key==='Escape'&&!narrow.matches)pick(-1)});
+ function fit(){if(narrow.matches){var h=0;$$('.tx p',g).forEach(function(p){p.style.minHeight=0;h=Math.max(h,p.offsetHeight);p.style.minHeight=''});w.style.setProperty('--ph',h+'px')}}
+ function begin(){open=true;w.classList.remove('shut');if(narrow.matches){pick(0);move(1500)}else move(1500)}
+ function size(){fit();if(!open)return;if(narrow.matches&&sel<0)pick(0);from=cur=goal();to=from;dur=0;put(cur)}
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ if(RM||!('IntersectionObserver'in window)){begin()}else{w.classList.add('shut');put(cur);new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(begin,350)}},{threshold:.45}).observe(g)}
+ var iw=innerWidth;addEventListener('resize',function(){if(innerWidth!==iw){iw=innerWidth;size()}});
+ if(!RM)addEventListener('scroll',function(){if(!open||sel>=0)return;var r=g.getBoundingClientRect();sway=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight/2)));if(!(raf&&dur>900))move(500)},{passive:true})});
+/* the homepage: ten years of advantage contracts to one */
+$$('.last').forEach(function(v){if(RM||!('IntersectionObserver'in window))return;v.classList.add('wait');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){v.classList.remove('wait')},500)}},{threshold:.75}).observe(v)});
+/* More and Other: the square re-forms as the triangle, then says what it is made of */
 $$('.refold').forEach(function(v){if(RM||!('IntersectionObserver'in window))return;function at(t){var st=state(t);$$('polygon',v).forEach(function(p,i){p.setAttribute('points',st[i].map(function(q){return(q[0]*1000).toFixed(1)+','+(q[1]*1000).toFixed(1)}).join(' '))})}
  v.classList.add('wait');at(1);new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){var t0=null;requestAnimationFrame(function f(n){if(t0===null)t0=n;var x=Math.min(1,(n-t0)/1700);at(1-ease(x));if(x<1)requestAnimationFrame(f);else v.classList.remove('wait')})},500)},{threshold:.7}).observe(v)});
 var fz=$('.mo .fold'),fs=fz&&$('svg',fz),fp=fs&&$$('polygon',fs)[2],wk=$('.walk'),ws=wk&&$('.pcs',wk),L=wk?$$('.steps li',wk):[],wc=['var(--saf)','var(--cob)','var(--per)','var(--ros)'],H=innerHeight,W=innerWidth,fT=.5,fC=.5,wT=0,wC=0,raf=0,last=0;
