@@ -379,12 +379,16 @@ main section[id]{scroll-margin-top:-12px}
 .fates ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,3.4vw,80px);margin-top:clamp(44px,4.6vw,92px)}
 .fates .sml{max-width:none;margin-bottom:clamp(22px,2vw,40px)}.fates h3{font-size:var(--s-h2)}.fates p{margin-top:12px;max-width:27em;text-wrap:balance}
 .terms{margin-top:18px;border-top:1px solid var(--rule-2)}.terms li{padding-block:14px;border-bottom:1px solid var(--rule)}
-/* how long an advantage lasts */
-.fades{padding-bottom:0;overflow:hidden}.fades h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
-.fades .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:calc(var(--s-say)*.6);align-items:end}
-.fades .lead{max-width:31em;text-wrap:balance}.fades .note{font-style:normal;text-wrap:balance}
-.fade{position:relative;margin-top:clamp(20px,2vw,40px)}.fade svg{width:100%;height:clamp(250px,26.25vw,660px)}
-.fade .old{fill:#4A4668}.fade span{position:absolute;font-weight:600;font-size:var(--s-body);line-height:1.2}.fade .a{left:var(--edge);bottom:47%}.fade .b{left:calc(50% + var(--mid));bottom:69%}
+/* how long an advantage lasts: two wedges on one scale */
+.fades h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
+.last{margin-top:clamp(40px,4.4vw,88px);display:grid;row-gap:clamp(16px,1.5vw,30px)}
+.last>div{position:relative;height:clamp(110px,10.5vw,240px)}
+.last i{display:block;height:100%;clip-path:polygon(0 0,100% 100%,0 100%)}
+.last .then i{background:var(--saf)}.last .now i{background:var(--per);width:10%}
+.last p{position:absolute;bottom:clamp(14px,1.3vw,28px);font-size:var(--s-h2);line-height:1;letter-spacing:-.03em;font-weight:500;white-space:nowrap}
+.last .then p{left:clamp(16px,1.5vw,32px);color:var(--ink)}.last .now p{left:calc(10% + clamp(16px,1.5vw,32px))}
+.fades .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:clamp(24px,2.2vw,44px);align-items:start}
+.fades .lead{max-width:31em;text-wrap:balance}.fades .note{font-style:normal;margin:0}.fades .c2 p+p{margin-top:0}
 .refold text{transition:opacity .5s ease}.refold.wait text{opacity:0}
 @media(max-width:860px){
  .around{grid-template-columns:minmax(0,1fr);row-gap:30px}.around .mdl{order:-1}.around>div{display:grid;row-gap:24px;padding:0}.around .l{text-align:left}
@@ -393,7 +397,9 @@ main section[id]{scroll-margin-top:-12px}
  .moves{grid-template-columns:minmax(0,1fr);row-gap:60px}
  .five li,.bands li{grid-template-columns:minmax(0,1fr);row-gap:6px}.five ul+.lead{margin-left:0}
  .six{grid-template-columns:minmax(0,1fr)}.fates ul{grid-template-columns:minmax(0,1fr);row-gap:48px}.fates .sml{max-width:300px}
- .fades .c2{grid-template-columns:minmax(0,1fr);row-gap:16px}.fades h2{font-size:min(8vw,3.4rem)}.fade .a{bottom:57%}.fade .b{left:45%;bottom:70%;right:12px;text-wrap:balance}.sml{max-width:190px}.fates .sml{max-width:230px}
+ .fades h2{font-size:min(8vw,3.4rem)}.fades .c2{grid-template-columns:minmax(0,1fr);row-gap:30px;margin-top:18px}
+ .last{row-gap:26px}.last>div{height:auto;display:flex;flex-direction:column-reverse}.last i{height:96px}.last p,.last .then p,.last .now p{position:static;color:inherit;font-size:1.45rem;margin:0 0 10px}
+ .sml{max-width:190px}.fates .sml{max-width:230px}
 }
 
 /* Brand Value Assessment */
