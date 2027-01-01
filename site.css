@@ -353,6 +353,49 @@ main section[id]{scroll-margin-top:-12px}
 .split-g+.pieces,.wrap+.wrap>.pieces{margin-top:clamp(36px,3.8vw,72px)}
 
 
+/* ---------- the model: four views of a business are the four pieces ---------- */
+.mdl{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.around{display:grid;grid-template-columns:minmax(0,1fr) clamp(430px,41vw,900px) minmax(0,1fr);column-gap:clamp(24px,2.9vw,64px);margin-top:clamp(44px,4.6vw,92px)}
+.around>div{display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(6px,1vw,20px)}
+.around .l{text-align:right}.around .pc{display:none}
+@media(min-width:861px){.around h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.around>div>div{position:relative}.around p{margin-top:0}.around>div{padding-block:clamp(14px,1.8vw,38px)}}.around p{margin-top:10px;text-wrap:balance}
+.moves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:clamp(44px,4.6vw,92px);--r:4}
+.moves .mdl{align-self:end}.moves article:first-child .mdl{width:65.8%}
+.moves .w{font-size:clamp(3.2rem,1.4rem + 5.4vw,8rem);letter-spacing:-.05em;line-height:1.02;margin-top:clamp(28px,2.8vw,54px)}
+.moves .w+h3{margin-top:14px}.moves p{margin-top:14px;max-width:33em}
+.five h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
+.five ul{margin-top:clamp(36px,3.8vw,72px);border-top:1px solid var(--rule-l)}
+.five li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));align-items:baseline;padding-block:clamp(16px,1.5vw,28px);border-bottom:1px solid var(--rule-l)}
+.five h3{font-size:var(--s-h2);line-height:1.1;letter-spacing:-.03em}.five li p{font-size:var(--s-lead);line-height:1.4}
+.five ul+.lead{margin:clamp(30px,2.8vw,52px) 0 0 calc(50% + var(--mid))}
+.bands li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));align-items:center;padding:clamp(26px,2.9vw,58px) var(--edge)}
+.bands h3{font-size:var(--s-h2);line-height:1.1;letter-spacing:-.03em}.bands p{font-size:var(--s-lead);line-height:1.4;max-width:30em;text-wrap:balance}
+.sml{display:block;width:100%;max-width:300px;height:auto;margin-bottom:clamp(22px,2vw,38px)}
+.cards.level{--r:4}.cards.five5{--r:5}
+.six{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:clamp(36px,3.8vw,72px);border-top:1px solid var(--rule-2)}
+.six li{padding-block:clamp(20px,1.9vw,36px);border-bottom:1px solid var(--rule)}
+.fates{--d1:#34314F;--d2:#2B2842;--d3:#3C3959;--d4:#312E4A}
+.fates h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
+.fates ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,3.4vw,80px);margin-top:clamp(44px,4.6vw,92px)}
+.fates .sml{max-width:none;margin-bottom:clamp(22px,2vw,40px)}.fates h3{font-size:var(--s-h2)}.fates p{margin-top:12px;max-width:27em;text-wrap:balance}
+.terms{margin-top:18px;border-top:1px solid var(--rule-2)}.terms li{padding-block:14px;border-bottom:1px solid var(--rule)}
+/* how long an advantage lasts */
+.fades{padding-bottom:0;overflow:hidden}.fades h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
+.fades .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:calc(var(--s-say)*.6);align-items:end}
+.fades .lead{max-width:31em;text-wrap:balance}.fades .note{font-style:normal;text-wrap:balance}
+.fade{position:relative;margin-top:clamp(20px,2vw,40px)}.fade svg{width:100%;height:clamp(250px,26.25vw,660px)}
+.fade .old{fill:#4A4668}.fade span{position:absolute;font-weight:600;font-size:var(--s-body);line-height:1.2}.fade .a{left:var(--edge);bottom:47%}.fade .b{left:calc(50% + var(--mid));bottom:69%}
+.refold text{transition:opacity .5s ease}.refold.wait text{opacity:0}
+@media(max-width:860px){
+ .around{grid-template-columns:minmax(0,1fr);row-gap:30px}.around .mdl{order:-1}.around>div{display:grid;row-gap:24px;padding:0}.around .l{text-align:left}
+ .around>div>div{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px}.around .pc{display:block;width:44px;height:44px;grid-row:span 2}
+ .around p{margin-top:4px}.around .r{margin-top:-6px}
+ .moves{grid-template-columns:minmax(0,1fr);row-gap:60px}
+ .five li,.bands li{grid-template-columns:minmax(0,1fr);row-gap:6px}.five ul+.lead{margin-left:0}
+ .six{grid-template-columns:minmax(0,1fr)}.fates ul{grid-template-columns:minmax(0,1fr);row-gap:48px}.fates .sml{max-width:300px}
+ .fades .c2{grid-template-columns:minmax(0,1fr);row-gap:16px}.fades h2{font-size:min(8vw,3.4rem)}.fade .a{bottom:57%}.fade .b{left:45%;bottom:70%;right:12px;text-wrap:balance}.sml{max-width:190px}.fates .sml{max-width:230px}
+}
+
 /* Brand Value Assessment */
 .s [hidden]{display:none!important}
 .hero .small{color:inherit;flex:1 0 100%}
