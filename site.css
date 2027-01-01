@@ -704,3 +704,8 @@ body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;
 .turn{padding-block:clamp(76px,7.6vw,168px)}.sm .named h2{max-width:none;margin-inline:auto;text-wrap:balance}
 .sm .duo h1{font-size:clamp(2.3rem,.45rem + 3.4vw,6.4rem)}}
 @media(max-width:860px){.whole{width:56%;margin:34px auto 0}.turn .chain{width:88%}}
+.who .t{display:flex;flex-direction:column;justify-content:center}.who h2{font-size:calc(var(--s-h1)*.9);letter-spacing:-.034em;line-height:1.1;text-wrap:balance}.who .lead{margin-top:clamp(20px,2vw,44px);font-size:clamp(1.15rem,.6rem + .82vw,1.95rem);line-height:1.42}.who .t p:not(.lead){margin-top:1em;font-size:clamp(1.05rem,.82rem + .36vw,1.6rem);text-wrap:pretty}.who .go{margin-top:1.6em!important}
+.who .ph{position:relative}.who .ph img{display:block;width:100%;height:auto}
+.said blockquote{margin:0}.said blockquote p{font-size:clamp(1.55rem,.72rem + 1.95vw,3.7rem);line-height:1.24;letter-spacing:-.028em;font-weight:500;text-wrap:pretty;max-width:none}.said footer{margin-top:clamp(22px,2.2vw,46px);font-weight:600}
+@media(min-width:861px){.who{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.who .ph img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 25%}.who .t{padding:clamp(56px,5.4vw,120px) var(--edge) clamp(56px,5.4vw,120px) calc(var(--mid)*1.15)}.who .t p:not(.lead){max-width:38em}.said{padding-block:clamp(72px,7vw,150px)}.said blockquote p{text-indent:-.42em}}
+@media(max-width:860px){.who .t{padding:44px var(--edge) 52px}}
