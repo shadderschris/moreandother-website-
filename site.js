@@ -87,3 +87,13 @@ document.querySelectorAll('main .acts a[href^="#"]').forEach(function(a){a.addEv
    var set=function(w){R.forEach(function(p){p.style.maxWidth=w?w+'px':''})};
    if(same())return;for(var f=1;f>=.66;f-=.02){set(Math.floor(w0*f));if(same())return}set(0)})})}
  var t;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);function go(){tidy();even()}addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)})})();
+
+/* contact: each reason is one of the four pieces; the one you choose steps out of the shape */
+(function(){var w=document.querySelector('#why'),v=document.querySelector('.ans');if(!w||!v)return;var R=[].slice.call(w.querySelectorAll('input')),P=[].slice.call(v.querySelectorAll('polygon')),L=[].slice.call(w.querySelectorAll('label')),m=document.querySelector('#f-msg');
+ var C=P.map(function(p){var b=p.getBBox();return[b.x+b.width/2,b.y+b.height/2]}),b=v.getBBox(),X=b.x+b.width/2,Y=b.y+b.height*.6;
+ function show(h){var c=R.findIndex(function(r){return r.checked}),n=h>=0?h:c;v.classList.toggle('on',n>=0);P.forEach(function(p,i){var on=i===n,dx=C[i][0]-X,dy=C[i][1]-Y,d=Math.hypot(dx,dy)||1;p.classList.toggle('me',on);p.style.transform=on?'translate('+(dx/d*.07).toFixed(3)+'px,'+(dy/d*.07).toFixed(3)+'px)':''})}
+ w.addEventListener('change',function(){show(-1)});L.forEach(function(l,i){l.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(i)});l.addEventListener('pointerleave',function(){show(-1)})});
+ P.forEach(function(p,i){p.addEventListener('click',function(){R[i].checked=true;R[i].dispatchEvent(new Event('change',{bubbles:true}))});p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(i)});p.addEventListener('pointerleave',function(){show(-1)})});
+ w.form.addEventListener('reset',function(){setTimeout(show,0,-1)});addEventListener('pageshow',function(){show(-1)});show(-1);
+ if(m){var fit=function(){m.style.height='auto';m.style.height=m.scrollHeight+2+'px'};m.addEventListener('input',fit)}
+})();

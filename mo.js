@@ -115,9 +115,9 @@ $$('form.sub').forEach(function(f){sendForm(f,$('.out',f),'Thank you. We’ll se
 })();
 (function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]from=([\w-]{1,40})/),i=document.createElement('input');i.type='hidden';i.name='origin';i.value=m?m[1]:'direct';f.appendChild(i)})();
 /* contact: the link that brought someone here chooses the reason for them, and they can change it */
-(function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]topic=([\w-]+)/),k=m&&m[1],s=location.search.match(/[?&]service=([\w-]{1,30})/),N={position:'challenge',proposition:'challenge',growth:'challenge',market:'challenge','brand-value-assessment':'challenge',review:'brief',futures:'brief',demand:'brief'};
+(function(){var f=document.querySelector('#form');if(!f)return;var m=location.search.match(/[?&]topic=([\w-]+)/),k=m&&m[1],s=location.search.match(/[?&]service=([\w-]{1,30})/),N={position:'challenge',proposition:'challenge',growth:'challenge',market:'challenge','brand-value-assessment':'challenge',review:'challenge',futures:'challenge',demand:'challenge',brief:'challenge',together:'other'};
 if(k){var r=f.querySelector('input[name=topic][data-t="'+(N[k]||k)+'"]');if(r)r.checked=true}
-var h=f.querySelector('input[name=service]');if(h)h.value=s?s[1]:k==='brand-value-assessment'?k:''})();
+var h=f.querySelector('input[name=service]');if(h)h.value=s?s[1]:k&&N[k]?k:''})();
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* situations as tabs; on phones the answer sits under the chosen line */

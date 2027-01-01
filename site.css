@@ -787,3 +787,30 @@ body .rd .article .kfig{background:none!important;clip-path:none!important;-webk
 /* phones: copy fills the line; in a dark argument the finding leads and our answer follows */
 @media(max-width:860px){.sm main p,main.sm p,main.sm li{text-wrap:pretty!important;max-width:none!important}
 .sm .tell .c2{row-gap:22px;margin-top:28px}.sm .tell:has(.src) .c2>div:first-child p{font-size:1.42rem;line-height:1.28;letter-spacing:-.02em;font-weight:500}}
+
+/* contact: one page, no panel. The four reasons are the four pieces; the details are lines to write on */
+.sm .talk{position:relative;overflow:hidden}.talk .fm{display:block}
+.talk .say1{position:relative}.talk .say1>.wrap{position:relative;z-index:1;padding-block:clamp(36px,3.6vw,84px) clamp(84px,10vw,230px)}
+.sm .talk h1{max-width:none}.talk .intro{display:grid;grid-template-columns:repeat(2,minmax(0,27em));gap:0 clamp(28px,4vw,84px);margin-top:clamp(20px,2vw,44px)}
+.sm .talk .intro .lead{margin:0;max-width:none;font-size:clamp(1.1rem,.7rem + .55vw,1.7rem);line-height:1.45;font-weight:400}
+.talk #why{margin-top:clamp(40px,4.2vw,92px);width:fit-content}.sm .talk legend.big{font-size:var(--s-h3);font-weight:500;color:inherit;margin-bottom:clamp(12px,1.1vw,24px)}
+.pk{position:relative;display:flex;align-items:center;gap:clamp(14px,1.3vw,28px);width:fit-content;min-height:44px;padding-block:clamp(6px,.5vw,11px);cursor:pointer;font-size:clamp(1.3rem,.75rem + 1.15vw,2.5rem);line-height:1.2;letter-spacing:-.022em}
+.pk input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:1.5em;height:1.5em;margin:0;background:var(--k);border:0;border-radius:0;clip-path:var(--p);cursor:pointer;transition:transform .3s,opacity .3s}
+#why:has(:checked) .pk input:not(:checked){opacity:.55}.pk input:checked{transform:scale(1.25)}
+.pk span{background:linear-gradient(var(--k),var(--k)) 0 100%/0 3px no-repeat;padding-bottom:3px;transition:background-size .35s}.pk input:checked+span{background-size:100% 3px}
+.pk:has(:focus-visible){outline:3px solid var(--bone);outline-offset:4px}.pk input:focus-visible{outline:none}
+.sm .talk .ans{position:absolute;z-index:0;margin:0;padding:0;right:-3vw;bottom:-2.6vw;width:clamp(340px,38vw,1000px);height:auto;max-height:none;overflow:visible;pointer-events:none}.ans polygon{pointer-events:auto;cursor:pointer}
+.ans polygon{transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .35s}.ans.on polygon{opacity:.26}.ans.on polygon.me{opacity:1}
+.say2b{position:relative;z-index:2;clip-path:polygon(0 0,100% 7vw,100% 100%,0 100%);margin-top:-7vw}.say2b>.wrap{padding-block:calc(7vw + clamp(20px,1.6vw,40px)) clamp(64px,6.4vw,140px)}
+.ln3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,66px)}
+.sm .talk .fd :is(input,textarea){display:block;width:100%;min-height:0;padding:6px 0 10px;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;font-size:clamp(1.3rem,.75rem + 1.05vw,2.3rem);line-height:1.3;letter-spacing:-.02em;color:var(--ink);resize:none;overflow:hidden}
+.sm .talk .fd :is(input,textarea):focus{outline:none;border-bottom-color:var(--cob);box-shadow:0 3px 0 var(--cob)}.sm .talk .fd [aria-invalid=true]{border-bottom-color:#B3261E;box-shadow:0 2px 0 #B3261E}
+.sm .talk .fd label.l{font-weight:500;margin:0}.talk .msg{margin-top:clamp(34px,3.2vw,70px)}
+.talk .fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:clamp(40px,4vw,88px);align-items:start}
+.sm .talk .direct{margin:0;padding:0;border:0}.sm .talk .direct a{color:inherit}.talk .go1 p{margin-top:16px}.talk .go1 .small+.small{margin-top:4px}
+.sm .talk .btn{background:var(--cob);color:#fff}.sm .talk .btn:hover{background:var(--ink);color:var(--bone)}
+@media(max-width:860px){.talk .intro,.ln3,.talk .fin{grid-template-columns:minmax(0,1fr)}.talk .intro{row-gap:16px}.ln3{row-gap:30px}
+.talk .say1>.wrap{padding-bottom:calc(58vw + 24px)}.sm .talk .ans{display:block;width:66vw;right:-5vw;bottom:0}
+.talk #why{width:auto}.pk{font-size:clamp(.9rem,4.02vw,1.9rem);gap:12px}.say2b>.wrap{padding-top:calc(7vw + 40px)}.talk .fin{row-gap:44px}.talk .go1{order:-1}.sm .talk .btn{width:100%}}
+.talk .say1>.wrap{pointer-events:none}.talk .say1>.wrap>*{pointer-events:auto}.talk .intro{width:fit-content}
+@media(min-width:861px){.sm .talk h1 .ln{display:block;white-space:nowrap}}@media(max-width:860px){.pk input{width:1.35em;height:1.35em}}
