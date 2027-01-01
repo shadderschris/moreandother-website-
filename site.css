@@ -498,6 +498,9 @@ main section[id]{scroll-margin-top:-12px}
 .lit3 li p{max-width:16em}.facts.big li p{max-width:17em}
 .company .chat p,.askg h3,.covers h3{text-wrap:balance}
 @media(min-width:621px){.askg>li,.covers>li{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}.askg>li>*,.covers>li>*{align-self:start}}
+/* the first sentence says what the studio is, so it is the second thing read */
+.hero.home .lead{font-size:clamp(1.4rem,.7rem + 1.5vw,2.75rem);font-weight:500;line-height:1.24;letter-spacing:-.022em;max-width:min(60%,20em);margin-top:calc(var(--s-hero)*.5)}.hero.home .acts{margin-top:clamp(28px,2.6vw,52px)}
+@media(max-width:860px){.hero.home .lead{max-width:none;margin-top:7vw}}
 
 /* Brand Value Assessment */
 .s [hidden]{display:none!important}
