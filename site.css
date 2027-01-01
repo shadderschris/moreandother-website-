@@ -665,15 +665,8 @@ body .rd .article:has(.kl.large)>.pull{display:none}
 .sm .hero .pcs:not(.sq){width:clamp(300px,37vw,980px)}.sm .hero .pcs{max-height:80%}
 .sm .hero.home .pcs:not(.sq){width:clamp(300px,42vw,1080px);max-height:88%}
 .sm .pair.level p,.sm .mo.words p,.sm .split .t p,.sm .split-g p.lead,.sm .split-g .t p,.sm .rows .r,.sm .pair.mid .t p,.sm .offers .lead,.sm .inside li p,.sm .bands p,.sm .five p{max-width:none}
-/* titles over a set */
-.sm .sec:has(>.wrap>:is(.cards,.askg,.covers,.moves))>.wrap>h2,.sm .head h2,.sm .mandate h2,.sm .fates h2,.sm .facts h2,.sm .facts .sub,.sm .tell h2,.sm .keep h2,.sm .sec.tight.g-ink h2{text-align:center;margin-inline:auto;max-width:21em;text-wrap:balance}
-.sm .sec:has(>.wrap>:is(.cards,.askg,.covers))>.wrap>h2,.sm .head h2,.sm .facts h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
-.sm .facts h2{max-width:20em}
-.sm .moves article,.sm .fates li,.sm .facts li,.sm .mandate article,.sm .tell .c2>div,.sm .keep .split-g p{text-align:center;justify-items:center}
-.sm .moves p,.sm .fates p,.sm .facts li p,.sm .mandate article p,.sm .tell .c2 p{margin-inline:auto;text-wrap:balance}
-.sm .moves .mdl{justify-self:center}.sm .keep .split-g p{text-wrap:balance;margin-inline:auto}
-.sm .fates .sml{display:block;margin-inline:auto}
-.sm .tell .src,.sm .fates .src{text-align:center;margin-inline:auto}
+/* titles and copy start from the page edge and the centre line; only short statements are centred */
+.sm .sec:has(>.wrap>:is(.routes,.moves))>.wrap>h2,.sm .head h2,.sm .mandate h2,.sm .fates h2,.sm .facts h2,.sm .tell h2,.sm .keep h2,.sm .asks h2{max-width:none;text-wrap:balance;font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
 /* the close */
 .sm .end .wrap{align-items:center;text-align:center}.sm .end h2{max-width:19em}.sm .end p{margin-inline:auto}.sm .end .acts{justify-content:center}body main .sec.end h2{font-size:var(--s-say)!important}
 body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;white-space:nowrap;letter-spacing:-.05em}body .ft .w-sign span{display:inline}
@@ -716,11 +709,60 @@ body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;
 .said,.beat,.turn{padding-block:clamp(100px,10.5vw,230px)}.beat{padding-bottom:clamp(60px,6vw,130px)}.beat+.sec{padding-bottom:clamp(100px,10vw,220px)}
 .said blockquote{width:88%;margin-inline:auto}[data-page="our-story"] .sec:is(.named,.mid2){padding-block:clamp(96px,9.6vw,210px)}[data-page="our-story"] .infl{padding-block:clamp(20px,2.2vw,48px)}}
 @media(max-width:860px){.who{padding:64px 0}.who .ph{width:88%;clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}.who.rest .ph{margin-left:auto;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}.who .t,.who.rest>div:not(.ph){padding:32px var(--edge) 0}.said,.beat,.turn{padding-block:72px}}
-.photo.inset{height:auto;padding:var(--sec) var(--edge) 0;overflow:visible}.photo.inset img{display:block;height:clamp(240px,35vw,800px);clip-path:polygon(0 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%)}
-#pieces+.photo.inset{padding:0 var(--edge) var(--sec)}
-@media(max-width:860px){.photo.inset img{height:56vw;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}}
-/* phones: the framework and its visuals read down one centred line */
-@media(max-width:860px){.sm .fates .sml{margin-inline:auto}.sm .fates li,.sm .moves article{text-align:center}.sm .moves .mdl,.sm .moves svg{margin-inline:auto}.sm .moves p{margin-inline:auto}.sm .sec:has(>.wrap>.moves)>.wrap>h2{text-align:center;margin-inline:auto}}
 @media(max-width:860px){[data-page="what-we-do"] svg[viewBox="0 0 360 200"]{width:100%;max-width:none}.inside .vis svg text{font-size:13px}}
 @media(max-width:560px){[data-page="what-we-do"] svg[viewBox="0 0 360 200"] text{font-size:12.6px}}
-@media(max-width:860px){.sm .moves article{justify-items:center}.sm .moves h3{text-align:center}.sm .fates h2{text-align:center;margin-inline:auto}}
+/* ---------- no cards: nothing sits in a box. Type stands on the page, colour runs to the edge, pictures are cut on the diagonal ---------- */
+@media(min-width:861px){:is([data-page="your-other"],[data-page="how-we-work"]){--sec:clamp(92px,9vw,196px)}:is([data-page="your-other"],[data-page="how-we-work"]) .sec.head{padding-bottom:clamp(44px,4.6vw,96px)}}
+@media(max-width:860px){:is([data-page="your-other"],[data-page="how-we-work"]){--sec:72px}}
+[data-page="your-other"] .sec.mandate,[data-page="your-other"] .sec.mandate+.sec.head{padding-top:var(--sec)}[data-page="your-other"] .sec.mandate{padding-bottom:var(--sec)}
+/* routes, questions, index */
+.routes,.asks ul{margin-top:clamp(36px,3.8vw,76px);}
+.routes>li,.asks li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));padding-block:clamp(30px,3.1vw,68px);align-items:start;position:relative}
+.routes>li:first-child,.asks li:first-child{padding-top:0}.routes>li:last-child,.asks li:last-child{padding-bottom:0}
+.routes h3{font-size:var(--s-say);line-height:1.06;letter-spacing:-.038em;font-weight:500;text-wrap:balance}
+.routes .r{padding-right:clamp(120px,15vw,330px)}.routes .r p{text-wrap:pretty}.routes .r .go{margin-top:clamp(16px,1.5vw,30px)}.routes .r p+p{margin-top:.6em}
+.routes .mark{position:absolute;right:0;top:50%;transform:translateY(-50%);width:clamp(96px,11vw,250px);height:clamp(80px,8.6vw,196px);overflow:visible}.routes .one polygon:not(:nth-child(2)){opacity:.13;fill:var(--ink)!important}
+.reads h3{font-size:var(--s-h2);line-height:1.12;letter-spacing:-.03em}.reads h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.14em}
+.asks li{padding-block:clamp(22px,2.2vw,46px)}.asks h3{font-size:var(--s-h2);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}.asks .q{font-weight:600}.asks .q+p{margin-top:.3em;text-wrap:pretty}
+/* the briefs: each question beside one loose piece */
+.sm .briefs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(2*var(--mid));row-gap:clamp(44px,4.6vw,100px);margin:0 var(--edge) var(--sec)}
+.sm .briefs li:nth-child(n){background:none;color:var(--ink);min-height:0;padding:0;overflow:visible;display:grid;grid-template-columns:clamp(84px,9vw,200px) minmax(0,1fr);column-gap:clamp(20px,2.2vw,48px);align-items:center}
+.sm .briefs li svg{position:static;grid-column:1;grid-row:1;width:100%;height:clamp(76px,8vw,180px);overflow:visible}.sm .briefs li p{grid-column:2;max-width:none;text-wrap:pretty}
+/* What We Do: each colour runs off the page and ends on a diagonal */
+.sm .prod>.p{clip-path:polygon(0 0,100% 0,calc(100% - 5.5vw) 100%,0 100%);margin-left:0}
+@media(min-width:861px){.sm .prod{grid-template-columns:minmax(0,53fr) minmax(0,47fr)}.sm .prod>.p{padding-right:9vw}.sm .prod.flip{grid-template-columns:minmax(0,47fr) minmax(0,53fr)}.sm .prod.flip>.p{clip-path:polygon(5.5vw 0,100% 0,100% 100%,0 100%);padding-left:9vw;padding-right:var(--edge)}}
+@media(max-width:860px){.sm .prod>.p{clip-path:none}.sm .prod .p svg{width:100%}}
+/* economists: one strip, cut on the diagonal */
+.sm .eco{--c:clamp(28px,4.4vw,110px);gap:0;grid-template-rows:none;margin-top:clamp(44px,4.6vw,92px)}
+.sm .eco .im{clip-path:polygon(0 0,100% 0,calc(100% - var(--c)) 100%,0 100%);width:calc(100% + var(--c));aspect-ratio:auto;height:31vw}
+.sm .eco li:nth-child(2) .im{clip-path:polygon(calc(var(--c) + 1px) 0,100% 0,calc(100% - var(--c)) 100%,0 100%)}.sm .eco li:nth-child(3) .im{width:100%;clip-path:polygon(calc(var(--c) + 1px) 0,100% 0,100% 100%,0 100%)}
+.sm .eco li>:not(.im){padding-left:clamp(14px,1.4vw,30px);padding-right:clamp(14px,1.4vw,30px)}.sm .eco li:first-child>:not(.im){padding-left:var(--edge)}.sm .eco li:last-child>:not(.im){padding-right:var(--edge)}
+@media(max-width:860px){.sm .eco{row-gap:52px}.sm .eco li:nth-child(n) .im{height:78vw}.sm .eco li:nth-child(n)>:not(.im){padding-inline:var(--edge)}.sm .eco li:nth-child(odd) .im{width:88%;clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}.sm .eco li:nth-child(even) .im{width:88%;margin-left:auto;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}}
+/* Brand Advantage comes in from the edge of the page */
+.reveal .scr{margin-right:calc(-1*var(--edge))}
+/* forms and comparisons run to the edge */
+.two{margin-inline:calc(-1*var(--edge));gap:0}.two>*{clip-path:none;padding-inline:var(--edge)}.cards>*,.tot,.lv,.face img,.pieces li{clip-path:none}
+.card{clip-path:none}
+@media(min-width:861px){.talk>.wrap{padding-block:0!important}.talk>.wrap>div:first-child{padding-block:clamp(44px,5vw,104px) clamp(64px,6vw,120px)}.card{margin-right:calc(-1*var(--edge));padding:clamp(44px,5vw,104px) var(--edge) clamp(64px,6vw,120px) var(--mid)}}
+@media(max-width:860px){.card{margin-inline:calc(-1*var(--edge));padding-inline:var(--edge)}.talk>.wrap{padding-bottom:0}
+.routes>li,.asks li,.sm .briefs{grid-template-columns:minmax(0,1fr)}.routes>li{row-gap:12px;padding-block:30px}.asks li{row-gap:10px}.routes .r{padding-right:0}.routes .mark{position:static;transform:none;order:-1;width:112px;height:84px;margin-bottom:8px;justify-self:start}
+.sm .briefs{row-gap:40px}.sm .briefs li:nth-child(n){grid-template-columns:76px minmax(0,1fr)}.sm .briefs li svg{height:72px}}
+.asks .r{display:block}.sm .end h2{text-wrap:balance}
+/* the two jobs run into one band across the page */
+[data-page="your-other"] .sec.mandate{padding-bottom:0}.sm .mandate .case{margin-inline:calc(-1*var(--edge));padding:clamp(30px,3vw,64px) var(--edge)}
+.sm .mandate article,.sm .mandate article p{text-align:left;margin-inline:0}
+@media(min-width:861px){.sm .mandate .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));align-items:start}.sm .mandate .case p{margin-top:0}}
+.sm .prod ul{border-top:0}.sm .prod li{border-bottom:0;padding-block:clamp(7px,.6vw,13px)}.sm .reveal dl,.sm .reveal dl>div{border:0}
+/* threes step down the page and across it, so they read as a sequence and never as a row of boxes */
+.sm .facts li{border-top:0;padding-top:0}
+@media(min-width:861px){.sm .fates ul,.sm .facts ul{align-items:start;grid-template-rows:none}.sm :is(.fates,.facts) li{display:block;grid-row:auto}.sm :is(.fates,.facts) li:nth-child(2){margin-top:clamp(56px,7vw,160px)}.sm :is(.fates,.facts) li:nth-child(3){margin-top:clamp(112px,14vw,320px)}
+.sm .fates .sml{margin-left:0;width:clamp(200px,23vw,520px)}}
+.sm .asks h3{font-size:calc(var(--s-h2)*.94)}
+@media(min-width:861px){.sm .facts ul{margin-top:clamp(52px,5.4vw,118px)}.routes,.asks ul{margin-top:clamp(52px,5vw,108px)}}
+/* articles: figures and notes sit on the page */
+body .rd .article :is(.call,.m4,.m4i,.hk,.bars,figure.hk){background:none!important;clip-path:none!important;-webkit-clip-path:none!important;padding-inline:0!important;border:0!important;box-shadow:none!important}
+body .rd .article :is(.call,.hk,.bars){padding-block:0!important}body .rd .article .m4i{padding-block:0!important}body .rd .article .m4{gap:clamp(24px,2.2vw,44px)!important}
+body .rd .article .call{font-size:1.06em}
+body .rd .article .m4i>i{display:none}body .rd .article .m4i{display:block}body .rd .article .m4i>*{margin-left:0;padding-left:0}
+/* the assessment: the figure stands on the page */
+.sm .tot{background:none!important;color:var(--ink)!important;padding:0}.sm .tot .big{font-size:clamp(3.4rem,1rem + 7vw,10rem)}.sm .tot .segs button{border-color:var(--rule-2)}.sm .tot .segs button:hover{border-color:var(--ink)}.sm .tg{background:none!important;color:var(--ink-2)!important;padding:0!important;font-weight:400}
