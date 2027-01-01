@@ -77,11 +77,13 @@ document.querySelectorAll('main .acts a[href^="#"]').forEach(function(a){a.addEv
 /* copy that sits side by side is set to one width and the same number of lines */
 (function(){var G='.pair.level,.both2,.facts ul,.moves,.fates ul,.cards,.covers,.askg,.eco,.tell .c2,.five ul,.bands',wide=matchMedia('(min-width:861px)');
  var lines=function(e){return Math.round(e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight))};
+ function tidy(){document.querySelectorAll('.sm main p,main.sm p').forEach(function(p){p.classList.remove('bal');var q=document.createRange();q.selectNodeContents(p);var R=[].slice.call(q.getClientRects());if(!R.length)return;var b=Math.max.apply(0,R.map(function(x){return x.bottom})),l=R.filter(function(x){return x.bottom>b-6}),t=R.some(function(x){return x.bottom<b-10});if(!t)return;var w=Math.max.apply(0,l.map(function(x){return x.right}))-Math.min.apply(0,l.map(function(x){return x.left}));if(w<q.getBoundingClientRect().width*.45)p.classList.add('bal')})}
  function even(){document.querySelectorAll(G).forEach(function(g){var rows={},st=g.matches('.five ul,.bands');
   [].forEach.call(g.children,function(c){var P=c.matches('p')?[c]:[].slice.call(c.querySelectorAll('p')).filter(function(p){return !p.matches('.small,.q,.note,.nm,.sub')});
    P.forEach(function(p){p.style.maxWidth=''});P.forEach(function(p,i){var k=(st?'':Math.round(c.getBoundingClientRect().top/40))+'.'+i;(rows[k]=rows[k]||[]).push(p)})});
   if(!wide.matches)return;
+  Object.keys(rows).forEach(function(k){if(rows[k].some(function(p){return p.classList.contains('bal')}))rows[k].forEach(function(p){p.classList.add('bal')})});
   Object.keys(rows).forEach(function(k){var R=rows[k];if(R.length<2)return;var w0=Math.min.apply(0,R.map(function(p){return p.getBoundingClientRect().width})),same=function(){var n=R.map(lines);return n.every(function(x){return x===n[0]})};
    var set=function(w){R.forEach(function(p){p.style.maxWidth=w?w+'px':''})};
    if(same())return;for(var f=1;f>=.66;f-=.02){set(Math.floor(w0*f));if(same())return}set(0)})})}
- var t;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(even);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(even,120)})})();
+ var t;(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);function go(){tidy();even()}addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120)})})();
