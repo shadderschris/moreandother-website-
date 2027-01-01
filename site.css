@@ -7,7 +7,7 @@
  --rule:rgba(25,23,42,.18);--rule-2:rgba(25,23,42,.4);--rule-l:rgba(239,230,214,.3);
  --edge:clamp(20px,6.2vw,168px);      /* page edge */
  --mid:clamp(24px,3.9vw,96px);        /* space either side of the centre line */
- --sec:clamp(68px,8.2vw,152px);       /* space above and below a section */
+ --sec:clamp(60px,6.6vw,128px);       /* space above and below a section */
  --s-hero:clamp(2.75rem,1.1rem + 4.7vw,7rem);
  --s-h1:clamp(2.3rem,.5rem + 3.65vw,5.4rem);
  --s-h2:clamp(1.95rem,.3rem + 2.72vw,4.2rem);
@@ -416,47 +416,59 @@ main section[id]{scroll-margin-top:-12px}
 /* one line beneath More and Other */
 .joins{padding:clamp(26px,2.5vw,46px) var(--edge);text-align:center;font-size:var(--s-h3);line-height:1.3;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
 .joins+.sec{padding-top:clamp(36px,3.8vw,72px)}
-/* good company: one headline across the page and four pieces that lean in on each other */
-.company{overflow:hidden;padding-block:clamp(52px,5.4vw,104px) 0}
-.company .wrap{position:relative;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);column-gap:var(--mid)}
-.company h2{grid-column:1/-1;font-size:clamp(3.1rem,11.9vw,17.5rem);line-height:.98;letter-spacing:-.055em;margin-left:-.045em;position:relative;z-index:1}
-.company .chat{grid-column:1;grid-row:2;padding:clamp(34px,3.4vw,66px) 0 clamp(56px,5.4vw,104px)}
-.company .big{font-size:var(--s-h2);line-height:1.17;letter-spacing:-.026em;font-weight:500;text-wrap:pretty}
-.company .big+p{margin-top:clamp(20px,1.8vw,34px);max-width:35em}
-.company .acts{margin-top:clamp(24px,2vw,36px)}
-.huddle{grid-column:2;grid-row:2;align-self:end;justify-self:end;width:calc(100% + var(--edge)*.72);max-width:none;margin-right:calc(var(--edge)*-1);height:auto;overflow:visible;margin-top:1vw}
-.huddle polygon{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.5s cubic-bezier(.3,.7,.15,1)}
-.huddle.wait polygon{transform:translate(var(--dx),var(--dy)) rotate(var(--a))}
-/* Brand Advantage: the three lenses, then the thing itself */
-.reveal{overflow:hidden;padding-bottom:0}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);margin-top:clamp(48px,5.4vw,110px);align-items:end}
-.cpp3{padding:0 0 clamp(64px,6.4vw,124px) var(--edge);font-size:clamp(2.6rem,4.7vw,7rem);line-height:1.12;letter-spacing:-.045em;font-weight:500}.cpp3 span{display:block;width:max-content}
-.scr{height:clamp(420px,49vw,1180px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path 1.5s cubic-bezier(.6,0,.15,1);margin-left:var(--mid)}
-.scr img{width:100%;height:auto;max-width:none}
-.scr.wait{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
-.stage figcaption{position:absolute;left:var(--edge);bottom:clamp(18px,1.9vw,36px);font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4}
-/* Your Other: two ambitions run together into the case for them */
-.feed{background:var(--ink)}.feed .pair{--r:2}
-.feed .pair>*{padding-bottom:calc(clamp(40px,4vw,80px) + 7vw);position:relative;z-index:1}
-.feed .pair>:first-child{clip-path:polygon(0 0,100.1% 0,100.1% 100%,0 calc(100% - 7vw))}.feed .pair>:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 7vw),0 100%)}
-.feed h3{font-size:var(--s-h2);line-height:1.1;letter-spacing:-.03em}.feed p{font-size:var(--s-lead);line-height:1.42;max-width:28em;text-wrap:pretty}.feed article>h3+p{margin-top:clamp(16px,1.5vw,28px)}
-.case{padding-block:clamp(20px,1.8vw,34px) clamp(60px,6.4vw,120px)}
-.terms li{line-height:1.45}
 /* Strategy on Demand: the question leads */
 .asks h3{font-size:calc(var(--s-h2)*.8);line-height:1.14;letter-spacing:-.026em}.asks>li{align-items:center}
 .asks .r{display:flex;gap:clamp(18px,1.9vw,38px);align-items:center;padding-top:0}.asks .r svg{flex:none;width:clamp(72px,6.4vw,124px);height:auto}
 .tell .src{font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4;opacity:.72;margin-top:clamp(36px,3.8vw,76px)}
 @media(max-width:860px){
- .company .wrap{display:flex;flex-direction:column}.company h2{font-size:min(13.4vw,7rem);line-height:1.02}.company .chat{padding:28px 0 0}.huddle{order:3;align-self:flex-end;width:min(84vw,560px);margin:22px calc(var(--edge)*-1) 0 0}
- .stage{grid-template-columns:minmax(0,1fr)}.cpp3{padding:0 var(--edge) 30px;font-size:min(13vw,5rem)}
- .stage figure{display:flex;flex-direction:column}.stage figcaption{position:static;order:-1;padding:0 var(--edge) 10px}
- .scr{margin-left:var(--edge);height:112vw}.scr img{width:170%}
- .feed .pair>:first-child{clip-path:none;padding-bottom:44px}.feed .pair>:last-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 9vw),0 100%);padding-bottom:calc(44px + 9vw)}.case .wrap{row-gap:14px}
 }
 /* the first thing said is said larger */
 .prod>.b .lead,.open .t .lead{font-size:var(--s-h3);line-height:1.3;letter-spacing:-.02em;font-weight:500;text-wrap:pretty}.prod .get{margin-top:clamp(24px,2.1vw,40px)}
 @media(min-width:861px){.open .t .lead{font-size:clamp(1.3rem,.5rem + 1.55vw,2.5rem);line-height:1.26}}
 @media(min-width:621px){.briefs li{padding-bottom:clamp(112px,10vw,250px)}.briefs svg{height:clamp(76px,7.3vw,170px)}}
+/* good company: one headline across the page and four pieces that lean in on each other */
+.company{overflow:hidden;padding-block:clamp(48px,4.8vw,92px) 0}
+.company .wrap{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+.company h2{grid-column:1/-1;font-size:clamp(3.1rem,11.9vw,17.5rem);line-height:.98;letter-spacing:-.055em;margin-left:-.045em}
+.company .chat{grid-column:1;grid-row:2;padding:clamp(28px,2.7vw,52px) 0 clamp(44px,4.2vw,80px)}
+.company .chat p{text-wrap:pretty}.company .chat p+p{margin-top:.8em}.company .acts{margin-top:clamp(20px,1.7vw,30px)}
+.huddle{grid-column:2;grid-row:2;align-self:end;justify-self:end;width:calc(100% + var(--edge) - var(--mid));max-width:none;margin:1.4vw calc(var(--edge)*-1) 0 0;height:auto;overflow:visible}
+.huddle polygon{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.5s cubic-bezier(.3,.7,.15,1)}
+.huddle.wait polygon{transform:translate(var(--dx),var(--dy)) rotate(var(--a))}
+/* the brand section: everything on the middle of the page, above one building seen two ways */
+.mid2{text-align:center}.mid2 h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
+.mid2 p{max-width:34em;margin-inline:auto}.mid2 h2+p{margin-top:clamp(22px,2vw,38px)}.mid2 p+p{margin-top:.7em}
+.photo.both{height:clamp(240px,36vw,830px)}
+/* Brand Advantage: one composition, the argument on the left and one screen on the right */
+.reveal{padding-block:clamp(44px,4.4vw,84px)}.reveal .wrap{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);column-gap:calc(1.5*var(--mid));align-items:stretch}
+.reveal .lead{margin-top:clamp(16px,1.4vw,26px);text-wrap:pretty}
+.reveal dl{margin-top:clamp(20px,1.9vw,36px);border-top:1px solid var(--rule-2)}
+.reveal dl>div{padding-block:clamp(12px,1.05vw,20px);border-bottom:1px solid var(--rule)}
+.reveal dt{font-size:var(--s-h3);font-weight:500;letter-spacing:-.02em;line-height:1.2}.reveal dd{margin:4px 0 0}
+.reveal .go{margin-top:clamp(18px,1.6vw,30px)}
+.scr{overflow:hidden;background:var(--paper);clip-path:inset(0);transition:clip-path 1.3s cubic-bezier(.6,0,.15,1);align-self:center}
+.scr img{width:100%;height:auto}.scr.wait{clip-path:inset(0 0 0 100%)}
+/* Your Other: two standing responsibilities, one investment discipline */
+.both2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid))}
+.m-cob h3{color:var(--cob)}.m-per h3{color:#BF4420}
+.mandate{padding-block:clamp(40px,3vw,68px) clamp(28px,2.4vw,48px)}.mandate h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}.mandate+.head{padding-top:clamp(40px,3.8vw,72px)}
+.mandate .both2{margin-top:clamp(26px,2.5vw,48px)}
+.mandate h3{font-size:calc(var(--s-h2)*.86);line-height:1.1;letter-spacing:-.03em}.mandate p{font-size:var(--s-lead);line-height:1.4;max-width:25em;margin-top:clamp(10px,.9vw,18px);text-wrap:pretty}
+.tracks{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(10px,.9vw,18px);height:clamp(44px,4vw,76px);margin-top:clamp(20px,1.8vw,34px);--w:clamp(6px,.55vw,11px)}
+.tracks i:first-child{border-top:var(--w) solid var(--cob);border-right:var(--w) solid var(--cob)}.tracks i:last-child{border-top:var(--w) solid var(--per);border-left:var(--w) solid var(--per)}
+.case{text-align:center;padding:clamp(22px,2vw,40px) var(--mid)}.case p{margin-inline:auto;max-width:34em;text-wrap:balance}
+/* Our Story: the two words */
+.named .wrap{text-align:center}.named h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}.named .lead{max-width:34em;margin:clamp(18px,1.7vw,32px) auto 0}
+.named .both2{margin-top:clamp(20px,2.2vw,42px)}.named h3{font-size:clamp(4.4rem,13.4vw,19rem);line-height:1;letter-spacing:-.055em}.named article p{max-width:25em;margin:clamp(8px,.8vw,16px) auto 0}
+@media(max-width:860px){
+ .company .wrap{display:flex;flex-direction:column}.company h2{font-size:min(13.4vw,7rem);line-height:1.02}.company .chat{padding:24px 0 0}.company .huddle{order:3;align-self:flex-end;width:min(94vw,620px);margin-top:20px}
+ .reveal .wrap{grid-template-columns:minmax(0,1fr);row-gap:32px}
+ .both2{grid-template-columns:minmax(0,1fr);row-gap:30px}
+ .mandate .both2{display:grid}.mandate article:not(.case){position:relative;padding-left:22px}.mandate .both2 article::before{content:"";position:absolute;left:0;top:4px;bottom:-30px;width:6px;background:var(--cob)}.mandate .both2 .m-per::before{background:var(--per);bottom:-26px}.tracks{display:none}.mandate .case{margin-top:26px;padding:26px 22px;text-align:left}
+}
+.cards>*{padding-inline:clamp(22px,2vw,44px)}
+.mid2.wide p{max-width:44em;text-wrap:balance}
+@media(min-width:861px){.fates ul{column-gap:clamp(18px,1.5vw,60px)}}
 
 /* Brand Value Assessment */
 .s [hidden]{display:none!important}
