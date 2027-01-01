@@ -695,3 +695,7 @@ body .ft .w-sign{font-size:calc((100vw - 2*var(--edge))/15.1);text-align:center;
 @media(min-width:861px){.sm #ways .cards p,.sm .cards:not(.four) p{max-width:21em}}
 @media(min-width:861px){body[data-page="what-we-do"] .hero .pcs.sq{width:min(29vw,13vw + 216px);max-height:none}}
 @media(min-width:861px){.sm .hero .lead .nl2{display:block;text-wrap:balance}.sm .hero:not(.home) .lead:has(.nl2){max-width:min(66%,38em)}}
+/* Our Story: why the studio exists, with the founder's background beside it */
+.why2 .r2 p{font-size:clamp(1.2rem,.5rem + 1.1vw,2.2rem);line-height:1.38;letter-spacing:-.016em;text-wrap:pretty}.why2 .r2 p+p{margin-top:.85em}.why2 .l p{text-wrap:pretty}
+@media(min-width:861px){.why2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid))}.why2 .l{display:flex;flex-direction:column;justify-content:space-between;gap:40px}.why2 .l h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}.why2 .l p{max-width:31em}}
+@media(max-width:860px){.why2 .wrap{display:flex;flex-direction:column}.why2 .l{display:contents}.why2 .r2{margin-top:22px}.why2 .l p{order:3;margin-top:26px}}
