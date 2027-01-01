@@ -818,7 +818,7 @@ body .rd .article .kfig{background:none!important;clip-path:none!important;-webk
 .sm .hero.typed h1{font-size:clamp(2.5rem,5.5vw,9rem);line-height:1.04;letter-spacing:-.044em;max-width:none;text-wrap:balance}
 .sm .hero.typed .lead,.sm .hero.typed .sub{max-width:none!important}
 @media(min-width:861px){.sm .hero.typed .on,.sm .first .on{margin-left:calc(50% + var(--mid));margin-top:clamp(26px,3vw,66px)}.sm .hero.typed .on>:first-child{margin-top:0}.sm .hero.typed>.wrap{padding-block:clamp(48px,5.4vw,118px) clamp(64px,6.6vw,146px)}
-.sm .end .wrap{display:block;text-align:left}.sm .end h2{font-size:clamp(2.5rem,5.1vw,8.4rem)!important;line-height:1.05;letter-spacing:-.042em!important;max-width:none;margin:0;text-wrap:balance}.sm .end .wrap>div{margin:clamp(30px,3.2vw,70px) 0 0 calc(50% + var(--mid))}.sm .end p{margin:0;max-width:30em}.sm .end .acts{justify-content:flex-start}}
+.sm .end .wrap{display:block;text-align:left}.sm .end h2{font-size:clamp(2.5rem,5.1vw,8.4rem)!important;line-height:1.05;letter-spacing:-.042em!important;max-width:none;margin:0;text-wrap:balance}.sm .end .wrap>div{margin:clamp(26px,2.5vw,56px) 0 0}.sm .end p{margin:0;max-width:30em}.sm .end .acts{justify-content:flex-start}}
 .sm .end:not(.g-cob) .btn{background:var(--ink);color:var(--bone)}.sm .end:not(.g-cob) .btn:hover{background:var(--cob);color:#fff}
 /* questions that cross the centre line */
 .zig h3{font-size:clamp(1.5rem,.8rem + 1.55vw,3.1rem);line-height:1.14;letter-spacing:-.03em;font-weight:500;text-wrap:balance}.zig p{margin-top:10px;max-width:30em}.zig h3+p{margin-top:clamp(14px,1.3vw,28px)}.zig .nm{font-weight:600}
