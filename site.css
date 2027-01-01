@@ -405,7 +405,7 @@ main section[id]{scroll-margin-top:-12px}
 .last .then p{left:clamp(14px,1.5vw,34px);color:var(--ink)}.last .now p{left:calc(10% + clamp(14px,1.5vw,34px));transition:opacity .5s 1.25s}
 .last.wait .now i{width:100%}.last.wait .now p{opacity:0}
 .fades .c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(2*var(--mid));margin-top:clamp(56px,6vw,120px);align-items:start}
-.fades .lead{max-width:31em;text-wrap:balance}.fades .note{font-style:normal;margin:clamp(18px,1.7vw,32px) 0 0}.fades .big{font-size:var(--s-h2);line-height:1.14;letter-spacing:-.03em;font-weight:500;text-wrap:balance;margin-right:calc(24px - var(--mid))}.fades .c2 p+p{margin-top:0}
+.fades .lead{max-width:31em;text-wrap:balance}.fades .src{font-size:clamp(.72rem,.66rem + .12vw,.9rem);line-height:1.4;opacity:.72;margin-top:clamp(44px,4.6vw,92px)}.fades .big{font-size:var(--s-h2);line-height:1.14;letter-spacing:-.03em;font-weight:500;text-wrap:balance;margin-right:calc(24px - var(--mid))}.fades .c2 p+p{margin-top:0}
 .refold text{transition:opacity .5s ease}.refold.wait text{opacity:0}
 @media(max-width:860px){
  .moves{grid-template-columns:minmax(0,1fr);row-gap:60px}.eg{margin-left:0}
