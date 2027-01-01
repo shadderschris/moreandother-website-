@@ -396,7 +396,7 @@ main section[id]{scroll-margin-top:-12px}
 /* how long an advantage lasts: two wedges on one scale */
 .fades h2{font-size:var(--s-say);line-height:1.08;letter-spacing:-.038em}
 .last{margin-top:clamp(40px,4.4vw,88px);display:grid;row-gap:clamp(18px,1.8vw,36px)}
-.last>div{position:relative;height:clamp(128px,17vw,390px)}
+.last>div{position:relative;height:clamp(152px,17vw,390px)}
 .last i{display:block;height:100%;clip-path:polygon(0 0,100% 100%,0 100%)}
 .last .then i{background:var(--saf)}.last .now i{background:var(--per);width:10%;transition:width 1.7s cubic-bezier(.6,0,.15,1)}
 .last p{position:absolute;bottom:clamp(12px,1.5vw,34px);font-size:var(--s-h2);line-height:1;letter-spacing:-.03em;font-weight:500;white-space:nowrap}
