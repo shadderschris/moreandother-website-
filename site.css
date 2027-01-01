@@ -767,3 +767,8 @@ body .rd .article .m4i>i{display:none}body .rd .article .m4i{display:block}body 
 /* the assessment: the figure stands on the page */
 .sm .tot{background:none!important;color:var(--ink)!important;padding:0}.sm .tot .big{font-size:clamp(3.4rem,1rem + 7vw,10rem)}.sm .tot .segs button{border-color:var(--rule-2)}.sm .tot .segs button:hover{border-color:var(--ink)}.sm .tg{background:none!important;color:var(--ink-2)!important;padding:0!important;font-weight:400}
 body .rd .article .m4i>b,body .rd .article .m4i>span{display:block}body .rd .article .m4i>span{margin-top:4px}
+/* What We Do: one service at a time, with room around each */
+@media(min-width:861px){[data-page="what-we-do"]{--sec:clamp(96px,9.4vw,206px)}[data-page="what-we-do"] .prods{row-gap:clamp(104px,10.4vw,230px);padding-block:clamp(104px,10.4vw,230px)}
+.sm .prod>.p{padding-block:clamp(52px,5.2vw,116px)}.sm .prod .p svg{padding-top:clamp(52px,5vw,112px)}.sm .prod .get{margin-top:clamp(36px,3.5vw,78px)}.sm .prod ul{margin-top:clamp(8px,.8vw,18px)}.sm .prod li{padding-block:clamp(8px,.75vw,17px)}.sm .prod .go{margin-top:clamp(34px,3.3vw,72px)}
+[data-page="what-we-do"] .pair.level>*{padding-block:clamp(72px,7vw,156px)}}
+@media(max-width:860px){[data-page="what-we-do"]{--sec:76px}[data-page="what-we-do"] .prods{row-gap:80px}.sm .prod>.p{padding-block:40px 44px}.sm .prod>.b{padding-top:38px}.sm .prod .get{margin-top:30px}}
