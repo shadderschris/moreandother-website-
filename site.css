@@ -784,9 +784,9 @@ body main .sec.end{padding-block:76px 80px}body main .sec.end h2{font-size:clamp
 @media(max-width:860px){.sm .routes .mark{width:auto;height:84px;max-width:170px}}
 body .rd .article .kfig{background:none!important;clip-path:none!important;-webkit-clip-path:none!important;padding:0!important}
 @media(max-width:860px){.sm .midsay,.sm .midsay p,body .rd .article>p.kl.large,body .rd .article>blockquote.pull,body .rd .article>blockquote.pull p{text-align:left!important;margin-left:0!important;margin-right:0!important}}
-/* phones: copy fills the line; in a dark argument the finding leads and our answer follows */
-@media(max-width:860px){.sm main p,main.sm p,main.sm li{text-wrap:pretty!important;max-width:none!important}
-.sm .tell .c2{row-gap:22px;margin-top:28px}.sm .tell:has(.src) .c2>div:first-child p{font-size:1.42rem;line-height:1.28;letter-spacing:-.02em;font-weight:500}}
+/* phones, contact and the disagreement section: copy fills the line; the finding leads and our answer follows */
+@media(max-width:860px){.sm [data-page=contact] main p,[data-page=contact] main.sm p,[data-page=contact] main.sm li,[data-page=how-we-work] .tell:has(.src) p{text-wrap:pretty!important;max-width:none!important}
+.sm .tell:has(.src) .c2{row-gap:22px;margin-top:28px}.sm .tell:has(.src) .c2>div:first-child p{font-size:1.42rem;line-height:1.28;letter-spacing:-.02em;font-weight:500}}
 
 /* contact: one page, no panel. The four reasons are the four pieces; the details are lines to write on */
 .sm .talk{position:relative;overflow:hidden}.talk .fm{display:block}

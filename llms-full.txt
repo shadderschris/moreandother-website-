@@ -263,8 +263,8 @@ Pursuing more possibilities concurrently, looking for evidence that challenges a
 Commercial experimentation
 Prototypes and live market tests to establish what people will actually choose, what they’ll pay and how an idea holds up commercially.
 Good thinking makes room for disagreement
-A 2024 review of 106 experiments found that pairing people with AI doesn’t necessarily produce better decisions, although creative tasks were more promising.
-So our people and AI explore ideas separately before we compare them and test them with customers. A strategist takes responsibility for every recommendation.
+Across 106 experiments, people and AI working together did worse on average than the better of the two alone.
+So our people and AI work on ideas separately. Then we compare them, test them with customers and a strategist makes the call.
 Vaccaro, Almaatouq and Malone, “When combinations of humans and AI are useful”, Nature Human Behaviour, 2024.
 Three ways to put our thinking to work
 Commission a Strategy
@@ -627,6 +627,8 @@ Bring us the decision, the ambition or the nagging feeling that your business co
 You’ll speak directly with a senior strategist, who’ll give you an initial view of where the opportunity lies.
 Prefer to contact us directly?
 chris@moreandother.com
+No formal brief needed. No obligation.
+We’ll use your details to respond to your enquiry. See our privacy policy.
 
 
 ## https://www.moreandother.com/thinking/
