@@ -22,7 +22,7 @@ Full text of every page: [llms-full.txt](https://www.moreandother.com/llms-full.
 - [Go-to-Market Strategy](https://www.moreandother.com/what-we-do/#go-to-market): Who should you launch to first, and how? One plan for what to say, what to charge and where to spend.
 
 ## Ways to work with the studio
-- [Commission a Strategy](https://www.moreandother.com/how-we-work/#commission): one decision or problem, with the scope, timing and fee agreed before work starts
+- [Commission a Strategy](https://www.moreandother.com/what-we-do/): one decision or problem, with the scope, timing and fee agreed before work starts
 - [Strategy on Demand](https://www.moreandother.com/strategy-on-demand/): single pieces of strategic work, such as a value proposition, sales story, competitor audit, launch plan, price test or creative brief, with the scope, cost and timescale agreed before work starts
 - [Your Other](https://www.moreandother.com/your-other/): the studio's signature ongoing intelligence and strategy partnership, combining senior strategists, proprietary technology and specialist AI agents to develop commercial opportunities for one business
 

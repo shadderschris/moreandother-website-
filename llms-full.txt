@@ -28,20 +28,20 @@ Invent your next advantage
 New products, services, markets and business models arising from the knowledge, capabilities and reputation your business has accumulated.
 The advantages you build today become the foundations for the ones you invent next.
 The decisions we help your business make
-Competitive Advantage
 Where is your business hardest to compete with, and for how much longer?
+Competitive Advantage
 A strategy for where to compete, which advantages to invest in and where your next source of advantage could come from.
-Brand & Proposition Strategy
 What would make customers actively seek out your brand?
+Brand & Proposition Strategy
 A distinctive position, a proposition worth paying for and a direction the whole business can follow.
-Other Futures
 What might your business be uniquely equipped to do that it doesn’t do today?
+Other Futures
 New products, services, markets and business models born from your accumulated knowledge, capabilities and reputation, and what is newly possible.
-Proof of Demand
 Will customers commit to an idea before you commit to the investment?
+Proof of Demand
 Real-world experiments to establish whether customers will choose it, what they’ll pay and whether the opportunity merits further investment.
-Go-to-Market Strategy
 Where will your proposition have the greatest commercial impact?
+Go-to-Market Strategy
 A commercially grounded plan for which customers to prioritise, how to reach them, what to charge and where to concentrate investment.
 A brief is only one way to get started
 Commission a Strategy
@@ -113,9 +113,9 @@ New products, services and business models
 Prototypes to put in front of customers
 Revenue models and a recommended route to market
 Explore new sources of revenue
+People are generous with opinions and careful with money, so we measure what they do with the real thing.
 Build your business case on real customer behaviour
 Proof of Demand
-People are generous with opinions and careful with money, so we measure what they do with the real thing.
 What you’ll have
 A working version for customers to respond to
 Evidence of demand and what people will pay
@@ -220,9 +220,6 @@ Discuss your plan
 
 Your brief is the starting point, not the limit of our thinking
 Every brief has two potential returns: the value it adds to your existing business and the new commercial opportunities it makes possible.
-See how we work
-How we find your next advantage
-Something your business has known or owned for years can suddenly become valuable in an entirely different way. Our four perspectives help us recognise when, where and why.
 Unmet
 demand
 The compromises people tolerate, the frustrations they’ve learnt to live with and the workarounds they’ve invented themselves.
@@ -237,6 +234,8 @@ blind spots
 The needs competitors neglect, the conventions nobody questions and the opportunities hiding in how the category operates.
 Your Other
 A source of competitive advantage that your business is unusually well placed to pursue.
+How we find your next advantage
+Something your business has known or owned for years can suddenly become valuable in an entirely different way. Our four perspectives help us recognise when, where and why.
 Two sources of growth that strengthen each other
 More
 Extend an existing advantage
@@ -263,19 +262,9 @@ Pursuing more possibilities concurrently, looking for evidence that challenges a
 Commercial experimentation
 Prototypes and live market tests to establish what people will actually choose, what they’ll pay and how an idea holds up commercially.
 Good thinking makes room for disagreement
-A 2024 review of 106 experiments found that pairing people with AI doesn’t necessarily produce better decisions, although creative tasks were more promising.
-So our people and AI explore ideas separately before we compare them and test them with customers. A strategist takes responsibility for every recommendation.
+Across 106 experiments, people and AI working together did worse on average than the better of the two alone.
+So our people and AI work on ideas separately. Then we compare them, test them with customers and a strategist makes the call.
 Vaccaro, Almaatouq and Malone, “When combinations of humans and AI are useful”, Nature Human Behaviour, 2024.
-Three ways to put our thinking to work
-Commission a Strategy
-Dedicated strategic expertise, from repositioning your brand to developing your next proposition.
-Discuss your brief
-Strategy on Demand
-Senior expertise for a specific piece of work or additional thinking capacity for your team.
-Explore Strategy on Demand
-Build Your Other
-An ongoing partnership with a standing brief to find and develop new commercial opportunities.
-Discover Your Other
 We’ve even built our own technology for this
 Brand Advantage, now in beta, examines your brand against its competitors to uncover where its commercial potential lies.
 Choice.
@@ -622,20 +611,15 @@ Thank you. We’ll review your request and be in touch about your Opportunity Sn
 
 ## https://www.moreandother.com/contact/
 
-A first conversation should be worth your time
-Bring us the decision, the ambition or the nagging feeling that your business could be doing more.
-You’ll speak directly with a senior strategist, who’ll give you an initial view of where the opportunity lies.
-Prefer to contact us directly?
-chris@moreandother.com
+
 
 
 ## https://www.moreandother.com/thinking/
 
 Other Matters
 Our research and ideas on human behaviour, brands and commercial invention.
-2027
-The cooling of choice
 Looking ahead to 2027
+The cooling of choice
 What happens to brands when more buying is decided with a cool head.
 7 minute read
 More to read
