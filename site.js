@@ -27,7 +27,7 @@ $$('.same:not(.three)').forEach(function(v){if(RM||!('IntersectionObserver'in wi
 $$('.fw').forEach(function(w){var g=$('.fg',w);if(!g)return;var pl=$$('polygon',g),ty=$$('.ty',g),yo=$('.yo',g),bt=ty.map(function(t){return $('button',t)}),narrow=matchMedia('(max-width:860px)');
  var logo=[43,50,57,50,72,25.5,72,25.5,72,25.5,72,25.5],
  wide={r:[43,52,57,50,56,20,31,42,49,79,77,45],s:[[59,69,66,48,65,20,42,60,58,92,87,55],[49,30,67,42,61,7,41,34,63,70,87,38],[30,50,43,71,41,33,16,46,36,86,64,64],[36,46,36,30,40,10,14,36,33,70,62,39]]},
- tall={r:[43,46,53,52,54,20,5,47,46,80,95,51],s:[[49,51,54,55,56,23,8,51,48,82,96,55],[42,41,55,49,51,17,4,43,49,76,94,47],[39,48,54,58,50,23,4,50,48,82,93,56],[42,44,54,46,52,17,4,44,48,75,94,47]]};
+ tall={r:[43,46,53,52,54,20,5,47,49,80,95,51],s:[[57,60,53,58,59,41,7,60,50,84,95,59],[46,39,57,43,49,16,7,39,59,57,95,42],[43,58,54,60,43,41,5,58,51,84,93,60],[50,43,48,37,54,16,5,42,47,55,93,37]]};
  var cur=logo.slice(),from,to,t0=0,dur=0,raf=0,sel=-1,open=false,sway=0;
  function set(){return narrow.matches?tall:wide}
  function goal(){var S=set(),q=(sel<0?S.r:S.s[sel]).slice(),k=sel<0&&!RM?sway:0;[2.2,1.2,-1.6,2,1.8,-1.4,-2,1.6].forEach(function(d,i){q[4+i]+=d*k});q[0]+=3*k;q[2]-=3*k;return q}
@@ -43,12 +43,10 @@ $$('.fw').forEach(function(w){var g=$('.fg',w);if(!g)return;var pl=$$('polygon',
  g.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||narrow.matches)return;clearTimeout(out);var i=under(e);if(i>=0)pick(i)});
  g.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!narrow.matches)out=setTimeout(function(){pick(-1)},250)});
  g.addEventListener('pointerdown',function(e){key=e.pointerType});
- g.addEventListener('click',function(e){var b=e.target.closest('button'),i=e.detail===0&&b?bt.indexOf(b):under(e);if(i<0)return;if(narrow.matches)pick(i);else if(e.detail===0||key!=='mouse')pick(i===sel?-1:i)});
+ g.addEventListener('click',function(e){var b=e.target.closest('button'),i=e.detail===0&&b?bt.indexOf(b):under(e);if(i<0)return;if(narrow.matches||e.detail===0||key!=='mouse')pick(i===sel?-1:i)});
  g.addEventListener('keydown',function(e){if(e.key==='Escape'&&!narrow.matches)pick(-1)});
- function fit(){if(narrow.matches){var h=0;$$('.tx p',g).forEach(function(p){p.style.minHeight=0;h=Math.max(h,p.offsetHeight);p.style.minHeight=''});w.style.setProperty('--ph',h+'px')}}
- function begin(){open=true;w.classList.remove('shut');if(narrow.matches){pick(0);move(1500)}else move(1500)}
- function size(){fit();if(!open)return;if(narrow.matches&&sel<0)pick(0);from=cur=goal();to=from;dur=0;put(cur)}
- fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+ function begin(){open=true;w.classList.remove('shut');move(1500)}
+ function size(){if(!open)return;from=cur=goal();to=from;dur=0;put(cur)}
  if(RM||!('IntersectionObserver'in window)){begin()}else{w.classList.add('shut');put(cur);new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(begin,350)}},{threshold:.45}).observe(g)}
  var iw=innerWidth;addEventListener('resize',function(){if(innerWidth!==iw){iw=innerWidth;size()}});
  if(!RM)addEventListener('scroll',function(){if(!open||sel>=0)return;var r=g.getBoundingClientRect();sway=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight/2)));if(!(raf&&dur>900))move(500)},{passive:true})});

@@ -403,11 +403,10 @@ main section[id]{scroll-margin-top:-12px}
 .refold text{transition:opacity .5s ease}.refold.wait text{opacity:0}
 @media(max-width:860px){
  .moves{grid-template-columns:minmax(0,1fr);row-gap:60px}.eg{margin-left:0}
- .fg{height:clamp(520px,150vw,820px)}.ty{width:42%;position:static}.ty h3{position:absolute;font-size:clamp(1.12rem,5.2vw,2rem);line-height:1.12}
- .ty0 h3,.ty1 h3{left:4.5%}.ty2 h3,.ty3 h3{right:1%;width:40%}.ty0 h3,.ty2 h3{top:3.6%}.ty1 h3,.ty3 h3{bottom:3.2%}
- .yo{width:46%}.yo h3{font-size:clamp(1.5rem,7.4vw,3rem)}.yo p{font-size:clamp(.84rem,3.6vw,1.4rem);line-height:1.34}
- .fw{padding-bottom:var(--ph,150px);position:relative}.fw .tx,.mojs .fw .tx{display:block;position:absolute;left:0;right:0;top:100%;opacity:0;transition:opacity .25s,visibility 0s .25s}.mojs .fw .opn .tx{opacity:1;transition:opacity .3s .1s,visibility 0s}
- .fw .tx p{min-height:var(--ph,150px);padding:20px 4.5% 22px}.ty0 .tx{background:var(--saf)}.ty1 .tx{background:var(--cob)}.ty2 .tx{background:var(--per)}.ty3 .tx{background:var(--ros)}
+ .fg{height:clamp(520px,150vw,820px)}.ty{width:50%;transition:left .6s cubic-bezier(.3,.7,.2,1)}.ty h3{font-size:clamp(1rem,4.75vw,2rem);line-height:1.14}
+ .ty0,.ty1{left:4.5%}.ty2,.ty3{left:61.5%;right:auto}.ty2.opn{left:48%}.ty3.opn{left:51.5%}.ty0,.ty2{top:3.6%}.ty1,.ty3{bottom:3.2%}
+ .sm .ty3 .tx p{max-width:39.5vw}.sm .tx p{width:41.5vw;padding-top:10px;font-size:clamp(.9rem,3.9vw,1.5rem);line-height:1.34;text-wrap:wrap!important}
+ .yo{width:52%}.yo h3{font-size:clamp(1.5rem,7.4vw,3rem)}.yo p{font-size:clamp(.84rem,3.6vw,1.4rem);line-height:1.34;transition:opacity .3s}.yo h3{transition:transform .6s cubic-bezier(.3,.7,.2,1)}.fw:has(.opn) .yo p{opacity:0}.fw:has(.opn) .yo h3{transform:translateY(10.5vw)}
  .five li,.bands li{grid-template-columns:minmax(0,1fr);row-gap:6px}.five ul+.lead{margin-left:0}
  .six{grid-template-columns:minmax(0,1fr)}.fates ul{grid-template-columns:minmax(0,1fr);row-gap:48px}.fates .sml{max-width:300px}
  .fades h2{font-size:min(8vw,3.4rem)}.fades .c2{grid-template-columns:minmax(0,1fr);row-gap:22px;margin-top:52px}
