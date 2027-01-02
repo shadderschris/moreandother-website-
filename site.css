@@ -818,3 +818,6 @@ body .rd .article .kfig{background:none!important;clip-path:none!important;-webk
 .say2b{clip-path:none;margin-top:0}.say2b>.wrap{padding-top:clamp(44px,4.4vw,96px)}.talk .say1{overflow:hidden}.talk .say1>.wrap{padding-bottom:clamp(56px,5.6vw,124px)}
 @media(max-width:860px){.talk .say1>.wrap{padding-bottom:calc(52vw + 20px)}}
 @media(min-width:861px){.sm .talk .ans{bottom:-6.4vw}}
+
+/* assessment progress: clear of the dark section above, every step visible */
+.pg{padding-top:clamp(18px,1.5vw,28px);border-bottom-color:#8C8271}.pg button{border-top-width:6px;border-top-color:#8C8271}.st .stick{top:calc(var(--bar) + 124px)}
